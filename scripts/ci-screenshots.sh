@@ -35,5 +35,17 @@ xcodebuild test \
   CODE_SIGNING_ALLOWED=YES \
   ENABLE_HARDENED_RUNTIME=NO
 STATUS=$?
-cp -R /tmp/onthedial-screenshots/. "$ROOT/artifacts/screenshots/" || true
+mkdir -p "$ROOT/artifacts/screenshots"
+cp -R /tmp/onthedial-screenshots/. "$ROOT/artifacts/screenshots/" 2>/dev/null || true
+if [[ -d "$ROOT/artifacts/light.xcresult" ]]; then
+  xcrun xcresulttool export attachments \
+    --path "$ROOT/artifacts/light.xcresult" \
+    --output-path "$ROOT/artifacts/screenshots" \
+    || xcrun xcresulttool export attachments \
+      --legacy \
+      --path "$ROOT/artifacts/light.xcresult" \
+      --output-path "$ROOT/artifacts/screenshots" \
+    || true
+fi
+find "$ROOT/artifacts/screenshots" -type f | head -50
 exit "$STATUS"

@@ -60,7 +60,13 @@ wait "$REC" 2>/dev/null || true
 sleep 1
 
 mkdir -p "$ART/screenshots"
-cp -R /tmp/onthedial-screenshots/. "$ART/screenshots/" || true
+cp -R /tmp/onthedial-screenshots/. "$ART/screenshots/" 2>/dev/null || true
+if [[ -d "$ART/gameplay.xcresult" ]]; then
+  xcrun xcresulttool export attachments \
+    --path "$ART/gameplay.xcresult" \
+    --output-path "$ART/screenshots" \
+    || true
+fi
 
 if [[ ! -s "$ART/video/raw.mp4" ]]; then
   echo "screencapture did not write a video" >&2

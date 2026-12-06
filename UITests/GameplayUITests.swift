@@ -270,18 +270,20 @@ final class GameplayUITests: XCTestCase {
     }
 
     private func shot(_ name: String) {
-        let element = app.windows.firstMatch
-        let image = element.exists ? element.screenshot() : XCUIScreen.main.screenshot()
-        let url = shotDir.appendingPathComponent("\(appearance)-\(name).png")
-        do {
-            try image.pngRepresentation.write(to: url)
-        } catch {
-            XCTFail("screenshot \(name): \(error)")
-        }
+        let titled = app.windows["On the Dial"]
+        let image = titled.exists ? titled.screenshot() : app.screenshot()
         let attachment = XCTAttachment(screenshot: image)
         attachment.name = "\(appearance)-\(name)"
         attachment.lifetime = .keepAlways
         add(attachment)
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("onthedial-shots", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent("\(appearance)-\(name).png")
+        if (try? image.pngRepresentation.write(to: url)) != nil {
+            print("SHOT \(url.path)")
+        } else {
+            print("SHOT-ATTACHMENT-ONLY \(appearance)-\(name)")
+        }
     }
 
     private func beat() {
