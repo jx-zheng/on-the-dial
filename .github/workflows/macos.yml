@@ -54,10 +54,12 @@ jobs:
         run: |
           BIN="$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app/Contents/MacOS/OnTheDial"
           "$BIN" --selftest
-          if strings "$BIN" | grep -F -e '--demo' -e '--uitest' -e 'nudgeLeft' -e 'ONTDEMO_BUILD'; then
+          /usr/bin/strings "$BIN" > "$RUNNER_TEMP/release-strings.txt"
+          if grep -F -e '--demo' -e '--uitest' -e 'nudgeLeft' -e 'ONTDEMO_BUILD' "$RUNNER_TEMP/release-strings.txt"; then
             echo "Release binary still contains demo or uitest controls" >&2
             exit 1
           fi
+          echo "Release string check: no demo or uitest markers"
 
       - name: Light screenshots
         run: |

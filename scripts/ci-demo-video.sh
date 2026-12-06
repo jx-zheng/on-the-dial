@@ -31,11 +31,13 @@ if [[ ! -x "$BIN" ]]; then
   echo "Demo app is missing at $BIN" >&2
   exit 1
 fi
-if ! strings "$BIN" | grep -F -q 'ONTDEMO_BUILD'; then
+DEMO_STRINGS="$(mktemp)"
+/usr/bin/strings "$BIN" > "$DEMO_STRINGS"
+if ! grep -F -q 'ONTDEMO_BUILD' "$DEMO_STRINGS"; then
   echo "DEMO build is missing the demo marker" >&2
   exit 1
 fi
-if ! strings "$BIN" | grep -F -q 'nudgeLeft'; then
+if ! grep -F -q 'nudgeLeft' "$DEMO_STRINGS"; then
   echo "DEMO build is missing the uitest nudge controls" >&2
   exit 1
 fi
