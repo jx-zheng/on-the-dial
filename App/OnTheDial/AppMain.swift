@@ -112,12 +112,7 @@ enum WindowShot {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appendingPathComponent(trimmed + ".png")
         let rep: NSBitmapImageRep?
-        if let image = CGWindowListCreateImage(
-            .null,
-            .optionIncludingWindow,
-            CGWindowID(window.windowNumber),
-            [.boundsIgnoreFraming, .bestResolution]
-        ) {
+        if let image = Self.capture(window) {
             rep = NSBitmapImageRep(cgImage: image)
         } else if let view = window.contentView,
                   let cached = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
@@ -136,6 +131,30 @@ enum WindowShot {
         fflush(stdout)
         #endif
     }
+
+    #if DEBUG || DEMO
+    /// The sheet is its own window. Capturing only the parent records the dimmed game twice.
+    private static func capture(_ window: NSWindow) -> CGImage? {
+        var numbers = [NSNumber(value: UInt32(window.windowNumber))]
+        var extras: [NSWindow] = []
+        if let sheet = window.attachedSheet {
+            extras.append(sheet)
+        }
+        extras.append(contentsOf: window.childWindows ?? [])
+        for extra in extras where extra.isVisible && extra.windowNumber != window.windowNumber {
+            numbers.append(NSNumber(value: UInt32(extra.windowNumber)))
+        }
+        if numbers.count > 1, let image = CGWindowListCreateImageFromArray(.null, numbers as CFArray, [.boundsIgnoreFraming, .bestResolution]) {
+            return image
+        }
+        return CGWindowListCreateImage(
+            .null,
+            .optionIncludingWindow,
+            CGWindowID(window.windowNumber),
+            [.boundsIgnoreFraming, .bestResolution]
+        )
+    }
+    #endif
 }
 
 enum VideoMark {

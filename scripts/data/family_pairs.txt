@@ -29,7 +29,6 @@ Celery stick | Cheese fry
 Poached pear | Pear tart
 Iced tea | Chai latte
 Plain bagel | Everything bagel
-Tomato slice | Tomato bisque
 Boiled egg | Eggs benedict
 Melon cube | Melon sorbet
 Pretzel stick | Soft pretzel
@@ -43,17 +42,13 @@ Rice ball | Fried rice
 Edamame pod | Soy glazed
 Seaweed snack | Fish taco
 Cucumber roll | Spicy tuna
-Mango slice | Mango lassi
 Coconut water | Coconut cream
 Lime soda | Lime pie
-Ginger tea | Ginger snap
 Honey drip | Honey cake
-Peach slice | Peach cobbler
 Plum wedge | Plum pudding
 Fig half | Fig tart
 Date fruit | Sticky toffee
 Raisin box | Oatmeal cookie
-Granola bite | Granola parfait
 Yogurt cup | Frozen yogurt
 Sherbet scoop | Ice cream
 Popsicle stick | Sundae glass
@@ -75,7 +70,6 @@ Hot sauce | Mild sauce
 Salsa verde | Queso dip
 Guacamole scoop | Extra chips
 Hummus spoon | Pita pile
-Olive bite | Olive bar
 Capers few | Capers many
 Anchovy hint | Anchovy pizza
 Tofu cube | Fried tofu
@@ -90,68 +84,35 @@ Veggie burger | Cheeseburger
 Grilled chicken | Fried chicken
 Baked fish | Fish sticks
 Shrimp cocktail | Shrimp scampi
-Clam sip | Clam chowder
 Oyster shy | Oyster shooter
 Crab leg | Crab cake
 Lobster roll | Lobster bisque
-Steak plain | Steak sauce
 Burger rare | Burger well
 Turkey slice | Thanksgiving plate
 Ham sandwich | Holiday ham
-Bacon bit | Bacon pile
 Sausage link | Sausage gravy
-Pancake plain | Pancake stack
 Waffle dry | Waffle syrup
-Crepe plain | Crepe nutella
 Donut hole | Glazed donut
-Muffin plain | Muffin streusel
-Scone plain | Scone clotted
-Croissant plain | Croissant chocolate
 Bagel dry | Bagel schmear
 Toast dry | Toast jam
-Biscuit plain | Biscuit gravy
-Cornbread plain | Cornbread honey
-Roll plain | Roll butter
-Breadstick plain | Breadstick garlic
 Pizza cheese | Pizza supreme
-Calzone plain | Calzone stuffed
-Lasagna corner | Lasagna pan
-Ravioli plain | Ravioli cream
-Gnocchi plain | Gnocchi pesto
-Risotto plain | Risotto mushroom
-Paella spoon | Paella pan
 Curry mild | Curry daring
 Tikka mild | Tikka spicy
-Pho sip | Pho bowl
-Dumpling plain | Dumpling chili
-Bao plain | Bao glazed
 Spring roll | Egg roll
 Satay stick | Satay sauce
-Kebab plain | Kebab loaded
-Gyro bite | Gyro wrap
 Taco soft | Taco loaded
-Burrito plain | Burrito supreme
 Enchilada mild | Enchilada sauce
 Quesadilla cheese | Quesadilla loaded
 Nacho few | Nacho mountain
-Churro plain | Churro sugar
 Flan spoon | Flan caramel
-Pudding cup | Pudding bowl
 Custard spoon | Custard tart
 Brownie edge | Brownie center
-Cookie plain | Cookie dough
 Blondie square | Blondie warm
-Cake plain | Cake frosting
-Cupcake plain | Cupcake tower
 Pie crust | Pie filling
 Tart shell | Tart fruit
-Cheesecake plain | Cheesecake topping
-Macaron plain | Macaron box
-Truffle plain | Truffle box
 Fudge square | Fudge tin
 Brittle shard | Brittle bag
 Popcorn kernel | Popcorn bucket
-Cracker plain | Cracker stack
 Chip one | Chip bag
 Nut one | Nut mix
 Seed sprinkle | Seed mix
@@ -163,18 +124,10 @@ Honey thread | Honey jar
 Syrup drop | Syrup pour
 Cream splash | Cream cloud
 Milk splash | Milk glass
-Foam sip | Foam crown
 Espresso shot | Espresso dessert
-Latte plain | Latte caramel
 Cappuccino dry | Cappuccino cocoa
 Americano black | Americano sweet
 Cold brew | Sweet brew
-Matcha plain | Matcha latte
-Chai plain | Chai dirty
-Kombucha sip | Kombucha bottle
-Kefir sip | Kefir smoothie
-Broth sip | Broth bowl
-Stock sip | Stock pot
 Gravy drip | Gravy boat
 Sauce dab | Sauce ladle
 Dressing drop | Dressing pour
@@ -201,12 +154,10 @@ Paprika dust | Paprika rub
 Cumin pinch | Cumin rub
 Garlic hint | Garlic bread
 Onion raw | Onion caramel
-Ginger slice | Ginger candy
 Turmeric pinch | Turmeric latte
 Sesame seed | Sesame sauce
 Soy drop | Soy glaze
 Miso dab | Miso soup
-Wasabi dot | Wasabi pile
 Pickled ginger | Ginger candy
 Nori sheet | Nori snack
 Rice vinegar | Rice wine
@@ -214,19 +165,14 @@ Mirin drop | Mirin glaze
 Fish sauce | Fish stew
 Coconut milk | Coconut curry
 Peanut dab | Peanut sauce
-Tahini dab | Tahini bowl
 Yogurt dab | Yogurt sauce
 Cream cheese | Cheese board
 Ricotta spoon | Ricotta toast
-Mozzarella slice | Mozzarella stick
-Parmesan dust | Parmesan pile
 Feta crumble | Feta salad
 Goat cheese | Cheese plate
 Brie wedge | Brie baked
 Camembert shy | Camembert ripe
 Cheddar mild | Cheddar aged
-Swiss slice | Swiss melt
-Provolone slice | Provolone melt
 Pepper jack | Jack mild
 Colby cube | Colby melt
 Cottage cheese | Cheese dip
@@ -241,12 +187,9 @@ Corn raw | Corn grilled
 Pea raw | Pea soup
 Bean raw | Bean chili
 Lentil dry | Lentil dal
-Grain bowl | Grain feast
-Porridge plain | Porridge toppings
 Oats dry | Oats overnight
 Cereal dry | Cereal milk
 Granola dry | Granola yogurt
-Muesli plain | Muesli fruit
 Bread heel | Bread basket
 Crust only | Soft center
 End piece | Middle slice
@@ -254,48 +197,23 @@ Burnt edge | Golden edge
 Rare center | Well edge
 Char hint | Char heavy
 Smoke hint | Smoke house
-Grill mark | Grill feast
-Roast plain | Roast dinner
-Bake plain | Bake sale
 Fry light | Fry basket
-Steam plain | Steam bun
-Boil plain | Boil dinner
-Simmer quiet | Simmer feast
 Sear quick | Sear crust
-Braise long | Braise bowl
-Stew spoon | Stew pot
-Soup sip | Soup mug
-Salad leaf | Salad bowl
 Sandwich half | Sandwich stack
 Wrap light | Wrap loaded
-Pocket plain | Pocket stuffed
-Skewer plain | Skewer feast
-Plate sparse | Plate piled
-Bowl small | Bowl deep
 Spoon taste | Spoonful feast
-Bite careful | Bite bold
 Sip polite | Gulp happy
 Nibble shy | Mouthful joy
 Crumb left | Plate clean
-Leftover bit | Leftover feast
-Midnight snack | Midnight feast
-Breakfast quiet | Breakfast feast
-Lunch plain | Lunch spread
 Dinner simple | Dinner spread
 Supper light | Supper hearty
 Brunch quiet | Brunch buffet
 Picnic simple | Picnic spread
-Potluck shy | Potluck table
-Barbecue plain | Barbecue platter
-Cookout simple | Cookout feast
 Tailgate chip | Tailgate spread
-Street bite | Street feast
 Food truck | Food hall
 Diner coffee | Diner platter
 Cafe pastry | Cafe lunch
-Bistro bite | Bistro menu
 Deli sandwich | Deli counter
-Bakery roll | Bakery box
 Market peach | Market haul
 Farm stand | Farm basket
 Garden tomato | Garden haul
@@ -303,39 +221,26 @@ Orchard apple | Orchard bag
 Berry patch | Berry basket
 Honey stand | Honey jar
 Maple drip | Maple jug
-Cider sip | Cider mug
 Lemonade stand | Lemonade pitcher
-Cocoa mug | Cocoa pot
-Punch cup | Punch bowl
 Soda can | Soda float
 Sparkling water | Sparkling toast
 Still water | Festive punch
-Juice box | Juice pitcher
-Smoothie cup | Smoothie bowl
 Shake small | Shake large
 Float small | Float tall
 Sundae spoon | Sundae glass
 Cone small | Cone piled
-Cup small | Cup piled
 Pint quiet | Pint party
-Slice thin | Slice generous
 Portion modest | Portion heaping
 Serving light | Serving hearty
 Taste test | Full plate
 Appetizer bite | Main plate
 Side dish | Main course
-Dessert bite | Dessert plate
 Palate clean | Palate happy
 Bitter note | Sweet finish
 Sour snap | Sweet melt
 Salty rim | Sweet rim
-Umami hint | Umami bowl
 Heat whisper | Heat dare
-Cool bite | Warm bite
 Crunch quiet | Crunch loud
-Creamy bite | Crispy bite
-Tender bite | Chewy bite
-Flaky bite | Dense bite
 Airy bite | Hearty bite
 Light bite | Rich bite
 Fresh bite | Aged bite
@@ -385,8 +290,6 @@ Flat soda | Lively soda
 Warm soda | Iced soda
 Melted scoop | Firm scoop
 Soft serve | Hard scoop
-Swirl plain | Swirl loaded
-Topping none | Topping pile
 Cherry none | Cherry on
 Whip none | Whip cloud
 Sprinkle none | Sprinkle storm
@@ -469,7 +372,6 @@ Autumn drizzle | Winter sleet
 Morning frost | Afternoon thaw
 Dawn mist | Noon glare
 Twilight glow | Midnight dark
-Starry night | Cloudy night
 Clear sky | Storm sky
 Blue hour | Golden hour
 Sunrise walk | Sunset crowd
@@ -482,7 +384,6 @@ Rain on tin | Rain on glass
 Thunder far | Thunder close
 Wind chime | Wind howl
 Birdsong | Car horn
-Cricket night | Siren night
 Owl call | Dog bark
 Cat purr | Crowd cheer
 Baby laugh | Baby cry
@@ -497,9 +398,7 @@ Page turn | Door slam
 Floorboard creak | Dance floor
 Pencil scratch | Drum solo
 Raindrop | Downpour
-Drizzle coat | Raincoat day
 Puddle hop | Flood watch
-Snow flurry | Blizzard day
 Snowflake | Snowball fight
 Icicle drip | Ice storm
 Fog bank | Clear horizon
@@ -591,9 +490,7 @@ Study carrel | Study group
 Lecture hall | Seminar table
 Lab report | Lab party
 Recess bell | Dismissal bell
-First day | Last day
 Report card | Summer break
-Field trip | Snow day
 Permission slip | Free period
 Locker slam | Library pass
 Cafeteria tray | Packed lunch
@@ -649,7 +546,6 @@ Dance shy | Dance floor
 Slow dance | Line dance
 First dance | Last call
 Coat check | Walk home
-Night bus | Night walk
 Street quiet | Street alive
 Lamp post | Marquee
 Neon open | Lights out
@@ -657,7 +553,6 @@ Closed sign | Grand opening
 Grand opening | Quiet Tuesday
 Weekday errand | Saturday plan
 Sunday reset | Monday rush
-Payday | Bill day
 Piggy bank | Splurge
 Coupon clip | Full price
 Thrift find | Designer tag
@@ -683,23 +578,18 @@ Night owl | Early bird
 Midnight oil | Morning light
 Insomnia | Deep sleep
 Power nap | All nighter
-Rest day | Double shift
-Sick day | Work marathon
-Vacation day | Overtime
 Long weekend | Short week
 Holiday monday | Working saturday
 Summer friday | Winter monday
 Beach book | Briefcase
 Novel afternoon | Spreadsheet afternoon
 Crossword | Deadline
-Puzzle night | Payroll night
 Board game | Budget meeting
 Card game | Contract review
 Chess clock | Shot clock
 Checkers | Tournament
 Backyard game | League game
 Pickup game | Championship
-Practice lap | Race day
 Warmup jog | Finish line
 Stretching | Personal record
 Easy pace | Sprint
@@ -731,15 +621,12 @@ Homecoming | Departure gate
 Welcome home | See you soon
 Door unlocked | Door bolted
 Lights on | Lights dim
-Table set | Table cleared
 Dishes done | Dishes waiting
 Bed made | Bed unmade
 Laundry folded | Laundry mountain
 Toys away | Toys everywhere
 Shoes lined | Shoes piled
 Coat hung | Coat dropped
-Keys bowl | Keys lost
-Mail opened | Mail pile
 Plant watered | Plant thirsty
 Pet fed | Pet waiting
 Dog walk | Dog nap
@@ -811,7 +698,6 @@ Piggy saved | Splurge night
 Sale rack | Full price
 Generic brand | Name brand
 Store brand | Farmers market
-Coupon day | Treat day
 Repair shop | New model
 Duct tape | Replacement
 Hand tool | Power tool
@@ -911,7 +797,6 @@ Radiator | Space heater
 Fireplace | Furnace
 Quilt | Weighted blanket
 Sheet | Duvet
-Pillow flat | Pillow pile
 Twin bed | King bed
 Bunk | Suite
 Guest room | Master quiet
@@ -1031,7 +916,6 @@ Moon tide | Neap
 Storm surge | Calm sea
 Whitecap | Glass water
 Following sea | Headwind
-Tailwind | Headwind day
 Downwind | Upwind
 Lee shore | Windward
 Sheltered cove | Exposed point
@@ -1050,7 +934,6 @@ Map case | Memory
 Compass bearing | Gut feeling
 Sunrise start | Lazy start
 Headlamp | Daylight
-Gaiters | Sandals day
 Trekking pole | Bare hands
 Blister | Easy mile
 Summit photo | Trailhead photo
@@ -1124,7 +1007,6 @@ Golden minute | Blue minute
 Long shadow | Short shadow
 High sun | Low sun
 Solstice | Equinox
-Longest day | Shortest day
 Midsummer | Midwinter
 Harvest | Planting
 First frost | Last frost
@@ -1216,14 +1098,11 @@ Booth | Bar stool
 Window booth | Kitchen pass
 Corner table | Center table
 Private room | Shared table
-Date night | Family night
 Anniversary | Tuesday
 Celebration | Ordinary
 Special | Everyday
 Rare treat | Daily bread
 Once a year | Every week
-Holiday only | Any day
-Feast day | Fast day
 Abundance | Enough
 Plenty | Exact amount
 Overflow | Measured
@@ -1234,7 +1113,6 @@ Ocean | Sip
 River | Trickle
 Flood | Mist
 Deluge | Dew
-Monsoon | Drizzle day
 Cloudburst | Sun shower
 Hail | Sprinkle
 Sleet | Flurry
@@ -1318,7 +1196,6 @@ Waitlist | Walk up
 Preorder | In stock
 Backorder | Ready now
 Ships later | Take home
-Delivery window | Same day
 Porch drop | Handed over
 Doorbell camera | Knock hello
 Package pile | Empty step
@@ -1342,7 +1219,6 @@ First look | Final walk
 Offer | Accepted
 Inspection | All clear
 Moving box | Unpacked shelf
-Blank wall day | Pictures hung
 First night | Settled in
 New neighbor | Old friend
 Wave hello | Long chat
@@ -1428,7 +1304,6 @@ Tart cherry | Sweet cherry
 Sour apple | Honeycrisp
 Green apple | Caramel dip
 Crabapple | Apple butter
-Pear slice | Pear tartlet
 Quince | Quince paste
 Persimmon | Persimmon pudding
 Pomegranate | Pomegranate juice
@@ -1437,7 +1312,6 @@ Papaya | Papaya boat
 Guava | Guava paste
 Passionfruit | Passionfruit curd
 Lychee | Lychee ice
-Dragonfruit | Dragonfruit bowl
 Starfruit | Starfruit garnish
 Plantain | Plantain chip
 Yam | Sweet potato pie
@@ -1502,12 +1376,10 @@ Lentil red | Lentil loaf
 Split pea | Split pea soup
 Barley | Barley stew
 Farro | Farro salad
-Millet | Millet bowl
 Buckwheat | Soba
 Quinoa red | Quinoa salad
 Wild rice | Rice pilaf
 Brown rice | Rice pudding
-White rice | Fried rice day
 Sticky rice | Mango rice
 Jasmine | Coconut rice
 Basmati | Biryani
@@ -1535,17 +1407,14 @@ Naan | Naan garlic
 Pita | Pita pocket
 Tortilla corn | Tortilla flour
 Arepa | Arepa stuffed
-Injera | Injera feast
 Crumpet | Crumpet butter
 English muffin | Eggs muffin
-Bagel plain day | Bagel loaded
 Bialy | Bialy onion
 Pretzel soft | Pretzel mustard
 Soft roll | Slider bun
 Brioche | Brioche french
 Challah | Challah toast
 Panettone | Panettone toast
-Stollen | Stollen slice
 Hot cross | Easter morning
 King cake | Mardi gras
 Fruitcake | Fruitcake brave
@@ -1554,39 +1423,25 @@ Angel food | Devil food
 Sponge | Trifle
 Genoise | Layer cake
 Cheesecake ny | Cheesecake fruit
-Tiramisu | Tiramisu cup
 Pavlova | Pavlova berry
 Meringue | Lemon meringue
-Macaron box day | Macaron one
 Profiterole | Cream puff
 Eclair | Eclair chocolate
 Cannoli | Cannoli shell
-Baklava | Baklava piece
 Knafeh | Knafeh warm
-Churro sugar day | Churro chocolate
-Beignet | Beignet pile
-Funnel cake | Funnel bite
 Elephant ear | Fair ear
 Cotton candy | Cotton candy stick
-Caramel apple day | Candy apple
 Taffy | Saltwater taffy
-Fudge shop | Fudge piece
-Praline | Praline box
-Brittle peanut | Brittle shard day
-Divinity | Divinity piece
 Marshmallow roast | Marshmallow bag
-Smore | Smore night
 Graham | Graham s'more
 Chocolate square | Chocolate fountain
 Truffle shop | Truffle one
-Bonbon | Bonbon box
 Peppermint | Peppermint bark
 Candy cane | Candy cane cocoa
 Gingerbread | Gingerbread house
 Sugar cookie | Iced cookie
 Shortbread | Shortbread tin
 Biscotti | Biscotti coffee
-Madeleine | Madeleine tea
 Financier | Financier almond
 Palmier | Palmier sugar
 Rugelah | Rugelah tin
@@ -1595,36 +1450,21 @@ Kolache | Kolache fruit
 Empanada | Empanada party
 Samosa | Samosa chutney
 Spring roll fresh | Spring roll fried
-Dumpling steam | Dumpling pan
-Bao plain day | Bao pork
 Gyoza | Gyoza crisp
 Wonton | Wonton soup
-Potsticker | Potsticker pile
 Xiaolongbao | Soup dumpling
 Har gow | Har gow steamer
-Shumai | Shumai plate
-Onigiri plain | Onigiri feast
 Maki | Maki roll
 Nigiri | Nigiri set
-Sashimi | Sashimi plate
-Poke | Poke bowl
-Ceviche | Ceviche cup
 Tartare | Tartare toast
-Carpaccio | Carpaccio plate
-Crudo | Crudo bite
 Oyster raw | Oyster grilled
 Clam raw | Clam linguine
-Mussel pot | Mussel fry
 Scallop seared | Scallop raw
-Shrimp cocktail day | Shrimp boil
-Crab cake day | Crab leg feast
-Lobster roll day | Lobster tail
 Octopus | Octopus grill
 Squid | Calamari
 Anchovy toast | Anchovy shy
 Sardine | Sardine toast
 Mackerel | Mackerel grill
-Salmon | Salmon plate
 Trout | Trout almond
 Cod | Fish and chips
 Halibut | Halibut cheek
@@ -1641,11 +1481,9 @@ Chicken soup | Chicken roast
 Turkey sandwich | Turkey dinner
 Duck | Duck confit
 Goose | Goose dinner
-Quail | Quail plate
 Cornish hen | Hen roast
 Meatball | Meatball sub
 Meatloaf | Meatloaf sandwich
-Pot roast | Pot roast sandwich
 Brisket | Brisket sandwich
 Ribs | Rib platter
 Pulled pork | Pork plate
@@ -1662,17 +1500,9 @@ Smash burger | Pub burger
 Veggie patty | Beyond burger
 Black bean burger | Bean burger
 Portobello | Portobello burger
-Falafel wrap | Falafel plate
-Shawarma | Shawarma plate
-Gyro plate | Gyro fry
-Kebab plate | Kebab wrap
-Satay plate | Satay pile
-Tandoori | Tandoori feast
-Butter chicken | Chicken tikka day
 Palak | Palak paneer
 Chana | Chana masala
 Dal | Dal fry
-Biryani day | Biryani feast
 Korma mild | Vindaloo
 Thai basil | Thai curry
 Green curry | Red curry
@@ -1682,61 +1512,12 @@ Drunken noodle | Noodle soup
 Ramen tonkotsu | Ramen shoyu
 Udon | Udon tempura
 Soba cold | Soba hot
-Pho bowl day | Pho feast
-Bun | Bun bowl
-Banh mi | Banh mi feast
-Spring roll day | Summer roll
-Satay day | Laksa
 Rendang | Nasi
-Gado gado | Satay pile day
 Adobo | Adobo rice
-Sinigang | Sinigang bowl
-Lumpia | Lumpia pile
-Lechon bite | Lechon feast
-Jerk | Jerk plate
 Curry goat | Goat roti
 Oxtail | Oxtail gravy
 Jollof | Jollof party
-Egusi | Egusi bowl
-Injera day | Injera feast day
-Tagine | Tagine pot
-Couscous | Couscous feast
-Shakshuka | Shakshuka pan
-Hummus plate | Hummus feast
-Falafel day | Mezze
-Tabbouleh | Tabbouleh bowl
-Fattoush | Fattoush plate
-Baba ganoush | Baba pile
-Dolma | Dolma plate
-Spanakopita | Spanakopita piece
-Moussaka | Moussaka slice
-Souvlaki | Souvlaki plate
-Paella day | Paella feast
-Tapas | Tapas table
-Gazpacho | Gazpacho cup
-Tortilla espanola | Tortilla slice
-Churro day | Churro chocolate day
-Croquette | Croquette pile
-Empanada day | Empanada feast
-Arepa day | Arepa feast
-Pupusa | Pupusa pile
 Tamale | Tamale stack
-Elote | Elote cup
-Esquites | Esquites cup
-Pozole | Pozole bowl
-Menudo | Menudo bowl
-Mole | Mole plate
-Enchilada day | Enchilada feast
-Chile relleno day | Relleno plate
-Tostada | Tostada pile
-Sope | Sope plate
-Gordita | Gordita plate
-Quesadilla day | Quesadilla feast
-Fajita day | Fajita feast
-Nacho day | Nacho feast
-Guac | Guac bowl
-Salsa roja | Salsa verde day
-Pico | Pico pile
 Crema | Crema drizzle
 Queso | Queso flood
 Chip few | Chip mountain
@@ -1748,221 +1529,58 @@ Tamarind | Tamarind drink
 Limeade | Limeade pitcher
 Aguas | Aguas pitcher
 Paleta | Paleta drip
-Nieve | Nieve cup
 Churro ice | Ice cream taco
 Concha | Concha coffee
-Pan dulce | Pan dulce box
 Bolillo | Torta
 Telera | Torta pile
-Cemita | Cemita feast
-Pambazo | Pambazo plate
-Mollete | Mollete plate
-Huevos | Huevos plate
-Chilaquiles | Chilaquiles plate
-Migas | Migas plate
 Breakfast taco | Taco feast
-Biscuit taco | Biscuit gravy day
 Hash brown | Hash skillet
-Home fry | Home fry pile
-Grits day | Shrimp and grits
-Oatmeal day | Oatmeal toppings
-Porridge day | Porridge feast
-Congee | Congee feast
-Jook | Jook bowl
-Rice porridge day | Rice porridge feast
-Miso breakfast | Miso feast
 Tamago | Tamago set
-Onsen egg | Egg benedict day
 Soft egg | Hard egg
-Scramble | Scramble feast
-Omelet plain | Omelet loaded
-Frittata | Frittata slice
-Quiche | Quiche slice
 Souffle | Souffle rise
-Dutch baby | Dutch baby pile
 Pancake one | Pancake tower
-Waffle one | Waffle pile
-French toast one | French toast pile
-Crepe one | Crepe pile
-Blintz | Blintz pile
-Latke | Latke pile
 Potato pancake | Applesauce
-Hash | Hash feast
-Corned hash | Hash browns day
-Sausage patty | Sausage pile
-Bacon strip | Bacon pile day
-Ham slice day | Ham feast
 Canadian bacon | Back bacon
 Spam | Spam musubi
-Tofu scramble | Tofu feast
 Tempeh | Tempeh bacon
 Seitan | Seitan sandwich
 Jackfruit | Jackfruit taco
-Mushroom steak | Mushroom feast
 Cauliflower steak | Cauliflower wing
-Zucchini noodle day | Pasta night
-Spaghetti | Spaghetti feast
 Penne | Penne vodka
-Rigatoni | Rigatoni pile
 Fusilli | Fusilli salad
 Farfalle | Farfalle pesto
 Orecchiette | Orecchiette sausage
-Cavatelli | Cavatelli pile
 Tortellini | Tortellini soup
-Ravioli day | Ravioli feast
-Agnolotti | Agnolotti plate
-Lasagna day | Lasagna feast
-Manicotti | Manicotti pan
-Cannelloni | Cannelloni pan
-Gnocchi day | Gnocchi feast
-Spaetzle | Spaetzle pile
-Pierogi | Pierogi pile
-Pelmeni | Pelmeni bowl
-Vareniki | Vareniki plate
-Khinkali | Khinkali plate
-Manti | Manti plate
 Baozi | Baozi basket
 Xiaolong | Xiaolong basket
-Jiaozi | Jiaozi plate
-Mandu | Mandu plate
-Momo | Momo plate
 Gyozas | Gyoza plate
 Potstickers | Potsticker feast
-Spring rolls | Spring roll plate
-Summer rolls | Summer roll plate
 Fresh roll | Fried roll
-Banh cuon | Banh cuon plate
-Rice paper | Rice paper feast
-Noodle soup day | Noodle feast
-Ramen day | Ramen feast
-Udon day | Udon feast
-Soba day | Soba feast
-Pho day | Pho feast day
-Laksa day | Laksa bowl
-Tom yum | Tom yum bowl
-Tom kha | Tom kha bowl
-Hot and sour | Hot sour bowl
-Wonton soup day | Wonton feast
-Egg drop | Egg drop bowl
-Miso day | Miso feast day
-Clam chowder day | Chowder feast
-Bisque | Bisque cup
-Lobster bisque day | Bisque feast
-Gumbo day | Gumbo pot
-Jambalaya | Jambalaya pot
-Etouffee | Etouffee plate
 Red beans | Red beans rice
-Hoppin john | Hoppin feast
 Gumbo zherbs | Greens pot
-Collards day | Collard feast
-Potlikker day | Potlikker feast
-Cornbread day | Cornbread feast
-Hushpuppy | Hushpuppy pile
 Fried okra | Okra stew
-Black eyed | Black eyed feast
-Succotash day | Succotash feast
 Brunswick | Brunswick stew
-Burgoo | Burgoo pot
-Chili day | Chili feast
 Cincinnati | Texas bowl
 White chili | Red chili
 Verde chili | Rojo chili
-Posole day | Posole feast
-Menudo day | Menudo feast
-Caldo | Caldo bowl
-Sancocho | Sancocho pot
-Ajiaco | Ajiaco bowl
-Cazuela | Cazuela pot
-Feijoada | Feijoada pot
-Moqueca | Moqueca pot
-Vatapa | Vatapa bowl
-Acaraje | Acaraje plate
 Pao de queijo | Cheese bread
-Brigadeiro | Brigadeiro box
-Churro brazilian | Churro pile
-Coxinha | Coxinha pile
-Pastel | Pastel pile
-Esfiha | Esfiha plate
-Kibe | Kibe plate
-Tabule | Tabule bowl
-Fatayer | Fatayer plate
 Manakish | Manakish zaatar
-Zaatar | Zaatar pile
-Labneh | Labneh plate
-Foul | Foul bowl
-Koshari | Koshari bowl
-Ful | Ful plate
-Taameya | Taameya pile
-Molokhia | Molokhia bowl
-Koshary | Koshary feast
-Mahshi | Mahshi plate
 Macarona | Macarona bechamel
-Fattah | Fattah plate
-Musakhan | Musakhan plate
-Maqluba | Maqluba pot
-Mansaf | Mansaf feast
-Kabsa | Kabsa pot
-Mandi | Mandi pot
-Haneeth | Haneeth plate
-Saleeg | Saleeg bowl
-Jareesh | Jareesh bowl
-Harees | Harees bowl
-Tharid | Tharid bowl
-Samboosa | Samboosa pile
-Luqaimat | Luqaimat pile
-Basbousa | Basbousa piece
-Kunafe | Kunafe plate
-Baklava day | Baklava feast
 Kunafa | Kunafa warm
-Qatayef | Qatayef pile
 Maamoul | Maamoul tin
-Ghriba | Ghriba pile
-Mhencha | Mhencha slice
 Kaab el ghzal | Gazelle horn
-Chebakia | Chebakia pile
-Sellou | Sellou bowl
 Baghrir | Baghrir honey
-Msemen | Msemen pile
-Harira | Harira bowl
-Bissara | Bissara bowl
-Lablabi | Lablabi bowl
-Chakchouka | Chakchouka pan
 Shakshouka | Shakshuka feast
-Menemen | Menemen pan
 Sucuk | Sucuk eggs
-Borek | Borek slice
-Gozleme | Gozleme plate
 Pide | Pide boat
-Lahmacun | Lahmacun plate
-Doner | Doner plate
-Iskender | Iskender plate
-Adana | Adana plate
 Urfa | Urfa kebab
-Shish | Shish plate
-Kofta | Kofta plate
-Kofte | Kofte plate
-Kibbeh | Kibbeh plate
-Sfiha | Sfiha plate
-Fatayer spinach | Fatayer feast
-Sambousek | Sambousek pile
-Falafel lebanese | Falafel feast
-Shawarma day | Shawarma feast
 Manoushe | Manoushe zaatar
 Kaak | Kaak sesame
 Simit | Simit sesame
 Poğaça | Pogaca pile
-Acma | Acma pile
 Lokma | Lokma honey
-Tulumba | Tulumba pile
 Baklava pistachio | Baklava walnut
-Kadaif | Kadaif piece
-Revani | Revani piece
-Sutlac | Sutlac cup
-Kazandibi | Kazandibi piece
-Asure | Asure bowl
-Lokum | Lokum box
 Turkish delight | Delight box
-Halva | Halva slice
 Tahini halva | Halva pistachio
 Sesame halva | Halva marble
 Date halva | Halva square
@@ -1970,17 +1588,12 @@ Nut halva | Halva tin
 Honey halva | Halva piece
 Chocolate halva | Halva bite
 Marble halva | Halva slab
-Pistachio | Pistachio pile
-Almond | Almond pile
-Walnut | Walnut pile
 Pecan | Pecan pie
 Hazelnut | Hazelnut spread
-Cashew | Cashew pile
 Macadamia | Macadamia cookie
 Brazil nut | Mixed nut
 Pine nut | Pesto
 Chestnut | Chestnut roast
-Peanut | Peanut brittle day
 Soy nut | Soy snack
 Sunflower seed | Sunflower butter
 Pumpkin seed | Pepita
@@ -2005,16 +1618,13 @@ Star anise | Pho star
 Bay leaf | Bay stew
 Kaffir | Kaffir curry
 Lemongrass | Lemongrass soup
-Galangal | Tom kha day
 Turmeric root | Turmeric rice
-Ginger root | Ginger tea day
 Garlic head | Garlic sauce
 Shallot head | Shallot crisp
 Onion yellow | Onion red
 Leek white | Leek green
 Scallion white | Scallion green
 Chive | Chive blossom
-Dill weed | Dill pickle day
 Parsley flat | Parsley curly
 Cilantro bunch | Cilantro stem
 Mint bunch | Mint sauce
@@ -2030,66 +1640,27 @@ Savory | Savory bean
 Lavender | Lavender shortbread
 Rose water | Rose syrup
 Orange blossom | Blossom syrup
-Vanilla bean day | Vanilla extract
 Tonka | Tonka shy
 Cocoa nib | Cocoa drink
-Coffee bean | Coffee cup
-Tea leaf | Tea pot
-Matcha tin | Matcha bowl
 Hojicha | Hojicha latte
-Genmaicha | Genmaicha cup
-Sencha | Sencha cup
-Gyokuro | Gyokuro cup
-Jasmine tea | Jasmine cup
 Earl grey | Earl latte
 English breakfast | Breakfast tea
 Assam | Assam milk
-Darjeeling | Darjeeling cup
-Oolong | Oolong cup
-Pu erh | Pu erh cup
-White tea | White cup
-Green tea | Green cup
-Black tea | Black cup
-Herbal blend | Herbal cup
-Chamomile | Chamomile cup
-Peppermint tea | Peppermint cup
 Rooibos | Rooibos latte
 Hibiscus | Hibiscus cooler
 Lemon verbena | Verbena cup
-Lemongrass tea | Lemongrass cup
-Ginger tea cup | Ginger cooler
 Turmeric tea | Golden milk
-Chai cup | Chai pot
-Masala | Masala cup
-Thai tea | Thai tea sweet
-Bubble tea | Bubble few
-Boba | Boba pile
 Taro | Taro milk
 Brown sugar | Brown sugar boba
-Fruit tea | Fruit tea ice
 Sparkling tea | Still tea
-Kombucha ginger | Kombucha plain
-Kefir plain | Kefir berry
 Lassi sweet | Lassi salt
 Ayran | Ayran salty
 Doogh | Doogh mint
 Buttermilk | Buttermilk biscuit
 Kefir water | Kefir milk
-Yogurt drink | Yogurt bowl
-Skyr | Skyr bowl
-Quark | Quark bowl
-Fromage blanc | Fromage pile
-Labneh day | Labneh feast
-Greek yogurt | Greek pile
-Regular yogurt | Yogurt drink day
-Cottage | Cottage pile
-Ricotta day | Ricotta feast
 Mascarpone | Mascarpone tiramisu
-Cream cheese day | Cream cheese feast
 Neufchatel | Neufchatel bagel
-Boursin | Boursin bite
 Goat log | Goat crumble
-Feta block | Feta crumble day
 Halloumi | Halloumi grill
 Paneer | Paneer tikka
 Queso fresco | Queso fundido
@@ -2102,10 +1673,7 @@ Asiago | Asiago melt
 Fontina | Fontina melt
 Gruyere | Gruyere melt
 Comte | Comte wedge
-Emmental | Emmental slice
-Jarlsberg | Jarlsberg slice
 Gouda young | Gouda aged
-Edam | Edam slice
 Leyden | Leyden cumin
 Manchego | Manchego wedge
 Idiazabal | Idiazabal wedge
@@ -2117,18 +1685,14 @@ Gorgonzola | Gorgonzola dolce
 Stilton | Stilton brave
 Blue mild | Blue brave
 Brie young | Brie ripe
-Camembert day | Camembert feast
 Epoisses | Epoisses brave
 Taleggio | Taleggio melt
-Raclette | Raclette night
-Fondue | Fondue pot
 Cheese pull | Cheese shy
 Nacho cheese | Real cheese
 American slice | Cheddar block
 Velveeta | Queso real
 Spray can | Grated fresh
 Shaker parm | Wedge parm
-String cheese | Cheese board day
 Babybel | Cheese cave
 Laughing cow | Brie wheel
 Cream cheese tub | Cream cheese block
@@ -2138,7 +1702,6 @@ Aerosol | Hand whip
 Canned cream | Pouring cream
 Half and half | Heavy cream
 Whole milk | Skim
-Two percent | Cream top day
 Raw milk | Pasteurized
 Oat carton | Dairy glass
 Almond carton | Dairy latte
@@ -2153,18 +1716,13 @@ Splash oat | Extra dairy
 Foam dairy | Foam oat
 Steamed milk | Steamed oat
 Microfoam | Big foam
-Latte art | Latte plain day
 Heart foam | Foam none
 Cortado | Cortado oat
 Gibraltar | Gibraltar oat
 Macchiato | Macchiato oat
-Cappuccino day | Cappuccino oat
 Flat white | Flat white oat
 Long black | Long black oat
-Americano day | Americano oat
 Red eye | Red eye oat
-Dirty chai | Chai plain day
-Dirty matcha | Matcha plain day
 Mocha | Mocha oat
 White mocha | Mocha dark
 Peppermint mocha | Mocha plain
@@ -2173,14 +1731,12 @@ Vanilla latte | Espresso ristretto
 Hazelnut latte | Espresso lungo
 Pumpkin latte | Espresso doppio
 Gingerbread latte | Espresso solo
-Eggnog latte | Espresso day
 Honey latte | Espresso pull
 Maple latte | Espresso crema
 Brown sugar latte | Espresso tiger
 Lavender latte | Espresso clean
 Rose latte | Espresso floral
 Cardamom latte | Espresso spice
-Turmeric latte day | Espresso gold
 Beet latte | Espresso earth
 Charcoal latte | Espresso black
 Activated | Espresso simple
@@ -2230,9 +1786,6 @@ Ethiopia natural | Washed cup
 Honey process | Natural funk
 Anaerobic | Clean cup
 Experimental | Classic cup
-Floral cup | Chocolate cup
-Berry cup | Nut cup
-Citrus cup | Cocoa cup
 Tea like | Syrupy
 Bright | Round
 Juicy | Baking spice
@@ -2240,11 +1793,9 @@ Delicate | Bold cup
 Tea finish | Long finish
 Short cup | Lingering
 Clean | Muddy
-Sweet cup | Bitter cup
 Balanced | Wild
 Comforting | Surprising cup
 Familiar cup | New origin
-Morning cup | Afternoon cup
 One cup | Bottomless
 Small cup | Mug
 Demitasse day | Bowl latte
@@ -2330,7 +1881,6 @@ Thank the server | Vanish
 Bus own table | Leave a mess
 Push in chair | Chair out
 Napkin folded | Napkin tossed
-Plate stacked | Plate left
 Crumb swept | Crumb trail
 Goodbye said | Ghost exit
 See you soon | Never again
@@ -2393,7 +1943,6 @@ Pass the bowl | Individual plate
 Serving spoon | Personal fork
 Second pass | One plate each
 Leftovers boxed | Finished
-Doggy bag day | Clean plate day
 Walk home full | Taxi full
 Porch light on | Dark house
 Key in lock | Spare under mat
@@ -2455,7 +2004,6 @@ Ergonomic | Whatever chair
 Second monitor | Laptop only
 Paper note | Digital only
 Pen | Stylus
-Notebook day | Notes app day
 Sketch margin | Slide deck
 Whiteboard photo | Clean board
 Sticky note | Task app
@@ -2500,7 +2048,6 @@ Lights out night | One more scroll
 Sleep comes | Sleep fights
 Dream soft | Dream none
 Morning again | Still night
-Another day | Same day
 Fresh start | Carry over
 Blank page | Unfinished
 New list | Old list
@@ -2642,3 +2189,456 @@ Changed you | Passed through
 Kept | Let go
 Carried | Set down
 Beginning again | Finished for good
+Pebble | Boulder
+Whisper | Siren
+Drizzle | Monsoon
+Candle | Searchlight
+Nap | Hibernation
+Hint | Billboard
+Mouse | Mammoth
+Brook | Cataract
+Spark | Inferno
+Breeze | Typhoon
+Pond | Abyss
+Shack | Citadel
+Sketch | Fresco
+Hum | Aria
+Acorn | Sequoia
+Matchstick | Pyre
+Doodle | Tapestry
+Ripple | Maelstrom
+Glance | Vigil
+Amble | Stampede
+Nickel | Ransom
+Ember | Zenith
+Murmur | Cannon
+Speck | Planet
+Puddle | Reservoir
+Cottage | Cathedral
+Flicker | Beacon
+Mumble | Sermon
+Thread | Cable
+Dewdrop | Deluge
+Lane | Freeway
+Alley | Boulevard
+Hamlet | Metropolis
+Canoe | Liner
+Skiff | Galleon
+Cart | Locomotive
+Scooter | Jetliner
+Chord | Orchestra
+Solo | Chorus
+Whistle | Anthem
+Lullaby | Requiem
+Jingle | Overture
+Haiku | Epic
+Caption | Treatise
+Postcard | Atlas
+Snapshot | Documentary
+Cameo | Biopic
+Extra | Headliner
+Understudy | Diva
+Rehearsal | Premiere
+Matinee | Gala
+Footnote | Headline
+Asterisk | Banner
+Margin | Masthead
+Pencil | Chisel
+Crayon | Oilpaint
+Charcoal | Bronze
+Clay | Marble
+Twine | Chain
+Safety | Anchor
+Velcro | Weld
+Tape | Rivet
+Staple | Ibeam
+Thumbtack | Spike
+Paperclip | Shackle
+Rubber | Steel
+Balsa | Teak
+Foam | Concrete
+Gauze | Kevlar
+Tissue | Canvas
+Silk | Denim
+Chiffon | Tweed
+Lace | Cordura
+Satin | Flannel
+Voile | Corduroy
+Organza | Burlap
+Tulle | Hessian
+Muslin | Sailcloth
+Linen | Leather
+Cotton | Armor
+Feather | Anvil
+Bubble | Safe
+Balloon | Bunker
+Kite | Airliner
+Glider | Rocket
+Raft | Destroyer
+Dinghy | Carrier
+Kayak | Freighter
+Rowboat | Tanker
+Punt | Ferry
+Coracle | Clipper
+Sampan | Junk
+Dory | Trawler
+Wherry | Battleship
+Skate | Locomotion
+Trike | Semi
+Moped | Harley
+Unicycle | Limousine
+Wagon | Roadtrain
+Rickshaw | Streetcar
+Toboggan | Bobsled
+Sled | Snowcat
+Skis | Snowmobile
+Snowboard | Avalanche
+Sneaker | Cleat
+Sandal | Boot
+Slipper | Clogger
+Flipflop | Galosh
+Loafer | Wader
+Moccasin | Stiletto
+Espadrille | Brogan
+Clog | Mukluk
+Pump | Combatboot
+Ballet | Tapshoe
+Housecoat | Tuxedo
+Onesie | Tailcoat
+Apron | Cuirass
+Bandana | Crown
+Beanie | Mitre
+Cap | Sombrero
+Beret | Turban
+Visor | Helmet
+Scarf | Stole
+Mitten | Gauntlet
+Glove | Vambrace
+Sock | Greave
+Shorts | Robe
+Tee | Doublet
+Hoodie | Cloak
+Vest | Breastplate
+Cardigan | Greatcoat
+Blouse | Ballgown
+Skirt | Train
+Jeans | Breeches
+Sweatpants | Jodhpurs
+Pajamas | Regalia
+Bathrobe | Coronation
+Sundress | Mantle
+Tanktop | Hauberk
+Windbreaker | Overcoat
+Poncho | Cape
+Parka | Ermine
+Anorak | Ulster
+Peacoat | Inverness
+Duster | Opera
+Bomber | Frock
+Trench | Paletot
+Mackintosh | Burberry
+Rainhat | Tiara
+Umbrella | Canopy
+Parasol | Marquee
+Awning | Dome
+Tent | Pavilion
+Lean | Palace
+Bivouac | Chateau
+Igloo | Manor
+Yurt | Villa
+Tepee | Mansion
+Hogan | Estate
+Cabin | Compound
+Lodge | Campus
+Bunkhouse | Dormitory
+Studio | Loft
+Garret | Penthouse
+Basement | Belvedere
+Cellar | Attic
+Crawlspace | Observatory
+Closet | Ballroom
+Pantry | Banquet
+Nook | Atrium
+Alcove | Rotunda
+Niche | Nave
+Apse | Transept
+Chapel | Basilica
+Oratory | Abbey
+Shrine | Temple
+Altar | Ziggurat
+Relic | Colossus
+Icon | Monument
+Bust | Obelisk
+Figurine | Totem
+Charm | Talisman
+Trinket | Heirloom
+Bead | Gem
+Chip | Ingot
+Flake | Slab
+Sliver | Beam
+Splinter | Timber
+Sawdust | Lumber
+Shaving | Plank
+Curl | Log
+Whittling | Carving
+Etching | Relief
+Engraving | Frieze
+Woodcut | Mural
+Linocut | Mosaic
+Proof | Edition
+Sketchbook | Portfolio
+Study | Masterwork
+Cartoon | Triptych
+Comic | Graphic
+Strip | Serial
+Panel | Spread
+Gag | Satire
+Pun | Allegory
+Riddle | Paradox
+Knock | Soliloquy
+OneLiner | Monologue
+Aside | Address
+Toast | Eulogy
+Blessing | Homily
+Grace | Liturgy
+Prayer | Mass
+Hymn | Oratorio
+Chant | Cantata
+Carol | Passion
+Round | Fugue
+Canon | Symphony
+Ditty | Concerto
+Air | Sonata
+Lament | Dirge
+Croon | Belting
+Pianissimo | Crescendo
+Muted | Blare
+Tick | Thunderclap
+Drip | Waterfall
+Seep | Geyser
+Trickle | Rapids
+Rivulet | Amazon
+Creek | Delta
+Stream | Estuary
+Spring | Aquifer
+Cistern | Lake
+Trough | Harbor
+Bog | Fen
+Marsh | Bayou
+Swamp | Everglades
+Pool | Fjord
+Tarn | Crater
+Pothole | Canyon
+Rut | Gorge
+Ditch | Ravine
+Gully | Chasm
+Crack | Fault
+Fissure | Rift
+Gap | Gulf
+Hairline | Crevasse
+Scratch | Scar
+Nick | Gash
+Bruise | Fracture
+Sprain | Break
+Ache | Agony
+Twitch | Spasm
+Tingle | Shock
+Itch | Burn
+Warmth | Scorch
+Chill | Blizzard
+Frost | Glacier
+Flurry | Whiteout
+Sleet | Hailstorm
+Mist | Fogbank
+Haze | Smog
+Vapor | Steam
+Wisp | Plume
+Puff | Gust
+Zephyr | Gale
+Draft | Tornado
+Sigh | Howl
+Breath | Roar
+Exhale | Blast
+Inhale | Vacuum
+Stillness | Tempest
+Calm | Squall
+Lull | Outbreak
+Pause | Barrage
+Beat | Fusillade
+Rap | Salvo
+Pat | Pummel
+Nudge | Tackle
+Bump | Collision
+Brush | Impact
+Graze | Broadside
+Peek | Surveillance
+Look | Scrutiny
+Scan | Audit
+Skim | Dissection
+Browse | Excavation
+Sample | Census
+Sip | Guzzle
+Nibble | Gorging
+Bite | Devour
+Crumb | Loaf
+Morsel | Haunch
+Drop | Torrent
+Film | Slick
+Sheen | Glare
+Gleam | Flare
+Glow | Nova
+Coal | Magma
+Cinder | Lava
+Ash | Obsidian
+Soot | Pitch
+Dust | Dune
+Sand | Desert
+Grit | Gravel
+Cobble | Monolith
+Stone | Mountain
+Hill | Everest
+Knoll | Volcano
+Mound | Plateau
+Rise | Escarpment
+Slope | Cliff
+Bank | Precipice
+Ledge | Overhang
+Step | Staircase
+Rung | Ladder
+Stair | Escalator
+Ramp | Switchback
+Path | Pilgrimage
+Trail | Expedition
+Walk | Trek
+Stroll | March
+Saunter | Charge
+Trot | Sprint
+Jog | Dash
+Hike | Ascent
+Climb | Summit
+Scramble | Assault
+Wade | Dive
+Float | Plunge
+Drift | Current
+Bob | Undertow
+Ankle | Fathom
+Knee | League
+Inch | Mile
+Span | Horizon
+Hop | Migration
+Skip | Odyssey
+Jump | Leap
+Bound | Vault
+Toss | Launch
+Lob | Catapult
+Throw | Ballistic
+Spin | Vortex
+Twirl | Cyclone
+Turn | Revolution
+Pivot | Upheaval
+Tilt | Capsize
+Sway | Earthquake
+Wobble | Collapse
+Teeter | Crash
+Totter | Ruin
+Creak | Detonation
+Rattle | Klaxon
+Clink | Gong
+Chime | Carillon
+Tinkle | Peal
+Ding | Tocsin
+Buzz | Alarm
+Click | Detonator
+Pop | Eruption
+Fizz | Explosion
+Sizzle | Conflagration
+Crackle | Wildfire
+Smolder | Blaze
+Kindling | Bonfire
+Lamp | Lighthouse
+Bulb | Arc
+Led | Klieg
+Asteroid | Nebula
+Comet | Meteor
+Quark | Universe
+Molecule | Organism
+Cell | Whale
+Germ | Plague
+Spore | Bloom
+Seed | Forest
+Sapling | Redwood
+Blossom | Orchard
+Petal | Garland
+Flower | Parade
+Weed | Jungle
+Moss | Rainforest
+Fern | Undergrowth
+Vine | Strangler
+Ivy | Banyan
+Creeper | Liana
+Grass | Prairie
+Blade | Savanna
+Lawn | Steppe
+Turf | Pampas
+Sod | Tundra
+Clover | Meadow
+Dandelion | Thicket
+Thistle | Bramble
+Burr | Hedge
+Nettle | Barrier
+Thorn | Rampart
+Prickle | Palisade
+Spine | Fort
+Quill | Bastion
+Needle | Spire
+Tack | Nail
+Screw | Bolt
+Washer | Plate
+Nut | Keystone
+Shim | Foundation
+Wedge | Buttress
+Prop | Pillar
+Post | Column
+Stake | Pylon
+Pole | Mast
+Rod | Spar
+Twig | Branch
+Branchlet | Limb
+Bough | Trunk
+Ring | Millennium
+Annual | Epoch
+Moment | Eon
+Second | Century
+Hour | Era
+Weekend | Lifetime
+Season | Geologic
+Flash | Exposure
+Instant | Duration
+Jiffy | Forever
+Trice | Eternity
+Now | Posterity
+Today | Antiquity
+Present | Prehistory
+Modern | Primeval
+Recent | Fossil
+Newborn | Elder
+Infant | Patriarch
+Toddler | Matriarch
+Child | Centenarian
+Youth | Sage
+Novice | Virtuoso
+Apprentice | Master
+Intern | Director
+Page | Monarch
+Squire | Knight
+Cadet | Admiral
+Recruit | General
+Private | Marshal
+Beginner | Laureate
+Student | Professor
+Pupil | Dean
+Freshman | Emeritus
+Amateur | Olympian
+Dabbler | Specialist
+Hobbyist | Professional
+Fan | Archivist

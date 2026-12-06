@@ -81,11 +81,25 @@ public enum CardValidation {
         return b + "\u{1F}" + a
     }
 
+    public static func secondWord(_ raw: String) -> String? {
+        let parts = words(raw)
+        guard parts.count >= 2 else { return nil }
+        return parts[1]
+    }
+
+    /// Last word on a side with two or more words. Endings such as plate, bowl, and feast collect here.
+    public static func templateSuffix(_ raw: String) -> String? {
+        let parts = words(raw)
+        guard parts.count >= 2 else { return nil }
+        return parts.last
+    }
+
     public static func validate(
         _ cards: [SpectrumCard],
         minimumCount: Int?,
         maximumWords: Int? = nil,
-        enforceFirstWordCap: Bool = false
+        enforceFirstWordCap: Bool = false,
+        enforceShapeCap: Bool = false
     ) throws {
         if let minimumCount, cards.count < minimumCount {
             throw CardIssue("expected at least \(minimumCount) cards, found \(cards.count)")
@@ -136,6 +150,9 @@ public enum CardValidation {
         if enforceFirstWordCap {
             try validateFirstWordCap(cards)
         }
+        if enforceShapeCap {
+            try validateShapeCap(cards)
+        }
     }
 
     public static func validateFirstWordCap(_ cards: [SpectrumCard]) throws {
@@ -152,7 +169,29 @@ public enum CardValidation {
         }
     }
 
+    /// Same 1% ceiling as the first-word rule, applied to second words and to template endings.
+    public static func validateShapeCap(_ cards: [SpectrumCard]) throws {
+        var seconds: [String: Int] = [:]
+        var suffixes: [String: Int] = [:]
+        for card in cards {
+            for side in [card.left, card.right] {
+                if let word = secondWord(side) {
+                    seconds[word, default: 0] += 1
+                }
+                if let word = templateSuffix(side) {
+                    suffixes[word, default: 0] += 1
+                }
+            }
+        }
+        let limit = firstWordLimit(for: cards.count)
+        for (word, count) in seconds where count > limit {
+            throw CardIssue("second word \"\(word)\" covers \(count) sides; limit is \(limit)")
+        }
+        for (word, count) in suffixes where count > limit {
+            throw CardIssue("template suffix \"\(word)\" covers \(count) sides; limit is \(limit)")
+        }
     }
+}
 
 public enum BundledCards {
     public static func family() throws -> [SpectrumCard] {

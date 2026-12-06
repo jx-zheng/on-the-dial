@@ -37,6 +37,9 @@ final class CardTests: XCTestCase {
         let crowded = (0..<20).map { SpectrumCard(id: "w\($0)", left: "Quiet \($0)", right: "Other \($0)") }
         XCTAssertThrowsError(try CardValidation.validate(crowded, minimumCount: nil, enforceFirstWordCap: true))
 
+        let shaped = (0..<30).map { SpectrumCard(id: "s\($0)", left: "Alpha plate", right: "Zebra \($0)") }
+        XCTAssertThrowsError(try CardValidation.validate(shaped, minimumCount: nil, enforceShapeCap: true))
+
         XCTAssertThrowsError(try CardValidation.validate(ok, minimumCount: 3))
     }
 
@@ -45,7 +48,13 @@ final class CardTests: XCTestCase {
         let spicy = try BundledCards.spicy()
         print("FAMILY_COUNT \(family.count)")
         print("SPICY_COUNT \(spicy.count)")
-        try CardValidation.validate(family, minimumCount: 1000, maximumWords: 3, enforceFirstWordCap: true)
+        try CardValidation.validate(
+            family,
+            minimumCount: 1000,
+            maximumWords: 3,
+            enforceFirstWordCap: true,
+            enforceShapeCap: true
+        )
         try CardValidation.validate(spicy, minimumCount: 40, enforceFirstWordCap: true)
         try CardValidation.validate(family + spicy, minimumCount: 1040)
         for card in family {

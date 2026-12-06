@@ -71,7 +71,7 @@ record_one() {
   rm -f "$raw"
 
   local start
-  start="$(date +%s)"
+  start="$(python3 -c 'import time; print(f"{time.time():.3f}")')"
   if [[ "$NATIVE" =~ ^[0-9]+x[0-9]+$ ]]; then
     ffmpeg -y -hide_banner -f avfoundation -framerate 30 -video_size "$NATIVE" \
       -i "${SCREEN}:none" \
@@ -133,7 +133,7 @@ PY
 
   local offset length
   offset="$(python3 -c "import pathlib; mark=float(pathlib.Path('$marks/started').read_text().strip()); print(max(0.0, mark-$start-0.25))")"
-  length="$(python3 -c "import pathlib; a=float(pathlib.Path('$marks/started').read_text().strip()); b=float(pathlib.Path('$marks/finished').read_text().strip()); print(max(1.0, b-a-0.2))")"
+  length="$(python3 -c "import pathlib; a=float(pathlib.Path('$marks/started').read_text().strip()); b=float(pathlib.Path('$marks/finished').read_text().strip()); print(max(1.0, b-a-1.15))")"
   local out="$ART/video/on-the-dial-gameplay-$appearance.mp4"
   ffmpeg -y -ss "$offset" -t "$length" -i "$raw" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$out"
   rm -f "$raw"
@@ -185,6 +185,17 @@ for name in names:
         raise SystemExit(f"{name} size differs {sizes[('light', name)]} vs {sizes[('dark', name)]}")
 print("screenshot size", sizes[("light", "reveal-score")])
 
+import hashlib
+seen = {}
+for name in names:
+    for appearance in ("light", "dark"):
+        path = shots / f"{appearance}-{name}.png"
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest in seen:
+            raise SystemExit(f"{path.name} is byte-identical to {seen[digest]}")
+        seen[digest] = path.name
+print(f"screenshot hashes {len(seen)} distinct")
+
 def ystats(path):
     raw = subprocess.check_output([
         "ffmpeg", "-v", "error", "-i", str(path),
@@ -218,6 +229,15 @@ for appearance in ("light", "dark"):
     print(f"{appearance} {width}x{height} {duration:.1f}s")
     if not 90 <= duration <= 150:
         raise SystemExit(f"{appearance} duration {duration:.1f}s is outside 90-150")
+    ending = Path(f"/tmp/ending-{appearance}.jpg")
+    subprocess.check_call([
+        "ffmpeg", "-y", "-v", "error", "-sseof", "-0.05", "-i", str(movie),
+        "-frames:v", "1", str(ending),
+    ])
+    end_average, _ = ystats(ending)
+    if end_average < 12:
+        raise SystemExit(f"{appearance} ends on a black frame (luma {end_average:.1f})")
+    print(f"{appearance} ending luma {end_average:.1f}")
     reference, _ = ystats(shots / f"{appearance}-setup.png")
     frame_dir = Path(f"/tmp/frames-{appearance}")
     frame_dir.mkdir(exist_ok=True)
@@ -234,9 +254,6 @@ for appearance in ("light", "dark"):
     for index, frame in enumerate(frames):
         average, peak = ystats(frame)
         ratio = average / reference if reference else 0
-        # A single black frame at the very end is the app quitting, not the overlay.
-        if index == len(frames) - 1 and average < 1:
-            continue
         if peak < 170 or ratio < 0.48:
             dim.append(f"{frame.name} y={average:.1f} peak={peak:.0f} ratio={ratio:.2f} ref={reference:.1f}")
     if dim:

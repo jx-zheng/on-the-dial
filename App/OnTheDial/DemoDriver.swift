@@ -54,12 +54,14 @@ final class DemoDriver {
         await round(clue: "Tuesday soup", aim: .miss, shots: [.psychic, .guess, .call, .score])
         model.showHistory = true
         await dwell(0.7)
+        await waitForSheet()
         shot("history")
         await dwell(2.6)
         model.showHistory = false
         await dwell(0.45)
         model.showHowTo = true
         await dwell(0.7)
+        await waitForSheet()
         shot("how-to")
         await dwell(2.8)
         model.showHowTo = false
@@ -176,6 +178,25 @@ final class DemoDriver {
             name.append(character)
             model[keyPath: keyPath] = name
             await dwell(0.11)
+        }
+    }
+
+    /// Returns once the sheet's frame has stopped moving, so the capture is the sheet and not the dimmed game under it.
+    private func waitForSheet() async {
+        var previous = CGRect.null
+        var stable = 0
+        for _ in 0..<24 {
+            let sheet = NSApp.windows.first { $0.title == "On the Dial" && $0.frame.width > 200 }?.attachedSheet
+            if let sheet, sheet.isVisible, sheet.frame.height > 80 {
+                if sheet.frame.equalTo(previous) {
+                    stable += 1
+                    if stable >= 2 { return }
+                } else {
+                    stable = 0
+                    previous = sheet.frame
+                }
+            }
+            await dwell(0.05)
         }
     }
 
