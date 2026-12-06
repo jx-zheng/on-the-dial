@@ -104,21 +104,29 @@ enum WindowShot {
         let folder = URL(fileURLWithPath: directory.isEmpty ? "/tmp/onthedial-screenshots" : directory, isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appendingPathComponent(trimmed + ".png")
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
-        process.arguments = ["-l", String(CGWindowID(window.windowNumber)), "-x", "-o", url.path]
-        let group = DispatchGroup()
-        group.enter()
-        DispatchQueue.global(qos: .userInitiated).async {
-            try? process.run()
-            process.waitUntilExit()
-            group.leave()
+        let rep: NSBitmapImageRep?
+        if let image = CGWindowListCreateImage(
+            .null,
+            .optionIncludingWindow,
+            CGWindowID(window.windowNumber),
+            [.boundsIgnoreFraming, .bestResolution]
+        ) {
+            rep = NSBitmapImageRep(cgImage: image)
+        } else if let view = window.contentView,
+                  let cached = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+            view.cacheDisplay(in: view.bounds, to: cached)
+            rep = cached
+        } else {
+            rep = nil
         }
-        let deadline = Date().addingTimeInterval(8)
-        while group.wait(timeout: .now() + 0.05) == .timedOut {
-            RunLoop.current.run(mode: .common, before: Date().addingTimeInterval(0.05))
-            if Date() > deadline { break }
+        guard let rep, let data = rep.representation(using: .png, properties: [:]), !data.isEmpty else {
+            fputs("DEMO capture-failed \(trimmed)\n", stdout)
+            fflush(stdout)
+            return
         }
+        try? data.write(to: url)
+        fputs("DEMO capture \(url.lastPathComponent) \(data.count)\n", stdout)
+        fflush(stdout)
     }
 }
 
