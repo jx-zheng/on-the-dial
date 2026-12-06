@@ -15,6 +15,9 @@ export ONT_APPEARANCE=light ONT_PACE=fast
 export ONT_SHOT_DIR="$ROOT/artifacts/screenshots"
 export ONT_MARK_DIR="$ROOT/artifacts/marks-light"
 
+sudo /usr/sbin/DevToolsSecurity -enable || true
+caffeinate -dimsu -t 3600 >/dev/null 2>&1 &
+
 xcodebuild test \
   -project "$ROOT/OnTheDial.xcodeproj" \
   -scheme OnTheDial \

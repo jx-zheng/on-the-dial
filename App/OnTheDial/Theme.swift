@@ -46,9 +46,13 @@ struct WindowFitter: NSViewRepresentable {
             window.title = "On the Dial"
             guard let screen = window.screen ?? NSScreen.main else { return }
             let visible = screen.visibleFrame
-            let size = NSSize(width: min(1240, visible.width - 32), height: min(840, visible.height - 24))
+            let width = min(1100, max(720, visible.width - 48))
+            let height = min(720, max(520, visible.height - 48))
+            let size = NSSize(width: width, height: height)
             let origin = NSPoint(x: visible.midX - size.width / 2, y: visible.midY - size.height / 2)
             window.setFrame(NSRect(origin: origin, size: size), display: true)
+            window.orderFrontRegardless()
+            window.makeKeyAndOrderFront(nil)
         }
         return view
     }

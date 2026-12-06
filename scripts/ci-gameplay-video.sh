@@ -11,6 +11,8 @@ DERIVED="$ROOT/build/DerivedDataUI"
 
 defaults write com.apple.dock autohide -bool true || true
 killall Dock || true
+sudo /usr/sbin/DevToolsSecurity -enable || true
+caffeinate -dimsu -t 3600 >/dev/null 2>&1 &
 sleep 1
 
 xcodebuild build-for-testing \

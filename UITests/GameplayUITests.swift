@@ -134,8 +134,12 @@ final class GameplayUITests: XCTestCase {
         app.launchArguments = ["--uitest", "--seed", "424242", "--appearance", appearance, "--win-target", "10"]
         if fast { app.launchArguments.append("--reduce-motion") }
         app.launch()
+        app.activate()
         mark("started")
-        XCTAssertTrue(app.buttons["startGame"].waitForExistence(timeout: 20), app.debugDescription)
+        let window = app.windows.firstMatch
+        XCTAssertTrue(window.waitForExistence(timeout: 20), "windows=\(app.windows.count) \(app.debugDescription)")
+        window.click()
+        XCTAssertTrue(app.buttons["startGame"].waitForExistence(timeout: 15), "windows=\(app.windows.count) \(app.debugDescription)")
     }
 
     private func play(kind: Aim, alreadyStarted: Bool = false) {

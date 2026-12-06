@@ -2,6 +2,28 @@ import AppKit
 import OnTheDialCore
 import SwiftUI
 
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.setActivationPolicy(.regular)
+        bringWindowsForward()
+        DispatchQueue.main.async { [weak self] in
+            self?.bringWindowsForward()
+        }
+    }
+
+    func bringWindowsForward() {
+        NSApp.activate(ignoringOtherApps: true)
+        for window in NSApp.windows {
+            window.setIsVisible(true)
+            window.orderFrontRegardless()
+            window.makeKeyAndOrderFront(nil)
+            fputs("onthedial-window \(Int(window.frame.width))x\(Int(window.frame.height))\n", stdout)
+        }
+        fputs("onthedial-window-count \(NSApp.windows.count)\n", stdout)
+        fflush(stdout)
+    }
+}
+
 @main
 enum MainEntry {
     static func main() {
@@ -25,16 +47,18 @@ enum MainEntry {
 }
 
 struct OnTheDialApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @StateObject private var model = GameModel.makeFromLaunch()
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(model)
-                .frame(minWidth: 900, minHeight: 640)
+                .frame(minWidth: 720, minHeight: 520)
                 .preferredColorScheme(forcedScheme)
+                .onAppear { delegate.bringWindowsForward() }
         }
-        .defaultSize(width: 1180, height: 800)
+        .defaultSize(width: 1100, height: 720)
         .commands { DialCommands() }
     }
 
