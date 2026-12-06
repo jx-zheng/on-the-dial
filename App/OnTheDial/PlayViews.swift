@@ -409,8 +409,23 @@ struct WinOverlay: View {
 struct FooterBar: View {
     @ObservedObject var model: GameModel
 
+    private var shotPrefix: String { Runtime.config.appearance == "dark" ? "dark" : "light" }
+
+    private let shotNames = [
+        "setup", "look-away", "psychic-reveal", "team-guessing", "opponent-call",
+        "reveal-score", "history", "how-to", "catch-up", "win"
+    ]
+
     var body: some View {
         HStack(spacing: 12) {
+            if Runtime.config.uitest {
+                ForEach(shotNames, id: \.self) { name in
+                    Button(name) { WindowShot.save("\(self.shotPrefix)-\(name)") }
+                        .accessibilityIdentifier("capture-\(name)")
+                        .opacity(0.02)
+                        .frame(width: 8, height: 8)
+                }
+            }
             Button("How to Play") { model.showHowTo = true }
                 .accessibilityIdentifier("howToButton")
             Button("History") { model.showHistory = true }

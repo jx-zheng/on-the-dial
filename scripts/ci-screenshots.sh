@@ -70,5 +70,6 @@ for item in items:
             shutil.copy(src, dest)
             print(f"named {dest.name}")
 PY
-find "$ROOT/artifacts/screenshots" -type f -name 'light-*.png' -o -name 'dark-*.png' | head -50
+cp -f /tmp/onthedial-screenshots/light-*.png /tmp/onthedial-screenshots/dark-*.png "$ROOT/artifacts/screenshots/" 2>/dev/null || true
+find "$ROOT/artifacts/screenshots" -type f \( -name 'light-*.png' -o -name 'dark-*.png' \) | head -50
 exit "$STATUS"

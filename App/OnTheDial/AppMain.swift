@@ -12,6 +12,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         LaunchTrace.write("did-finish")
         NSApp.setActivationPolicy(.regular)
+        if let appearance = Self.forcedAppearance() {
+            NSApp.appearance = appearance
+        }
         if Runtime.config.uitest {
             openTestWindow()
         }
@@ -28,11 +31,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let host = NSHostingController(
             rootView: RootView()
                 .environmentObject(model)
+                .preferredColorScheme(Self.scheme)
                 .frame(minWidth: 720, minHeight: 520)
         )
         let window = NSWindow(contentViewController: host)
         window.title = "On the Dial"
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+        window.appearance = Self.forcedAppearance()
         window.setContentSize(NSSize(width: 1000, height: 680))
         window.center()
         window.isReleasedWhenClosed = false
@@ -51,9 +56,50 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             fputs("onthedial-window \(Int(window.frame.width))x\(Int(window.frame.height))\n", stdout)
         }
         LaunchTrace.write("windows \(NSApp.windows.count)")
+        if let appearance = Self.forcedAppearance() {
+            for window in NSApp.windows {
+                window.appearance = appearance
+            }
+        }
         if Runtime.config.uitest {
             VideoMark.write("started")
         }
+    }
+}
+
+extension AppDelegate {
+    static func forcedAppearance() -> NSAppearance? {
+        switch Runtime.config.appearance?.lowercased() {
+        case "dark": return NSAppearance(named: .darkAqua)
+        case "light": return NSAppearance(named: .aqua)
+        default: return nil
+        }
+    }
+
+    static var scheme: ColorScheme? {
+        switch Runtime.config.appearance?.lowercased() {
+        case "dark": return .dark
+        case "light": return .light
+        default: return nil
+        }
+    }
+}
+
+enum WindowShot {
+    static func save(_ name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        guard let window = NSApp.windows.first(where: { $0.title == "On the Dial" && $0.frame.width > 200 }) else { return }
+        let pointer = (try? String(contentsOfFile: "/tmp/onthedial-shots", encoding: .utf8)) ?? ""
+        let directory = pointer.trimmingCharacters(in: .whitespacesAndNewlines)
+        let folder = URL(fileURLWithPath: directory.isEmpty ? "/tmp/onthedial-screenshots" : directory, isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent(trimmed + ".png")
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+        process.arguments = ["-l", String(CGWindowID(window.windowNumber)), "-x", "-o", url.path]
+        try? process.run()
+        process.waitUntilExit()
     }
 }
 

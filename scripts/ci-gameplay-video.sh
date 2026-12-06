@@ -114,6 +114,8 @@ for item in items:
         print(f"named {dest.name}")
 PY
 
+cp -f /tmp/onthedial-screenshots/dark-*.png "$ART/screenshots/" 2>/dev/null || true
+
 if [[ "$STATUS" -eq 0 ]]; then
   for shot in dark-setup dark-look-away dark-psychic-reveal dark-team-guessing dark-opponent-call dark-reveal-score dark-history dark-how-to dark-catch-up dark-win; do
     if [[ ! -s "$ART/screenshots/${shot}.png" ]]; then

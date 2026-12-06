@@ -208,7 +208,7 @@ final class GameplayUITests: XCTestCase {
             let button = app.buttons[identifier]
             XCTAssertTrue(button.waitForExistence(timeout: 3), identifier)
             button.click()
-            usleep(fast ? 20_000 : 40_000)
+            usleep(fast ? 15_000 : 20_000)
             spins += 1
         }
         let landed = number("needle")
@@ -219,7 +219,7 @@ final class GameplayUITests: XCTestCase {
     private func settle() {
         var last = number("needle")
         for _ in 0..<20 {
-            usleep(fast ? 30_000 : 70_000)
+            usleep(fast ? 20_000 : 35_000)
             let now = number("needle")
             if abs(now - last) < 0.0008 { return }
             last = now
@@ -308,10 +308,14 @@ final class GameplayUITests: XCTestCase {
         } else {
             print("SHOT-ATTACHMENT-ONLY \(appearance)-\(name)")
         }
+        let capture = app.buttons["capture-\(name)"]
+        if capture.waitForExistence(timeout: 2) {
+            capture.click()
+        }
     }
 
     private func beat() {
-        usleep(fast ? 40_000 : 220_000)
+        usleep(fast ? 30_000 : 70_000)
     }
 
     private func mark(_ name: String) {
