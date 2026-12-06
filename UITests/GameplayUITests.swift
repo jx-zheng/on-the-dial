@@ -68,9 +68,10 @@ final class GameplayUITests: XCTestCase {
         shot("team-guessing")
 
         moveNeedle(to: missPosition(center))
+        let placed = number("needle")
+        XCTAssertGreaterThan(placed, 0, "needle readout before lock in")
         tap("lockIn")
         shot("opponent-call")
-        let placed = number("needle")
         tap(placed < center ? "callRight" : "callLeft")
         XCTAssertTrue(app.buttons["continueRound"].waitForExistence(timeout: 8), app.debugDescription)
         beat()
@@ -159,9 +160,10 @@ final class GameplayUITests: XCTestCase {
         tap("hideTarget")
         let target = kind == .bullseye ? center : missPosition(center)
         moveNeedle(to: target)
+        let placed = number("needle")
+        XCTAssertGreaterThan(placed, 0, "needle readout before lock in")
         tap("lockIn")
         if kind == .miss {
-            let placed = number("needle")
             tap(placed < center ? "callRight" : "callLeft")
         } else {
             tap("callLeft")
