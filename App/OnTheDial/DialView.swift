@@ -149,10 +149,13 @@ struct DialView: View {
         ZStack {
             ForEach(Array(layout.bands.enumerated()), id: \.offset) { _, band in
                 let mid = (band.lower + band.upper) / 2
-                let spot = point(mid, size: size, scale: 0.72)
+                let spot = point(mid, size: size, scale: 1.0)
                 Text("\(band.points)")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .foregroundStyle(.black.opacity(0.75))
+                    .font(.system(size: 15, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Theme.bandInk(band.points))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 1)
+                    .background(Capsule().fill(Theme.band(band.points)))
                     .position(spot)
             }
         }

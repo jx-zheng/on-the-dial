@@ -60,7 +60,7 @@ jobs:
 
       - name: Gameplay video
         run: |
-          scripts/ci-gameplay-video.sh
+          scripts/ci-demo-video.sh
 
       - name: Idle performance
         run: |
@@ -85,7 +85,7 @@ jobs:
         if: always()
         with:
           name: gameplay-video
-          path: artifacts/video/gameplay.mp4
+          path: artifacts/video/
           if-no-files-found: warn
 
       - uses: actions/upload-artifact@v4

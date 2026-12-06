@@ -5,9 +5,9 @@ import SwiftUI
 enum Theme {
     static let amber = Color(red: 0.90, green: 0.46, blue: 0.16)
     static let violet = Color(red: 0.47, green: 0.36, blue: 0.84)
-    static let gold = Color(red: 0.93, green: 0.74, blue: 0.22)
-    static let teal = Color(red: 0.16, green: 0.58, blue: 0.54)
-    static let clay = Color(red: 0.73, green: 0.38, blue: 0.30)
+    static let gold = Color(red: BandInk.fill4.r, green: BandInk.fill4.g, blue: BandInk.fill4.b)
+    static let teal = Color(red: BandInk.fill3.r, green: BandInk.fill3.g, blue: BandInk.fill3.b)
+    static let clay = Color(red: BandInk.fill2.r, green: BandInk.fill2.g, blue: BandInk.fill2.b)
     static let needle = Color(red: 0.78, green: 0.18, blue: 0.16)
 
     static func team(_ id: TeamID) -> Color {
@@ -15,11 +15,28 @@ enum Theme {
     }
 
     static func band(_ points: Int) -> Color {
-        switch points {
-        case 4: return gold
-        case 3: return teal
-        default: return clay
-        }
+        let fill = BandInk.fill(for: points)
+        return Color(red: fill.r, green: fill.g, blue: fill.b)
+    }
+
+    static func bandInk(_ points: Int) -> Color {
+        let ink = BandInk.ink(for: points)
+        return Color(red: ink.r, green: ink.g, blue: ink.b)
+    }
+}
+
+enum StageFrame {
+    /// One size for both appearances, so light and dark captures match.
+    static func rect(on screen: NSScreen) -> NSRect {
+        let visible = screen.visibleFrame
+        let width = min(1280, floor(visible.width) - 8)
+        let height = min(800, floor(visible.height) - 8)
+        return NSRect(
+            x: floor(visible.midX - width / 2),
+            y: floor(visible.midY - height / 2),
+            width: width,
+            height: height
+        )
     }
 }
 
@@ -45,12 +62,18 @@ struct WindowFitter: NSViewRepresentable {
             guard let window = view.window else { return }
             window.title = "On the Dial"
             guard let screen = window.screen ?? NSScreen.main else { return }
-            let visible = screen.visibleFrame
-            let width = Runtime.config.uitest ? visible.width - 12 : min(1100, max(720, visible.width - 48))
-            let height = Runtime.config.uitest ? visible.height - 12 : min(720, max(520, visible.height - 48))
-            let size = NSSize(width: width, height: height)
-            let origin = NSPoint(x: visible.midX - size.width / 2, y: visible.midY - size.height / 2)
-            window.setFrame(NSRect(origin: origin, size: size), display: true)
+            let frame: NSRect
+            if Runtime.config.demo {
+                frame = StageFrame.rect(on: screen)
+            } else {
+                let visible = screen.visibleFrame
+                let width = Runtime.config.uitest ? visible.width - 12 : min(1100, max(720, visible.width - 48))
+                let height = Runtime.config.uitest ? visible.height - 12 : min(720, max(520, visible.height - 48))
+                let size = NSSize(width: width, height: height)
+                let origin = NSPoint(x: visible.midX - size.width / 2, y: visible.midY - size.height / 2)
+                frame = NSRect(origin: origin, size: size)
+            }
+            window.setFrame(frame, display: true)
             window.orderFrontRegardless()
             window.makeKeyAndOrderFront(nil)
         }

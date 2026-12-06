@@ -6,6 +6,7 @@ struct LaunchConfig {
     var appearance: String?
     var winTarget: Int?
     var uitest = false
+    var demo = false
     var reduceMotion = false
     var selfTest = false
     var snapshotDir: String?
@@ -25,6 +26,8 @@ struct LaunchConfig {
                 config.selfTest = true
             case "--uitest":
                 config.uitest = true
+            case "--demo":
+                config.demo = true
             case "--reduce-motion":
                 config.reduceMotion = true
             case "--seed":

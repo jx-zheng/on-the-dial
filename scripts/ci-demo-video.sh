@@ -1,0 +1,200 @@
+#!/bin/bash
+# Record the in-app demo in light and dark, without XCUITest.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+ART="$ROOT/artifacts"
+APP="${RUNNER_TEMP:-$ROOT/dist}/OnTheDialRelease/OnTheDial.app"
+BIN="$APP/Contents/MacOS/OnTheDial"
+mkdir -p "$ART/video" "$ART/screenshots"
+rm -rf /tmp/onthedial-screenshots
+mkdir -p /tmp/onthedial-screenshots
+chmod 777 /tmp/onthedial-screenshots
+printf '%s\n' /tmp/onthedial-screenshots > /tmp/onthedial-shots
+
+if [[ ! -x "$BIN" ]]; then
+  echo "Release app is missing at $BIN" >&2
+  exit 1
+fi
+
+defaults write com.apple.dock autohide -bool true || true
+killall Dock || true
+caffeinate -dimsu -t 3600 >/dev/null 2>&1 &
+sleep 1
+
+ffmpeg -hide_banner -f avfoundation -list_devices true -i "" > /tmp/avfoundation-devices.txt 2>&1 || true
+SCREEN="$(python3 - << 'PY'
+import re
+text = open("/tmp/avfoundation-devices.txt", errors="replace").read()
+match = re.search(r"\[(\d+)\] Capture screen 0", text)
+print(match.group(1) if match else "0")
+PY
+)"
+echo "avfoundation screen device ${SCREEN}"
+cat /tmp/avfoundation-devices.txt || true
+
+NATIVE="$(system_profiler SPDisplaysDataType 2>/dev/null | awk '/Resolution:/{print $2"x"$4; exit}')"
+echo "display resolution ${NATIVE:-unknown}"
+
+record_one() {
+  local appearance="$1"
+  local marks="$ART/marks-$appearance"
+  rm -rf "$marks"
+  mkdir -p "$marks"
+  printf '%s\n' "$marks" > /tmp/onthedial-marks
+  local raw="$ART/video/raw-$appearance.mp4"
+  rm -f "$raw"
+
+  local start
+  start="$(date +%s)"
+  local -a size_args=()
+  if [[ "$NATIVE" =~ ^[0-9]+x[0-9]+$ ]]; then
+    size_args=(-video_size "$NATIVE")
+  fi
+  ffmpeg -y -hide_banner -f avfoundation -framerate 30 "${size_args[@]}" \
+    -i "${SCREEN}:none" \
+    -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
+    "$raw" > "/tmp/ffmpeg-$appearance.log" 2>&1 &
+  local rec=$!
+  sleep 0.6
+  if ! kill -0 "$rec" 2>/dev/null; then
+    echo "ffmpeg capture exited early for $appearance, retrying without video_size" >&2
+    cat "/tmp/ffmpeg-$appearance.log" >&2 || true
+    ffmpeg -y -hide_banner -f avfoundation -framerate 30 \
+      -i "${SCREEN}:none" \
+      -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
+      "$raw" > "/tmp/ffmpeg-$appearance.log" 2>&1 &
+    rec=$!
+    sleep 0.6
+    if ! kill -0 "$rec" 2>/dev/null; then
+      echo "ffmpeg capture did not stay up" >&2
+      cat "/tmp/ffmpeg-$appearance.log" >&2 || true
+      exit 1
+    fi
+  fi
+
+  set +e
+  "$BIN" --demo --appearance "$appearance" --seed 424242 --win-target 10
+  local status=$?
+  set -e
+  sleep 0.4
+  kill -INT "$rec" 2>/dev/null || true
+  wait "$rec" 2>/dev/null || true
+  if [[ "$status" -ne 0 ]]; then
+    echo "demo exited $status" >&2
+    exit "$status"
+  fi
+  if [[ ! -s "$marks/started" || ! -s "$marks/finished" ]]; then
+    echo "demo did not write timing marks" >&2
+    exit 1
+  fi
+
+  local offset length
+  offset="$(python3 -c "import pathlib; mark=float(pathlib.Path('$marks/started').read_text().strip()); print(max(0.0, mark-$start-0.25))")"
+  length="$(python3 -c "import pathlib; a=float(pathlib.Path('$marks/started').read_text().strip()); b=float(pathlib.Path('$marks/finished').read_text().strip()); print(max(1.0, b-a+0.45))")"
+  local out="$ART/video/on-the-dial-gameplay-$appearance.mp4"
+  ffmpeg -y -ss "$offset" -t "$length" -i "$raw" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$out"
+  rm -f "$raw"
+  echo "trimmed $appearance offset=$offset length=$length"
+  ffprobe -v error -show_entries format=duration -show_entries stream=width,height -of default=nw=1 "$out"
+}
+
+record_one light
+record_one dark
+
+cp -f /tmp/onthedial-screenshots/light-*.png /tmp/onthedial-screenshots/dark-*.png "$ART/screenshots/"
+
+python3 - << 'PY'
+import json, struct, subprocess
+from pathlib import Path
+
+art = Path("artifacts")
+video = art / "video"
+shots = art / "screenshots"
+names = [
+    "setup", "look-away", "psychic-reveal", "team-guessing", "opponent-call",
+    "reveal-score", "history", "how-to", "catch-up", "win",
+]
+
+def png_size(path):
+    data = Path(path).read_bytes()
+    if data[12:16] != b"IHDR":
+        raise SystemExit(f"{path} is not a png")
+    width, height = struct.unpack(">II", data[16:24])
+    return width, height
+
+sizes = {}
+for name in names:
+    for appearance in ("light", "dark"):
+        path = shots / f"{appearance}-{name}.png"
+        if not path.is_file() or path.stat().st_size < 1000:
+            raise SystemExit(f"missing screenshot {path}")
+        sizes[(appearance, name)] = png_size(path)
+for name in names:
+    if sizes[("light", name)] != sizes[("dark", name)]:
+        raise SystemExit(f"{name} size differs {sizes[('light', name)]} vs {sizes[('dark', name)]}")
+print("screenshot size", sizes[("light", "reveal-score")])
+
+def ystats(path):
+    raw = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", str(path),
+        "-vf", "crop=iw*4/5:ih*4/5",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
+    ])
+    count = len(raw) // 3
+    if count == 0:
+        return 0, 0
+    total = 0
+    peak = 0
+    for index in range(count):
+        r, g, b = raw[index * 3], raw[index * 3 + 1], raw[index * 3 + 2]
+        y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+        total += y
+        if y > peak:
+            peak = y
+    return total / count, peak
+
+for appearance in ("light", "dark"):
+    movie = video / f"on-the-dial-gameplay-{appearance}.mp4"
+    probe = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-select_streams", "v:0",
+        "-show_entries", "stream=width,height",
+        "-show_entries", "format=duration",
+        "-of", "json", str(movie),
+    ]))
+    width = int(probe["streams"][0]["width"])
+    height = int(probe["streams"][0]["height"])
+    duration = float(probe["format"]["duration"])
+    print(f"{appearance} {width}x{height} {duration:.1f}s")
+    if not 90 <= duration <= 150:
+        raise SystemExit(f"{appearance} duration {duration:.1f}s is outside 90-150")
+    reference, _ = ystats(shots / f"{appearance}-setup.png")
+    frame_dir = Path(f"/tmp/frames-{appearance}")
+    frame_dir.mkdir(exist_ok=True)
+    for old in frame_dir.glob("*.jpg"):
+        old.unlink()
+    subprocess.check_call([
+        "ffmpeg", "-y", "-v", "error", "-i", str(movie),
+        "-vf", "fps=1/2", str(frame_dir / "f-%03d.jpg"),
+    ])
+    frames = sorted(frame_dir.glob("f-*.jpg"))
+    if len(frames) < 40:
+        raise SystemExit(f"{appearance} produced only {len(frames)} sample frames")
+    dim = []
+    for frame in frames:
+        average, peak = ystats(frame)
+        ratio = average / reference if reference else 0
+        if peak < 170 or ratio < 0.48:
+            dim.append(f"{frame.name} y={average:.1f} peak={peak:.0f} ratio={ratio:.2f} ref={reference:.1f}")
+    if dim:
+        print("\n".join(dim[:12]))
+        raise SystemExit(f"{appearance} frames look dimmed ({len(dim)})")
+    subprocess.check_call([
+        "ffmpeg", "-y", "-v", "error",
+        "-start_number", "1", "-i", str(frame_dir / "f-%03d.jpg"),
+        "-frames:v", "1",
+        "-vf", "tile=8x8:padding=4:color=white",
+        str(video / f"contact-{appearance}.jpg"),
+    ])
+    print(f"{appearance} contact sheet {len(frames)} frames, setup luma {reference:.1f}")
+PY

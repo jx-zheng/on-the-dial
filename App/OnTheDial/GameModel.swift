@@ -35,7 +35,7 @@ final class GameModel: ObservableObject {
     }
 
     func startInteraction() {
-        guard keyMonitor == nil else { return }
+        guard !keyMonitor else { return }
         if !Runtime.config.uitest {
             sound.preload()
         }
@@ -49,6 +49,12 @@ final class GameModel: ObservableObject {
         let pool = family.isEmpty
             ? [SpectrumCard(id: "fallback", left: "Quiet", right: "Loud")]
             : family
+        if config.demo {
+            let seed = config.seed ?? 424242
+            let target = config.winTarget ?? 10
+            let engine = GameEngine(cards: pool, seed: seed, winTarget: target, spicyEnabled: false)
+            return GameModel(engine: engine, mute: true, persist: false, reduceMotion: false)
+        }
         let mute = config.uitest ? false : UserDefaults.standard.bool(forKey: "onthedial.mute")
         if !config.uitest, config.seed == nil, let saved = SessionStore.load() {
             let expected = Set((saved.state.spicyEnabled ? pool + spicy : pool).map(\.id))

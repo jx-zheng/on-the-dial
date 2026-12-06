@@ -214,7 +214,12 @@ struct RootView: View {
             WindowFitter()
                 .frame(width: 0, height: 0)
         }
-        .onAppear { model.startInteraction() }
+        .onAppear {
+            model.startInteraction()
+            if Runtime.config.demo {
+                DemoDriver.start(model)
+            }
+        }
         .focusedSceneValue(\.gameModel, model)
         .sheet(isPresented: $model.showHowTo) {
             HowToView { model.showHowTo = false }
