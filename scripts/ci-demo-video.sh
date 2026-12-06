@@ -47,41 +47,49 @@ record_one() {
 
   local start
   start="$(date +%s)"
-  local -a size_args=()
   if [[ "$NATIVE" =~ ^[0-9]+x[0-9]+$ ]]; then
-    size_args=(-video_size "$NATIVE")
-  fi
-  ffmpeg -y -hide_banner -f avfoundation -framerate 30 "${size_args[@]}" \
-    -i "${SCREEN}:none" \
-    -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
-    "$raw" > "/tmp/ffmpeg-$appearance.log" 2>&1 &
-  local rec=$!
-  sleep 0.6
-  if ! kill -0 "$rec" 2>/dev/null; then
-    echo "ffmpeg capture exited early for $appearance, retrying without video_size" >&2
-    cat "/tmp/ffmpeg-$appearance.log" >&2 || true
+    ffmpeg -y -hide_banner -f avfoundation -framerate 30 -video_size "$NATIVE" \
+      -i "${SCREEN}:none" \
+      -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
+      "$raw" > "/tmp/ffmpeg-$appearance.log" 2>&1 &
+  else
     ffmpeg -y -hide_banner -f avfoundation -framerate 30 \
       -i "${SCREEN}:none" \
       -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
       "$raw" > "/tmp/ffmpeg-$appearance.log" 2>&1 &
+  fi
+  local rec=$!
+  sleep 0.8
+  if ! kill -0 "$rec" 2>/dev/null; then
+    echo "ffmpeg capture exited early for $appearance" >&2
+    cat "/tmp/ffmpeg-$appearance.log" >&2 || true
+    screencapture -v "$raw" >/tmp/screencapture-$appearance.log 2>&1 &
     rec=$!
-    sleep 0.6
+    sleep 0.8
     if ! kill -0 "$rec" 2>/dev/null; then
-      echo "ffmpeg capture did not stay up" >&2
+      echo "screen recording did not stay up" >&2
       cat "/tmp/ffmpeg-$appearance.log" >&2 || true
       exit 1
     fi
   fi
 
   set +e
-  python3 - "$BIN" "$appearance" << 'PY'
+  python3 - "$APP" "$appearance" << 'PY'
 import subprocess, sys
-binary, appearance = sys.argv[1], sys.argv[2]
+app, appearance = sys.argv[1], sys.argv[2]
+log = f"/tmp/demo-{appearance}.log"
+err = f"/tmp/demo-{appearance}.err"
+command = ["open", "-W", "--stdout", log, "--stderr", err, app, "--args", "--demo", "--appearance", appearance, "--seed", "424242", "--win-target", "10"]
 try:
-    completed = subprocess.run([binary, "--demo", "--appearance", appearance, "--seed", "424242", "--win-target", "10"], timeout=240)
+    completed = subprocess.run(command, timeout=240)
+    sys.stdout.write(open(log, errors="replace").read() if __import__("os").path.exists(log) else "")
+    sys.stderr.write(open(err, errors="replace").read() if __import__("os").path.exists(err) else "")
     sys.exit(completed.returncode)
 except subprocess.TimeoutExpired:
     print(f"demo {appearance} timed out", file=sys.stderr)
+    subprocess.run(["killall", "OnTheDial"], check=False)
+    sys.stdout.write(open(log, errors="replace").read() if __import__("os").path.exists(log) else "")
+    sys.stderr.write(open(err, errors="replace").read() if __import__("os").path.exists(err) else "")
     sys.exit(124)
 PY
   local status=$?

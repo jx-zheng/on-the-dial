@@ -18,6 +18,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if Runtime.config.uitest {
             openTestWindow()
         }
+        if Runtime.config.demo, let model = AppHolder.model {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                DemoDriver.start(model)
+            }
+        }
         DispatchQueue.main.async { [weak self] in
             self?.bringWindowsForward()
         }
