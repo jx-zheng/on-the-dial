@@ -21,8 +21,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func openTestWindow() {
-        let model = AppHolder.model ?? GameModel.makeFromLaunch()
-        AppHolder.model = model
+        guard let model = AppHolder.model else {
+            LaunchTrace.write("no-model")
+            return
+        }
         let host = NSHostingController(
             rootView: RootView()
                 .environmentObject(model)
