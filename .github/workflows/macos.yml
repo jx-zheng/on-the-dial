@@ -2,6 +2,8 @@ name: macOS
 
 on:
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
     paths:
       - ".github/workflows/macos.yml"
       - "Package.swift"
@@ -24,7 +26,7 @@ on:
       - "scripts/**"
 
 concurrency:
-  group: macos-${{ github.workflow }}-${{ github.ref }}
+  group: macos-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -41,22 +43,28 @@ jobs:
           chmod +x scripts/*.sh
 
       - name: Core tests
-        run: swift test
+        run: |
+          swift test
 
       - name: Release app
-        run: scripts/build-release.sh "$RUNNER_TEMP/OnTheDialRelease"
+        run: |
+          scripts/build-release.sh "$RUNNER_TEMP/OnTheDialRelease"
 
       - name: Release self-test
-        run: "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app/Contents/MacOS/OnTheDial" --selftest
+        run: |
+          "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app/Contents/MacOS/OnTheDial" --selftest
 
       - name: Light screenshots
-        run: scripts/ci-screenshots.sh
+        run: |
+          scripts/ci-screenshots.sh
 
       - name: Gameplay video
-        run: scripts/ci-gameplay-video.sh
+        run: |
+          scripts/ci-gameplay-video.sh
 
       - name: Idle performance
-        run: scripts/ci-perf.sh "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app"
+        run: |
+          scripts/ci-perf.sh "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app"
 
       - name: Zip app
         if: always()
