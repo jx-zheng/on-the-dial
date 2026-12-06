@@ -1,0 +1,140 @@
+import AppKit
+import OnTheDialCore
+import SwiftUI
+
+@main
+enum MainEntry {
+    static func main() {
+        let config = LaunchConfig.parse()
+        Runtime.config = config
+        if config.selfTest {
+            if let problem = BuiltInSelfTest.run() {
+                fputs("SELFTEST FAIL: \(problem)\n", stderr)
+                exit(1)
+            }
+            fputs("SELFTEST OK\n", stdout)
+            exit(0)
+        }
+        if let directory = config.snapshotDir {
+            _ = NSApplication.shared
+            Snapshotter.render(to: directory)
+            exit(0)
+        }
+        OnTheDialApp.main()
+    }
+}
+
+struct OnTheDialApp: App {
+    @StateObject private var model = GameModel.makeFromLaunch()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(model)
+                .frame(minWidth: 900, minHeight: 640)
+                .preferredColorScheme(forcedScheme)
+        }
+        .defaultSize(width: 1180, height: 800)
+        .commands { DialCommands() }
+    }
+
+    private var forcedScheme: ColorScheme? {
+        switch Runtime.config.appearance?.lowercased() {
+        case "dark": return .dark
+        case "light": return .light
+        default: return nil
+        }
+    }
+}
+
+struct RootView: View {
+    @EnvironmentObject private var model: GameModel
+
+    var body: some View {
+        ZStack {
+            Backdrop()
+            VStack(spacing: 16) {
+                if model.phase == .setup {
+                    SetupView(model: model)
+                } else {
+                    PlayView(model: model, dial: model.dial)
+                }
+                FooterBar(model: model)
+            }
+            .padding(22)
+            if let winner = model.engine.state.winner {
+                WinOverlay(name: model.engine.state.name(winner), color: Theme.team(winner))
+                    .padding(.bottom, 40)
+                    .allowsHitTesting(false)
+            }
+            WindowFitter()
+                .frame(width: 0, height: 0)
+        }
+        .focusedSceneValue(\.gameModel, model)
+        .sheet(isPresented: $model.showHowTo) {
+            HowToView { model.showHowTo = false }
+                .frame(minWidth: 640, minHeight: 520)
+        }
+        .sheet(isPresented: $model.showHistory) {
+            HistoryView(
+                entries: model.engine.state.history,
+                names: model.engine.state.teamNames
+            ) { model.showHistory = false }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+            model.save()
+        }
+    }
+}
+
+struct DialCommands: Commands {
+    @FocusedValue(\.gameModel) private var model
+
+    var body: some Commands {
+        CommandGroup(replacing: .appInfo) {
+            Button("About On the Dial") {
+                NSApp.orderFrontStandardAboutPanel(options: [
+                    .applicationName: "On the Dial",
+                    .applicationVersion: "1.0"
+                ])
+            }
+        }
+        CommandGroup(replacing: .newItem) {
+            Button("New Game") { model?.newGame() }
+                .keyboardShortcut("n", modifiers: .command)
+        }
+        CommandGroup(replacing: .undoRedo) {
+            Button("Undo Last Round") { model?.undo() }
+                .keyboardShortcut("z", modifiers: .command)
+                .disabled(model?.canUndo != true)
+        }
+        CommandMenu("Dial") {
+            Button("Show or Hide Target") { model?.toggleCover() }
+                .keyboardShortcut("r", modifiers: .command)
+            Button("Lock In") { model?.lockIn() }
+                .keyboardShortcut(.return, modifiers: .command)
+            Button("Call Left") { model?.call(.left) }
+                .keyboardShortcut(.leftArrow, modifiers: [.command, .shift])
+            Button("Call Right") { model?.call(.right) }
+                .keyboardShortcut(.rightArrow, modifiers: [.command, .shift])
+            Divider()
+            Button(model?.muted == true ? "Unmute" : "Mute") { model?.toggleMute() }
+                .keyboardShortcut("m", modifiers: .command)
+            Button(model?.engine.state.spicyEnabled == true ? "Spicy Pack On" : "Spicy Pack Off") {
+                let on = model?.engine.state.spicyEnabled == true
+                model?.setSpicy(!on)
+            }
+            .disabled(model?.phase != .setup)
+        }
+        CommandGroup(after: .windowArrangement) {
+            Button("Enter Full Screen") {
+                NSApp.keyWindow?.toggleFullScreen(nil)
+            }
+            .keyboardShortcut("f", modifiers: [.command, .control])
+        }
+        CommandGroup(replacing: .help) {
+            Button("How to Play") { model?.showHowTo = true }
+                .keyboardShortcut("/", modifiers: [.command, .shift])
+        }
+    }
+}

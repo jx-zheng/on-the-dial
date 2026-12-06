@@ -1,0 +1,96 @@
+import XCTest
+@testable import OnTheDialCore
+
+final class CardTests: XCTestCase {
+    func testValidatorCatchesDuplicatesCaseWhitespaceAndReversals() {
+        let ok = [
+            SpectrumCard(id: "a", left: "Moss", right: "Marble"),
+            SpectrumCard(id: "b", left: "Whisper", right: "Thunder")
+        ]
+        XCTAssertNoThrow(try CardValidation.validate(ok, minimumCount: 2))
+
+        let reversed = ok + [SpectrumCard(id: "c", left: "Thunder", right: "Whisper")]
+        XCTAssertThrowsError(try CardValidation.validate(reversed, minimumCount: nil))
+
+        let cased = ok + [SpectrumCard(id: "d", left: "  moss ", right: "MARBLE")]
+        XCTAssertThrowsError(try CardValidation.validate(cased, minimumCount: nil))
+
+        let empty = [SpectrumCard(id: "e", left: "   ", right: "Something")]
+        XCTAssertThrowsError(try CardValidation.validate(empty, minimumCount: nil))
+
+        let same = [SpectrumCard(id: "f", left: "Same", right: "same")]
+        XCTAssertThrowsError(try CardValidation.validate(same, minimumCount: nil))
+
+        let long = [SpectrumCard(id: "g", left: String(repeating: "a", count: 49), right: "Short")]
+        XCTAssertThrowsError(try CardValidation.validate(long, minimumCount: nil))
+
+        let banned = [SpectrumCard(id: "h", left: "WaveLength clue", right: "Other")]
+        XCTAssertThrowsError(try CardValidation.validate(banned, minimumCount: nil))
+
+        XCTAssertThrowsError(try CardValidation.validate(ok, minimumCount: 3))
+    }
+
+    func testBundledPacks() throws {
+        let family = try BundledCards.family()
+        let spicy = try BundledCards.spicy()
+        print("FAMILY_COUNT \(family.count)")
+        print("SPICY_COUNT \(spicy.count)")
+        try CardValidation.validate(family, minimumCount: 1000)
+        try CardValidation.validate(spicy, minimumCount: 40)
+        try CardValidation.validate(family + spicy, minimumCount: 1040)
+        for card in family + spicy {
+            XCTAssertFalse(card.left.trimmingCharacters(in: .whitespaces).isEmpty)
+            XCTAssertFalse(card.right.trimmingCharacters(in: .whitespaces).isEmpty)
+            XCTAssertLessThanOrEqual(card.left.count, CardValidation.maximumEndLength)
+            XCTAssertLessThanOrEqual(card.right.count, CardValidation.maximumEndLength)
+        }
+        let familyIDs = Set(family.map(\.id))
+        let spicyIDs = Set(spicy.map(\.id))
+        XCTAssertEqual(familyIDs.count, family.count)
+        XCTAssertEqual(spicyIDs.count, spicy.count)
+        XCTAssertTrue(familyIDs.isDisjoint(with: spicyIDs))
+    }
+
+    func testShuffleHasNoRepeatsUntilExhaustedThenRestarts() {
+        let cards = (0..<12).map { SpectrumCard(id: "k\($0)", left: "L\($0)", right: "R\($0)") }
+        var deck = DeckState(cards: cards, index: 0)
+        var rng = SeededRNG(seed: 42)
+        deck.shuffle(using: &rng)
+        var first: [String] = []
+        for _ in 0..<12 {
+            first.append(deck.drawNext(using: &rng).id)
+        }
+        XCTAssertEqual(Set(first).count, 12)
+        XCTAssertEqual(deck.index, 12)
+        let second = deck.drawNext(using: &rng)
+        XCTAssertTrue(first.contains(second.id))
+        XCTAssertEqual(deck.index, 1)
+        var rest = [second.id]
+        for _ in 0..<11 {
+            rest.append(deck.drawNext(using: &rng).id)
+        }
+        XCTAssertEqual(Set(rest).count, 12)
+    }
+
+    func testDeckOrderIsStableForASeedAndRoundTrips() throws {
+        let cards = (0..<8).map { SpectrumCard(id: "p\($0)", left: "A\($0)", right: "B\($0)") }
+        let first = GameEngine(cards: cards, seed: 1234, shuffle: true)
+        let second = GameEngine(cards: cards, seed: 1234, shuffle: true)
+        XCTAssertEqual(first.state.deck.cards.map(\.id), second.state.deck.cards.map(\.id))
+
+        let data = try JSONEncoder().encode(first.state.deck)
+        let decoded = try JSONDecoder().decode(DeckState.self, from: data)
+        XCTAssertEqual(decoded, first.state.deck)
+
+        var restored = GameEngine(
+            orderedCards: decoded.cards,
+            index: 3,
+            rng: first.state.rng,
+            seed: 1234
+        )
+        XCTAssertEqual(restored.state.deck.index, 3)
+        let upcoming = restored.state.deck.cards[3].id
+        try restored.startGame()
+        XCTAssertEqual(restored.state.round?.card.id, upcoming)
+    }
+}

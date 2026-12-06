@@ -1,0 +1,500 @@
+import Foundation
+
+public enum TeamID: String, Codable, Equatable, Sendable, CaseIterable, Hashable {
+    case amber
+    case violet
+
+    public var other: TeamID { self == .amber ? .violet : .amber }
+}
+
+public enum Phase: String, Codable, Equatable, Sendable {
+    case setup
+    case lookAway
+    case psychicPeek
+    case teamGuess
+    case opponentCall
+    case reveal
+    case gameOver
+}
+
+public struct RoundSnapshot: Codable, Equatable, Sendable {
+    public var card: SpectrumCard
+    public var layout: TargetLayout
+    public var needle: Double
+    public var clue: String
+    public var call: Side?
+    public var points: RoundPoints?
+    public var isCatchUp: Bool
+    public var isSuddenDeath: Bool
+
+    public init(
+        card: SpectrumCard,
+        layout: TargetLayout,
+        needle: Double,
+        clue: String,
+        call: Side?,
+        points: RoundPoints?,
+        isCatchUp: Bool,
+        isSuddenDeath: Bool
+    ) {
+        self.card = card
+        self.layout = layout
+        self.needle = needle
+        self.clue = clue
+        self.call = call
+        self.points = points
+        self.isCatchUp = isCatchUp
+        self.isSuddenDeath = isSuddenDeath
+    }
+}
+
+public struct HistoryEntry: Codable, Equatable, Sendable, Identifiable {
+    public var id: Int
+    public var activeTeam: TeamID
+    public var card: SpectrumCard
+    public var clue: String
+    public var needle: Double
+    public var targetCenter: Double
+    public var activePoints: Int
+    public var call: Side
+    public var opponentPoints: Int
+    public var catchUpTriggered: Bool
+    public var suddenDeath: Bool
+    public var scoreAmber: Int
+    public var scoreViolet: Int
+
+    public init(
+        id: Int,
+        activeTeam: TeamID,
+        card: SpectrumCard,
+        clue: String,
+        needle: Double,
+        targetCenter: Double,
+        activePoints: Int,
+        call: Side,
+        opponentPoints: Int,
+        catchUpTriggered: Bool,
+        suddenDeath: Bool,
+        scoreAmber: Int,
+        scoreViolet: Int
+    ) {
+        self.id = id
+        self.activeTeam = activeTeam
+        self.card = card
+        self.clue = clue
+        self.needle = needle
+        self.targetCenter = targetCenter
+        self.activePoints = activePoints
+        self.call = call
+        self.opponentPoints = opponentPoints
+        self.catchUpTriggered = catchUpTriggered
+        self.suddenDeath = suddenDeath
+        self.scoreAmber = scoreAmber
+        self.scoreViolet = scoreViolet
+    }
+}
+
+public struct SuddenDeath: Codable, Equatable, Sendable {
+    /// Teams that still owe a turn this cycle. The first entry plays next.
+    public var queue: [TeamID]
+    public var openedBy: TeamID
+
+    public init(queue: [TeamID], openedBy: TeamID) {
+        self.queue = queue
+        self.openedBy = openedBy
+    }
+}
+
+public struct GameState: Codable, Equatable, Sendable {
+    public var teamNames: [TeamID: String]
+    public var scores: [TeamID: Int]
+    public var activeTeam: TeamID
+    public var firstTeam: TeamID
+    public var winTarget: Int
+    public var phase: Phase
+    public var spicyEnabled: Bool
+    public var deck: DeckState
+    public var rng: SeededRNG
+    public var round: RoundSnapshot?
+    public var history: [HistoryEntry]
+    public var suddenDeath: SuddenDeath?
+    public var nextTeam: TeamID?
+    public var catchUpPending: Bool
+    public var winner: TeamID?
+    public var historyCounter: Int
+
+    public func score(_ team: TeamID) -> Int { scores[team] ?? 0 }
+
+    public func name(_ team: TeamID) -> String {
+        teamNames[team] ?? team.rawValue
+    }
+}
+
+public enum GameError: Error, Equatable, CustomStringConvertible {
+    case wrongPhase(Phase)
+    case noRound
+    case emptyDeck
+    case nothingToUndo
+    case invalidName
+    case invalidTarget
+
+    public var description: String {
+        switch self {
+        case .wrongPhase(let phase): return "wrong phase \(phase.rawValue)"
+        case .noRound: return "no round"
+        case .emptyDeck: return "empty deck"
+        case .nothingToUndo: return "nothing to undo"
+        case .invalidName: return "invalid name"
+        case .invalidTarget: return "invalid target"
+        }
+    }
+}
+
+public struct GameEngine: Equatable, Sendable {
+    public private(set) var state: GameState
+    public private(set) var undoStack: [GameState]
+    public let seed: UInt64
+
+    public static let undoCap = 40
+
+    public init(
+        cards: [SpectrumCard],
+        seed: UInt64,
+        firstTeam: TeamID = .amber,
+        winTarget: Int = 10,
+        spicyEnabled: Bool = false,
+        names: [TeamID: String]? = nil,
+        shuffle: Bool = true
+    ) {
+        precondition(!cards.isEmpty)
+        var rng = SeededRNG(seed: seed)
+        var deck = DeckState(cards: cards, index: 0)
+        if shuffle {
+            deck.shuffle(using: &rng)
+        }
+        self.seed = seed
+        self.undoStack = []
+        self.state = GameState(
+            teamNames: names ?? [.amber: "Amber", .violet: "Violet"],
+            scores: GameEngine.openingScores(first: firstTeam),
+            activeTeam: firstTeam,
+            firstTeam: firstTeam,
+            winTarget: max(1, winTarget),
+            phase: .setup,
+            spicyEnabled: spicyEnabled,
+            deck: deck,
+            rng: rng,
+            round: nil,
+            history: [],
+            suddenDeath: nil,
+            nextTeam: nil,
+            catchUpPending: false,
+            winner: nil,
+            historyCounter: 0
+        )
+    }
+
+    /// Restores a saved deck order and draw position without shuffling again.
+    public init(seed: UInt64, state: GameState, undoStack: [GameState]) {
+        self.seed = seed
+        self.state = state
+        self.undoStack = undoStack
+    }
+
+    public init(
+        orderedCards: [SpectrumCard],
+        index: Int,
+        rng: SeededRNG,
+        seed: UInt64,
+        firstTeam: TeamID = .amber,
+        winTarget: Int = 10,
+        spicyEnabled: Bool = false,
+        names: [TeamID: String]? = nil
+    ) {
+        precondition(!orderedCards.isEmpty)
+        self.seed = seed
+        self.undoStack = []
+        self.state = GameState(
+            teamNames: names ?? [.amber: "Amber", .violet: "Violet"],
+            scores: GameEngine.openingScores(first: firstTeam),
+            activeTeam: firstTeam,
+            firstTeam: firstTeam,
+            winTarget: max(1, winTarget),
+            phase: .setup,
+            spicyEnabled: spicyEnabled,
+            deck: DeckState(cards: orderedCards, index: min(max(0, index), orderedCards.count)),
+            rng: rng,
+            round: nil,
+            history: [],
+            suddenDeath: nil,
+            nextTeam: nil,
+            catchUpPending: false,
+            winner: nil,
+            historyCounter: 0
+        )
+    }
+
+    public static func openingScores(first: TeamID) -> [TeamID: Int] {
+        var scores: [TeamID: Int] = [.amber: 0, .violet: 0]
+        scores[first.other] = 1
+        return scores
+    }
+
+    public var canUndo: Bool { !undoStack.isEmpty }
+
+    public func score(_ team: TeamID) -> Int { state.score(team) }
+
+    public mutating func rename(_ team: TeamID, to raw: String) throws {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed.count <= 24 else { throw GameError.invalidName }
+        state.teamNames[team] = trimmed
+    }
+
+    public mutating func setWinTarget(_ value: Int) throws {
+        guard state.phase == .setup, undoStack.isEmpty else { throw GameError.wrongPhase(state.phase) }
+        guard value >= 1 else { throw GameError.invalidTarget }
+        state.winTarget = value
+    }
+
+    public mutating func setFirstTeam(_ team: TeamID) throws {
+        guard state.phase == .setup, undoStack.isEmpty, state.history.isEmpty else {
+            throw GameError.wrongPhase(state.phase)
+        }
+        state.firstTeam = team
+        state.activeTeam = team
+        state.scores = GameEngine.openingScores(first: team)
+    }
+
+    /// Starts a fresh match. The deck order and draw index stay put so a new
+    /// match does not repeat cards the table already saw.
+    public mutating func newMatch(firstTeam: TeamID, winTarget: Int, names: [TeamID: String]) {
+        undoStack.removeAll()
+        state.scores = GameEngine.openingScores(first: firstTeam)
+        state.activeTeam = firstTeam
+        state.firstTeam = firstTeam
+        state.winTarget = max(1, winTarget)
+        state.teamNames = names
+        state.phase = .setup
+        state.round = nil
+        state.history = []
+        state.suddenDeath = nil
+        state.nextTeam = nil
+        state.catchUpPending = false
+        state.winner = nil
+        state.historyCounter = 0
+    }
+
+    public mutating func replaceDeck(cards: [SpectrumCard], spicy: Bool, reshuffle: Bool) {
+        precondition(!cards.isEmpty)
+        if reshuffle {
+            var deck = DeckState(cards: cards, index: 0)
+            deck.shuffle(using: &state.rng)
+            state.deck = deck
+        } else {
+            state.deck = DeckState(cards: cards, index: 0)
+        }
+        state.spicyEnabled = spicy
+    }
+
+    public mutating func startGame() throws {
+        guard state.phase == .setup else { throw GameError.wrongPhase(state.phase) }
+        let second = state.firstTeam.other
+        if state.score(second) >= state.winTarget || state.score(state.firstTeam) >= state.winTarget {
+            let checkpoint = state
+            let amber = state.score(.amber)
+            let violet = state.score(.violet)
+            if amber == violet {
+                let opener = second
+                state.suddenDeath = SuddenDeath(queue: [opener, opener.other], openedBy: opener)
+                state.nextTeam = opener
+                state.phase = .reveal
+                state.winner = nil
+            } else {
+                state.winner = amber > violet ? .amber : .violet
+                state.phase = .gameOver
+            }
+            pushUndo(checkpoint)
+            return
+        }
+        try beginRound()
+    }
+
+    public mutating func showTarget() throws {
+        guard state.phase == .lookAway else { throw GameError.wrongPhase(state.phase) }
+        state.phase = .psychicPeek
+    }
+
+    public mutating func hideTarget() throws {
+        guard state.phase == .psychicPeek else { throw GameError.wrongPhase(state.phase) }
+        state.phase = .teamGuess
+    }
+
+    public mutating func setClue(_ clue: String) throws {
+        guard state.phase == .psychicPeek || state.phase == .teamGuess else {
+            throw GameError.wrongPhase(state.phase)
+        }
+        guard var round = state.round else { throw GameError.noRound }
+        let trimmed = clue.trimmingCharacters(in: .whitespacesAndNewlines)
+        round.clue = String(trimmed.prefix(80))
+        state.round = round
+    }
+
+    public mutating func setNeedle(_ value: Double) throws {
+        guard state.phase == .teamGuess else { throw GameError.wrongPhase(state.phase) }
+        guard var round = state.round else { throw GameError.noRound }
+        round.needle = min(1, max(0, value))
+        state.round = round
+    }
+
+    public mutating func lockIn() throws {
+        guard state.phase == .teamGuess else { throw GameError.wrongPhase(state.phase) }
+        guard state.round != nil else { throw GameError.noRound }
+        state.phase = .opponentCall
+    }
+
+    public mutating func call(_ side: Side) throws {
+        guard state.phase == .opponentCall else { throw GameError.wrongPhase(state.phase) }
+        guard var round = state.round else { throw GameError.noRound }
+        let active = state.activeTeam
+        let other = active.other
+        let result = Scoring.evaluate(needle: round.needle, layout: round.layout, call: side)
+        round.call = side
+        round.points = result
+        state.scores[active] = state.score(active) + result.active
+        state.scores[other] = state.score(other) + result.opponent
+
+        let stillBehind = result.active == 4 && state.score(active) < state.score(other)
+        let inSuddenDeath = state.suddenDeath != nil
+
+        state.historyCounter += 1
+        state.history.append(
+            HistoryEntry(
+                id: state.historyCounter,
+                activeTeam: active,
+                card: round.card,
+                clue: round.clue,
+                needle: round.needle,
+                targetCenter: round.layout.center,
+                activePoints: result.active,
+                call: side,
+                opponentPoints: result.opponent,
+                catchUpTriggered: stillBehind && !inSuddenDeath,
+                suddenDeath: inSuddenDeath,
+                scoreAmber: state.score(.amber),
+                scoreViolet: state.score(.violet)
+            )
+        )
+
+        if var sudden = state.suddenDeath {
+            if !stillBehind, !sudden.queue.isEmpty, sudden.queue[0] == active {
+                sudden.queue.removeFirst()
+            }
+            if sudden.queue.isEmpty && !stillBehind {
+                let amber = state.score(.amber)
+                let violet = state.score(.violet)
+                if amber == violet {
+                    let opener = sudden.openedBy.other
+                    state.suddenDeath = SuddenDeath(queue: [opener, opener.other], openedBy: opener)
+                    state.nextTeam = opener
+                    state.catchUpPending = false
+                    state.winner = nil
+                    state.phase = .reveal
+                } else {
+                    state.suddenDeath = sudden
+                    state.winner = amber > violet ? .amber : .violet
+                    state.nextTeam = nil
+                    state.catchUpPending = false
+                    state.phase = .gameOver
+                }
+            } else {
+                state.suddenDeath = sudden
+                state.catchUpPending = stillBehind
+                state.nextTeam = stillBehind ? active : sudden.queue.first
+                state.winner = nil
+                state.phase = .reveal
+            }
+        } else {
+            let amber = state.score(.amber)
+            let violet = state.score(.violet)
+            let target = state.winTarget
+            if amber >= target || violet >= target {
+                state.catchUpPending = false
+                if amber == violet {
+                    let opener = other
+                    state.suddenDeath = SuddenDeath(queue: [opener, opener.other], openedBy: opener)
+                    state.nextTeam = opener
+                    state.winner = nil
+                    state.phase = .reveal
+                } else {
+                    state.winner = amber > violet ? .amber : .violet
+                    state.nextTeam = nil
+                    state.phase = .gameOver
+                }
+            } else if stillBehind {
+                state.catchUpPending = true
+                state.nextTeam = active
+                state.winner = nil
+                state.phase = .reveal
+            } else {
+                state.catchUpPending = false
+                state.nextTeam = other
+                state.winner = nil
+                state.phase = .reveal
+            }
+        }
+
+        if let last = state.history.indices.last, state.phase != .gameOver {
+            state.history[last].catchUpTriggered = state.catchUpPending && state.suddenDeath == nil
+        }
+        state.round = round
+    }
+
+    public mutating func continueAfterReveal() throws {
+        guard state.phase == .reveal else { throw GameError.wrongPhase(state.phase) }
+        guard state.winner == nil else { throw GameError.wrongPhase(.gameOver) }
+        try beginRound()
+    }
+
+    public mutating func undo() throws {
+        guard let snapshot = undoStack.popLast() else { throw GameError.nothingToUndo }
+        state = snapshot
+    }
+
+    private mutating func beginRound() throws {
+        guard state.phase == .setup || state.phase == .reveal else {
+            throw GameError.wrongPhase(state.phase)
+        }
+        guard state.winner == nil else { throw GameError.wrongPhase(.gameOver) }
+        guard !state.deck.cards.isEmpty else { throw GameError.emptyDeck }
+        let checkpoint = state
+        if state.phase == .reveal, let next = state.nextTeam {
+            state.activeTeam = next
+        }
+        let catchUp = checkpoint.catchUpPending
+        let sudden = state.suddenDeath != nil
+        let card = state.deck.drawNext(using: &state.rng)
+        let center = DialProportions.randomCenter(using: &state.rng)
+        let layout = DialProportions.layout(center: center)
+        state.round = RoundSnapshot(
+            card: card,
+            layout: layout,
+            needle: 0.5,
+            clue: "",
+            call: nil,
+            points: nil,
+            isCatchUp: catchUp,
+            isSuddenDeath: sudden
+        )
+        state.catchUpPending = false
+        state.nextTeam = nil
+        state.phase = .lookAway
+        pushUndo(checkpoint)
+    }
+
+    private mutating func pushUndo(_ snapshot: GameState) {
+        undoStack.append(snapshot)
+        if undoStack.count > GameEngine.undoCap {
+            undoStack.removeFirst(undoStack.count - GameEngine.undoCap)
+        }
+    }
+}

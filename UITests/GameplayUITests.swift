@@ -1,0 +1,295 @@
+import OnTheDialCore
+import XCTest
+
+final class GameplayUITests: XCTestCase {
+    private var app = XCUIApplication()
+
+    private var appearance: String {
+        setting("ONT_APPEARANCE", file: "appearance", fallback: "dark")
+    }
+
+    private var fast: Bool {
+        setting("ONT_PACE", file: "pace", fallback: "") == "fast"
+    }
+
+    private var shotDir: URL {
+        let raw = setting("ONT_SHOT_DIR", file: "shots", fallback: NSTemporaryDirectory())
+        let url = URL(fileURLWithPath: raw, isDirectory: true)
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }
+
+    private func setting(_ key: String, file: String, fallback: String) -> String {
+        if let value = ProcessInfo.processInfo.environment[key], !value.isEmpty {
+            return value
+        }
+        let url = URL(fileURLWithPath: "/tmp/onthedial-\(file)")
+        if let text = try? String(contentsOf: url, encoding: .utf8) {
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { return trimmed }
+        }
+        return fallback
+    }
+
+    func testScriptedMatch() throws {
+        launch()
+        replace("teamName.amber", "Comets")
+        replace("teamName.violet", "Meteors")
+        let spicy = spicyControl()
+        XCTAssertTrue(spicy.waitForExistence(timeout: 5), app.debugDescription)
+        spicy.click()
+        beat()
+        shot("setup")
+        spicy.click()
+        beat()
+
+        tap("startGame")
+        XCTAssertTrue(app.buttons["showTarget"].waitForExistence(timeout: 8), app.debugDescription)
+        shot("look-away")
+        tap("showTarget")
+        XCTAssertTrue(dialElement().waitForExistence(timeout: 8))
+        beat()
+        let center = number("center")
+        XCTAssertGreaterThan(center, 0)
+        XCTAssertLessThan(center, 1)
+        let clue = app.textFields["clueField"]
+        if clue.waitForExistence(timeout: 3) {
+            clue.click()
+            clue.typeText("Tuesday soup")
+        }
+        shot("psychic-reveal")
+        tap("hideTarget")
+        shot("team-guessing")
+
+        moveNeedle(to: missPosition(center))
+        tap("lockIn")
+        shot("opponent-call")
+        let placed = number("needle")
+        tap(placed < center ? "callRight" : "callLeft")
+        XCTAssertTrue(app.buttons["continueRound"].waitForExistence(timeout: 8), app.debugDescription)
+        beat()
+        shot("reveal-score")
+        XCTAssertEqual(score("amber"), 0, app.debugDescription)
+        XCTAssertEqual(score("violet"), 2, app.debugDescription)
+
+        tap("historyButton")
+        XCTAssertTrue(app.staticTexts["historySheet"].waitForExistence(timeout: 5), app.debugDescription)
+        shot("history")
+        tap("closeSheet")
+        tap("howToButton")
+        XCTAssertTrue(app.staticTexts["howToSheet"].waitForExistence(timeout: 5), app.debugDescription)
+        shot("how-to")
+        tap("closeSheet")
+
+        // Violet bullseye: 0-6
+        play(kind: .bullseye)
+        XCTAssertEqual(score("amber"), 0)
+        XCTAssertEqual(score("violet"), 6)
+
+        // Amber bullseye: 4-6 catch-up
+        play(kind: .bullseye)
+        XCTAssertEqual(score("amber"), 4)
+        XCTAssertEqual(score("violet"), 6)
+        XCTAssertTrue(app.staticTexts["catchUpBanner"].waitForExistence(timeout: 4), app.debugDescription)
+        shot("catch-up")
+
+        tap("undoButton")
+        beat()
+        XCTAssertEqual(score("amber"), 0, "undo should refund the catch-up round\n\(app.debugDescription)")
+        XCTAssertEqual(score("violet"), 6)
+        XCTAssertFalse(app.staticTexts["catchUpBanner"].exists)
+
+        tap("continueRound")
+        play(kind: .bullseye, alreadyStarted: true)
+        XCTAssertTrue(app.staticTexts["catchUpBanner"].waitForExistence(timeout: 4))
+
+        play(kind: .bullseye)
+        XCTAssertEqual(score("amber"), 8)
+        XCTAssertEqual(score("violet"), 6)
+        XCTAssertFalse(app.staticTexts["catchUpBanner"].exists)
+
+        play(kind: .bullseye)
+        XCTAssertTrue(app.staticTexts["winBanner"].waitForExistence(timeout: 6), app.debugDescription)
+        XCTAssertEqual(score("violet"), 10)
+        XCTAssertEqual(score("amber"), 8)
+        beat()
+        shot("win")
+
+        tap("undoButton")
+        beat()
+        XCTAssertFalse(app.staticTexts["winBanner"].exists)
+        XCTAssertEqual(score("amber"), 8)
+        XCTAssertEqual(score("violet"), 6)
+
+        tap("continueRound")
+        play(kind: .bullseye, alreadyStarted: true)
+        XCTAssertTrue(app.staticTexts["winBanner"].waitForExistence(timeout: 6), app.debugDescription)
+        mark("finished")
+    }
+
+    private enum Aim { case bullseye, miss }
+
+    private func launch() {
+        app = XCUIApplication()
+        app.launchArguments = ["--uitest", "--seed", "424242", "--appearance", appearance, "--win-target", "10"]
+        if fast { app.launchArguments.append("--reduce-motion") }
+        app.launch()
+        mark("started")
+        XCTAssertTrue(app.buttons["startGame"].waitForExistence(timeout: 20), app.debugDescription)
+    }
+
+    private func play(kind: Aim, alreadyStarted: Bool = false) {
+        if !alreadyStarted {
+            XCTAssertTrue(app.buttons["continueRound"].waitForExistence(timeout: 8), app.debugDescription)
+            tap("continueRound")
+        }
+        XCTAssertTrue(app.buttons["showTarget"].waitForExistence(timeout: 8), app.debugDescription)
+        tap("showTarget")
+        XCTAssertTrue(dialElement().waitForExistence(timeout: 8), app.debugDescription)
+        let center = number("center")
+        XCTAssertGreaterThan(center, 0.01, "center \(center) value \(dialElement().value ?? "nil")")
+        tap("hideTarget")
+        let target = kind == .bullseye ? center : missPosition(center)
+        moveNeedle(to: target)
+        tap("lockIn")
+        if kind == .miss {
+            let placed = number("needle")
+            tap(placed < center ? "callRight" : "callLeft")
+        } else {
+            tap("callLeft")
+        }
+        if !app.staticTexts["winBanner"].waitForExistence(timeout: 1) {
+            XCTAssertTrue(app.buttons["continueRound"].waitForExistence(timeout: 8), app.debugDescription)
+        }
+        beat()
+    }
+
+    private func moveNeedle(to target: Double) {
+        let dial = dialElement()
+        XCTAssertTrue(dial.waitForExistence(timeout: 5), app.debugDescription)
+        app.staticTexts["turnBanner"].click()
+        let frame = dial.frame
+        let current = number("needle")
+        let start = DialLayout.point(position: current < 0 ? 0.5 : current, width: frame.width, height: frame.height)
+        let end = DialLayout.point(position: target, width: frame.width, height: frame.height)
+        let begin = dial.coordinate(withNormalizedOffset: CGVector(
+            dx: clamp(CGFloat(start.x) / frame.width),
+            dy: clamp(CGFloat(start.y) / frame.height)
+        ))
+        let finish = dial.coordinate(withNormalizedOffset: CGVector(
+            dx: clamp(CGFloat(end.x) / frame.width),
+            dy: clamp(CGFloat(end.y) / frame.height)
+        ))
+        begin.press(forDuration: 0.2, thenDragTo: finish)
+        settle()
+        var spins = 0
+        while spins < 90 {
+            let now = number("needle")
+            let delta = target - now
+            if abs(delta) < 0.004 { return }
+            let coarse = abs(delta) >= (10.0 / 180.0)
+            let key: XCUIKeyboardKey = delta > 0 ? .rightArrow : .leftArrow
+            app.typeKey(key, modifierFlags: coarse ? [.shift] : [])
+            spins += 1
+        }
+        XCTFail("needle \(number("needle")) never reached \(target). value=\(dialElement().value ?? "nil")")
+    }
+
+    private func settle() {
+        var last = number("needle")
+        for _ in 0..<20 {
+            usleep(fast ? 30_000 : 70_000)
+            let now = number("needle")
+            if abs(now - last) < 0.0008 { return }
+            last = now
+        }
+    }
+
+    private func missPosition(_ center: Double) -> Double {
+        if center + 0.42 <= 1 { return min(0.98, center + 0.42) }
+        return max(0.02, center - 0.42)
+    }
+
+    private func dialElement() -> XCUIElement {
+        let other = app.otherElements["dial"]
+        if other.waitForExistence(timeout: 2) { return other }
+        let slider = app.sliders["dial"]
+        if slider.waitForExistence(timeout: 2) { return slider }
+        return other
+    }
+
+    private func number(_ key: String) -> Double {
+        let raw: String
+        let value = dialElement().value
+        if let text = value as? String {
+            raw = text
+        } else if let value {
+            raw = String(describing: value)
+        } else {
+            raw = dialElement().label
+        }
+        guard let range = raw.range(of: "\(key)=") else { return -1 }
+        let tail = raw[range.upperBound...]
+        let token = tail.prefix { $0.isNumber || $0 == "." }
+        return Double(token) ?? -1
+    }
+
+    private func score(_ team: String) -> Int {
+        let label = app.staticTexts["score.\(team)"].label
+        return Int(label) ?? -999
+    }
+
+    private func spicyControl() -> XCUIElement {
+        let toggle = app.switches["spicyToggle"]
+        if toggle.waitForExistence(timeout: 4) { return toggle }
+        let box = app.checkBoxes["spicyToggle"]
+        if box.waitForExistence(timeout: 2) { return box }
+        return toggle
+    }
+
+    @discardableResult
+    private func tap(_ identifier: String) -> XCUIElement {
+        let button = app.buttons[identifier]
+        XCTAssertTrue(button.waitForExistence(timeout: 8), "missing \(identifier)\n\(app.debugDescription)")
+        button.click()
+        beat()
+        return button
+    }
+
+    private func replace(_ identifier: String, _ text: String) {
+        let field = app.textFields[identifier]
+        XCTAssertTrue(field.waitForExistence(timeout: 5), app.debugDescription)
+        field.click()
+        field.typeKey("a", modifierFlags: [.command])
+        field.typeText(text)
+    }
+
+    private func shot(_ name: String) {
+        let element = app.windows.firstMatch
+        let image = element.exists ? element.screenshot() : XCUIScreen.main.screenshot()
+        let url = shotDir.appendingPathComponent("\(appearance)-\(name).png")
+        do {
+            try image.pngRepresentation.write(to: url)
+        } catch {
+            XCTFail("screenshot \(name): \(error)")
+        }
+        let attachment = XCTAttachment(screenshot: image)
+        attachment.name = "\(appearance)-\(name)"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func beat() {
+        usleep(fast ? 40_000 : 450_000)
+    }
+
+    private func mark(_ name: String) {
+        let dir = setting("ONT_MARK_DIR", file: "marks", fallback: NSTemporaryDirectory())
+        let folder = URL(fileURLWithPath: dir, isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent(name)
+        try? "\(Date().timeIntervalSince1970)\n".write(to: url, atomically: true, encoding: .utf8)
+    }
+
+    private func clamp(_ value: CGFloat) -> CGFloat { min(0.98, max(0.02, value)) }
+}

@@ -1,0 +1,104 @@
+name: macOS
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/macos.yml"
+      - "Package.swift"
+      - "project.yml"
+      - "Sources/**"
+      - "Tests/**"
+      - "App/**"
+      - "UITests/**"
+      - "scripts/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/macos.yml"
+      - "Package.swift"
+      - "project.yml"
+      - "Sources/**"
+      - "Tests/**"
+      - "App/**"
+      - "UITests/**"
+      - "scripts/**"
+
+concurrency:
+  group: macos-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          brew install xcodegen
+          brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+          chmod +x scripts/*.sh
+
+      - name: Core tests
+        run: swift test
+
+      - name: Release app
+        run: scripts/build-release.sh "$RUNNER_TEMP/OnTheDialRelease"
+
+      - name: Release self-test
+        run: "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app/Contents/MacOS/OnTheDial" --selftest
+
+      - name: Light screenshots
+        run: scripts/ci-screenshots.sh
+
+      - name: Gameplay video
+        run: scripts/ci-gameplay-video.sh
+
+      - name: Idle performance
+        run: scripts/ci-perf.sh "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app"
+
+      - name: Zip app
+        if: always()
+        run: |
+          mkdir -p artifacts
+          if [[ -d "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app" ]]; then
+            ditto -c -k --keepParent "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app" artifacts/OnTheDial.app.zip
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: artifacts/screenshots
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gameplay-video
+          path: artifacts/video/gameplay.mp4
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf
+          path: artifacts/perf/perf.txt
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: OnTheDial-app
+          path: artifacts/OnTheDial.app.zip
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            artifacts/light.xcresult
+            artifacts/gameplay.xcresult
+          if-no-files-found: warn

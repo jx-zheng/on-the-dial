@@ -1,0 +1,52 @@
+import AVFoundation
+import Foundation
+
+@MainActor
+final class SoundPlayer {
+    private var players: [String: AVAudioPlayer] = [:]
+    private var lastTick = Date.distantPast
+    private var token = 0
+    var muted = false
+
+    func preload() {
+        for name in ["tick", "whoosh", "chime", "score", "bullseye", "win"] {
+            guard let url = Bundle.main.url(forResource: name, withExtension: "wav") else { continue }
+            guard let player = try? AVAudioPlayer(contentsOf: url) else { continue }
+            player.prepareToPlay()
+            players[name] = player
+        }
+    }
+
+    func play(_ name: String) {
+        guard !muted, let player = players[name] else { return }
+        player.currentTime = 0
+        player.play()
+    }
+
+    func playTick() {
+        let now = Date()
+        guard now.timeIntervalSince(lastTick) > 0.028 else { return }
+        lastTick = now
+        play("tick")
+    }
+
+    func playReveal(bullseye: Bool, win: Bool) {
+        token += 1
+        let mine = token
+        play("whoosh")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.32) { [weak self] in
+            guard let self, self.token == mine else { return }
+            self.play("chime")
+            self.play(bullseye ? "bullseye" : "score")
+            guard win else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in
+                guard let self, self.token == mine else { return }
+                self.play("win")
+            }
+        }
+    }
+
+    func cancelPending() {
+        token += 1
+    }
+}

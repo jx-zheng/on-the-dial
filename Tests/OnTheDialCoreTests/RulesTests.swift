@@ -1,0 +1,482 @@
+import XCTest
+@testable import OnTheDialCore
+
+final class RulesTests: XCTestCase {
+    private func cards(_ count: Int = 30) -> [SpectrumCard] {
+        (0..<count).map { SpectrumCard(id: "c\($0)", left: "Left \($0)", right: "Right \($0)") }
+    }
+
+    private func engine(
+        target: Int = 10,
+        seed: UInt64 = 1,
+        first: TeamID = .amber,
+        count: Int = 40
+    ) -> GameEngine {
+        GameEngine(cards: cards(count), seed: seed, firstTeam: first, winTarget: target)
+    }
+
+    private func needle(_ layout: TargetLayout, _ kind: String) -> Double {
+        switch kind {
+        case "4":
+            return layout.center
+        case "3":
+            return (layout.edges[1] + layout.edges[2]) / 2
+        case "2":
+            return (layout.edges[0] + layout.edges[1]) / 2
+        case "0":
+            let right = layout.edges[5] + 0.04
+            if right <= 1 { return right }
+            return max(0, layout.edges[0] - 0.04)
+        default:
+            XCTFail("unknown kind \(kind)")
+            return layout.center
+        }
+    }
+
+    @discardableResult
+    private func play(
+        _ engine: inout GameEngine,
+        kind: String,
+        opponentCorrect: Bool,
+        clue: String = ""
+    ) throws -> RoundPoints {
+        if engine.state.phase == .setup {
+            try engine.startGame()
+        } else if engine.state.phase == .reveal {
+            try engine.continueAfterReveal()
+        }
+        XCTAssertEqual(engine.state.phase, .lookAway)
+        try engine.showTarget()
+        try engine.setClue(clue)
+        try engine.hideTarget()
+        guard let layout = engine.state.round?.layout else {
+            throw GameError.noRound
+        }
+        let spot = needle(layout, kind)
+        try engine.setNeedle(spot)
+        try engine.lockIn()
+        let side = Scoring.correctSide(needle: spot, center: layout.center) ?? .left
+        let call: Side = opponentCorrect ? side : side.other
+        try engine.call(call)
+        return engine.state.round?.points ?? RoundPoints(active: -1, opponent: -1, correctSide: nil)
+    }
+
+    func testOpeningBonusGoesToTheTeamThatGoesSecond() {
+        let amberFirst = engine(first: .amber)
+        XCTAssertEqual(amberFirst.score(.amber), 0)
+        XCTAssertEqual(amberFirst.score(.violet), 1)
+        let violetFirst = engine(first: .violet)
+        XCTAssertEqual(violetFirst.score(.violet), 0)
+        XCTAssertEqual(violetFirst.score(.amber), 1)
+    }
+
+    func testBandGeometryFitsAndOrders() {
+        let samples = [DialProportions.halfWidth, 0.5, 1 - DialProportions.halfWidth]
+        for center in samples {
+            let layout = DialProportions.layout(center: center)
+            XCTAssertGreaterThanOrEqual(layout.edges[0], 0)
+            XCTAssertLessThanOrEqual(layout.edges[5], 1)
+            XCTAssertEqual(layout.bands.map(\.points), [2, 3, 4, 3, 2])
+            for index in 0..<5 {
+                XCTAssertEqual(layout.bands[index].lower, layout.edges[index], accuracy: 1e-12)
+                XCTAssertEqual(layout.bands[index].upper, layout.edges[index + 1], accuracy: 1e-12)
+                XCTAssertGreaterThan(layout.bands[index].upper, layout.bands[index].lower)
+            }
+            let mid4 = (layout.edges[2] + layout.edges[3]) / 2
+            XCTAssertEqual(layout.center, mid4, accuracy: 1e-12)
+            XCTAssertEqual(layout.points(at: mid4), 4)
+        }
+    }
+
+    func testRandomCentersAlwaysFit() {
+        var rng = SeededRNG(seed: 99)
+        for _ in 0..<200 {
+            let center = DialProportions.randomCenter(using: &rng)
+            let layout = DialProportions.layout(center: center)
+            XCTAssertGreaterThanOrEqual(layout.edges[0], -1e-9)
+            XCTAssertLessThanOrEqual(layout.edges[5], 1 + 1e-9)
+            XCTAssertEqual(layout.points(at: layout.center), 4)
+        }
+    }
+
+    func testBoundariesAwardTheBetterScore() {
+        let layout = DialProportions.layout(center: 0.5)
+        XCTAssertEqual(layout.points(at: layout.edges[0]), 2)
+        XCTAssertEqual(layout.points(at: layout.edges[0] - 0.01), 0)
+        XCTAssertEqual(layout.points(at: (layout.edges[0] + layout.edges[1]) / 2), 2)
+        XCTAssertEqual(layout.points(at: layout.edges[1]), 3)
+        XCTAssertEqual(layout.points(at: (layout.edges[1] + layout.edges[2]) / 2), 3)
+        XCTAssertEqual(layout.points(at: layout.edges[2]), 4)
+        XCTAssertEqual(layout.points(at: layout.center), 4)
+        XCTAssertEqual(layout.points(at: layout.edges[3]), 4)
+        XCTAssertEqual(layout.points(at: (layout.edges[3] + layout.edges[4]) / 2), 3)
+        XCTAssertEqual(layout.points(at: layout.edges[4]), 3)
+        XCTAssertEqual(layout.points(at: (layout.edges[4] + layout.edges[5]) / 2), 2)
+        XCTAssertEqual(layout.points(at: layout.edges[5]), 2)
+        XCTAssertEqual(layout.points(at: layout.edges[5] + 0.01), 0)
+    }
+
+    func testDialExtremes() {
+        let left = DialProportions.layout(center: DialProportions.halfWidth)
+        XCTAssertEqual(left.edges[0], 0, accuracy: 1e-9)
+        XCTAssertEqual(left.points(at: 0), 2)
+        XCTAssertEqual(left.points(at: 1), 0)
+        XCTAssertEqual(Scoring.correctSide(needle: 0, center: left.center), .right)
+        XCTAssertEqual(Scoring.correctSide(needle: 1, center: left.center), .left)
+
+        let right = DialProportions.layout(center: 1 - DialProportions.halfWidth)
+        XCTAssertEqual(right.edges[5], 1, accuracy: 1e-9)
+        XCTAssertEqual(right.points(at: 1), 2)
+        XCTAssertEqual(right.points(at: 0), 0)
+
+        let scored = Scoring.evaluate(needle: 0, layout: left, call: .right)
+        XCTAssertEqual(scored.active, 2)
+        XCTAssertEqual(scored.opponent, 1)
+        let wrong = Scoring.evaluate(needle: 0, layout: left, call: .left)
+        XCTAssertEqual(wrong.opponent, 0)
+    }
+
+    func testBullseyeSuppressesOpponentEvenOnTheEdge() {
+        let layout = DialProportions.layout(center: 0.5)
+        let onEdge = Scoring.evaluate(needle: layout.edges[2], layout: layout, call: .right)
+        XCTAssertEqual(onEdge.active, 4)
+        XCTAssertEqual(onEdge.opponent, 0)
+        XCTAssertEqual(onEdge.correctSide, .right)
+
+        let center = Scoring.evaluate(needle: layout.center, layout: layout, call: .left)
+        XCTAssertEqual(center.active, 4)
+        XCTAssertEqual(center.opponent, 0)
+        XCTAssertNil(center.correctSide)
+
+        let three = Scoring.evaluate(needle: (layout.edges[3] + layout.edges[4]) / 2, layout: layout, call: .left)
+        XCTAssertEqual(three.active, 3)
+        XCTAssertEqual(three.correctSide, .left)
+        XCTAssertEqual(three.opponent, 1)
+    }
+
+    func testActiveScoresAndOpponentPoint() throws {
+        var game = engine(target: 20)
+        let four = try play(&game, kind: "4", opponentCorrect: true)
+        XCTAssertEqual(four.active, 4)
+        XCTAssertEqual(four.opponent, 0)
+        XCTAssertEqual(game.score(.amber), 4)
+        XCTAssertEqual(game.score(.violet), 1)
+
+        let three = try play(&game, kind: "3", opponentCorrect: true)
+        XCTAssertEqual(three.active, 3)
+        XCTAssertEqual(three.opponent, 1)
+
+        let two = try play(&game, kind: "2", opponentCorrect: false)
+        XCTAssertEqual(two.active, 2)
+        XCTAssertEqual(two.opponent, 0)
+
+        let miss = try play(&game, kind: "0", opponentCorrect: true)
+        XCTAssertEqual(miss.active, 0)
+        XCTAssertEqual(miss.opponent, 1)
+    }
+
+    func testFourThatMerelyTiesDoesNotCatchUp() throws {
+        var game = engine(target: 10)
+        // Drive violet to 5 and amber to 1, then amber scores 4 to tie at 5.
+        try play(&game, kind: "0", opponentCorrect: true) // 0-2
+        try play(&game, kind: "2", opponentCorrect: false) // violet active: 0-4
+        try play(&game, kind: "0", opponentCorrect: true) // 0-5
+        try play(&game, kind: "0", opponentCorrect: false) // violet miss: 0-5
+        try play(&game, kind: "4", opponentCorrect: false) // amber 4-5, behind
+        XCTAssertTrue(game.state.catchUpPending)
+        try play(&game, kind: "0", opponentCorrect: false) // amber catch-up miss, violet wrong: 4-5
+        XCTAssertFalse(game.state.catchUpPending)
+        // Get to a clean 4-vs-4 from a 4: amber is at 4, violet at 5.
+        // Amber scores nothing more; set up violet to 8 and amber to 4, then amber +4 ties at 8.
+        try play(&game, kind: "3", opponentCorrect: false) // violet 4-8
+        XCTAssertEqual(game.score(.amber), 4)
+        XCTAssertEqual(game.score(.violet), 8)
+        try play(&game, kind: "4", opponentCorrect: false) // amber 8-8
+        XCTAssertEqual(game.score(.amber), 8)
+        XCTAssertEqual(game.score(.violet), 8)
+        XCTAssertFalse(game.state.catchUpPending)
+        XCTAssertNil(game.state.winner)
+        XCTAssertNil(game.state.suddenDeath)
+    }
+
+    func testCatchUpChainAndWin() throws {
+        var game = engine(target: 10)
+        // Build violet 9, amber 0, then three amber bullseyes: 4 (behind), 8 (behind), 12 (win).
+        for _ in 0..<8 {
+            try play(&game, kind: "0", opponentCorrect: true) // amber miss, violet +1
+            try play(&game, kind: "0", opponentCorrect: false) // violet miss, amber wrong
+        }
+        XCTAssertEqual(game.score(.amber), 0)
+        XCTAssertEqual(game.score(.violet), 9)
+        try play(&game, kind: "4", opponentCorrect: true)
+        XCTAssertEqual(game.score(.amber), 4)
+        XCTAssertEqual(game.score(.violet), 9)
+        XCTAssertTrue(game.state.catchUpPending)
+        XCTAssertEqual(game.state.nextTeam, .amber)
+        try play(&game, kind: "4", opponentCorrect: true)
+        XCTAssertEqual(game.score(.amber), 8)
+        XCTAssertTrue(game.state.catchUpPending)
+        try play(&game, kind: "4", opponentCorrect: true)
+        XCTAssertEqual(game.score(.amber), 12)
+        XCTAssertEqual(game.score(.violet), 9)
+        XCTAssertEqual(game.state.winner, .amber)
+        XCTAssertEqual(game.state.phase, .gameOver)
+        XCTAssertFalse(game.state.catchUpPending)
+    }
+
+    func testOpponentPointWinsAndBothCrossingTarget() throws {
+        var game = engine(target: 10)
+        try tieAtNineAmberToPlay(&game)
+        XCTAssertEqual(game.state.nextTeam, .amber)
+        try play(&game, kind: "0", opponentCorrect: true)
+        XCTAssertEqual(game.score(.amber), 9)
+        XCTAssertEqual(game.score(.violet), 10)
+        XCTAssertEqual(game.state.winner, .violet)
+
+        var both = engine(target: 10, seed: 2)
+        try tieAtNineAmberToPlay(&both)
+        try play(&both, kind: "2", opponentCorrect: true)
+        XCTAssertEqual(both.score(.amber), 11)
+        XCTAssertEqual(both.score(.violet), 10)
+        XCTAssertEqual(both.state.winner, .amber)
+        XCTAssertNil(both.state.suddenDeath)
+    }
+
+    func testSimultaneousTargetEntersSuddenDeath() throws {
+        var game = engine(target: 10, seed: 5)
+        try play(&game, kind: "3", opponentCorrect: false) // 3-1
+        try play(&game, kind: "3", opponentCorrect: false) // 3-4
+        try play(&game, kind: "3", opponentCorrect: false) // 6-4
+        try play(&game, kind: "3", opponentCorrect: false) // 6-7
+        try play(&game, kind: "2", opponentCorrect: false) // 8-7
+        try play(&game, kind: "2", opponentCorrect: false) // 8-9, amber next
+        XCTAssertEqual(game.score(.amber), 8)
+        XCTAssertEqual(game.score(.violet), 9)
+        XCTAssertEqual(game.state.nextTeam, .amber)
+        try play(&game, kind: "2", opponentCorrect: true)
+        XCTAssertEqual(game.score(.amber), 10)
+        XCTAssertEqual(game.score(.violet), 10)
+        XCTAssertNil(game.state.winner)
+        XCTAssertEqual(game.state.suddenDeath?.queue, [.violet, .amber])
+        XCTAssertEqual(game.state.nextTeam, .violet)
+
+        try play(&game, kind: "0", opponentCorrect: false)
+        XCTAssertNotEqual(game.state.phase, .gameOver)
+        XCTAssertNil(game.state.winner)
+        try play(&game, kind: "4", opponentCorrect: true)
+        XCTAssertEqual(game.score(.amber), 14)
+        XCTAssertEqual(game.score(.violet), 10)
+        XCTAssertEqual(game.state.winner, .amber)
+    }
+
+    func testSuddenDeathRepeatsWhenTheCycleStaysTied() throws {
+        var game = engine(target: 4, seed: 3)
+        try play(&game, kind: "2", opponentCorrect: false) // 2-1
+        try play(&game, kind: "2", opponentCorrect: false) // 2-3
+        try play(&game, kind: "2", opponentCorrect: true) // 4-4
+        XCTAssertEqual(game.state.suddenDeath?.openedBy, .violet)
+        try play(&game, kind: "0", opponentCorrect: false)
+        XCTAssertNil(game.state.winner)
+        try play(&game, kind: "0", opponentCorrect: false)
+        XCTAssertEqual(game.score(.amber), 4)
+        XCTAssertEqual(game.score(.violet), 4)
+        XCTAssertNil(game.state.winner)
+        XCTAssertEqual(game.state.suddenDeath?.openedBy, .amber)
+        XCTAssertEqual(game.state.suddenDeath?.queue.count, 2)
+    }
+
+    func testSuddenDeathCountsTheSidePoint() throws {
+        var game = engine(target: 4, seed: 8)
+        try play(&game, kind: "2", opponentCorrect: false)
+        try play(&game, kind: "2", opponentCorrect: false)
+        try play(&game, kind: "2", opponentCorrect: true) // 4-4, violet opens
+        // Violet scores 2, amber wrong: 4-6, then amber still plays.
+        try play(&game, kind: "2", opponentCorrect: false)
+        XCTAssertNil(game.state.winner)
+        XCTAssertEqual(game.score(.violet), 6)
+        // Amber misses, violet calls correctly: violet's side point counts.
+        try play(&game, kind: "0", opponentCorrect: true)
+        XCTAssertEqual(game.score(.amber), 4)
+        XCTAssertEqual(game.score(.violet), 7)
+        XCTAssertEqual(game.state.winner, .violet)
+    }
+
+    func testUndoRestoresScoreTurnDeckAndCatchUp() throws {
+        var game = engine(target: 30, seed: 12)
+        try play(&game, kind: "2", opponentCorrect: true, clue: "first")
+        let afterFirst = game.state.deck.index
+        let firstCard = game.state.history[0].card.id
+        try play(&game, kind: "0", opponentCorrect: true, clue: "second")
+        XCTAssertEqual(game.state.history.count, 2)
+        let secondCard = game.state.round?.card.id
+        try game.undo()
+        XCTAssertEqual(game.state.history.count, 1)
+        XCTAssertEqual(game.state.history[0].clue, "first")
+        XCTAssertEqual(game.state.deck.index, afterFirst)
+        XCTAssertEqual(game.state.phase, .reveal)
+        XCTAssertEqual(game.state.round?.card.id, firstCard)
+        try game.continueAfterReveal()
+        XCTAssertEqual(game.state.round?.card.id, secondCard)
+        try game.showTarget()
+        try game.hideTarget()
+        try game.undo()
+        try game.undo()
+        XCTAssertEqual(game.state.phase, .setup)
+        XCTAssertEqual(game.score(.amber), 0)
+        XCTAssertEqual(game.score(.violet), 1)
+        XCTAssertEqual(game.state.deck.index, 0)
+        XCTAssertFalse(game.canUndo)
+        XCTAssertThrowsError(try game.undo())
+    }
+
+    func testUndoAfterCatchUpAndAfterWin() throws {
+        var game = engine(target: 10, seed: 15)
+        for _ in 0..<4 {
+            try play(&game, kind: "0", opponentCorrect: true)
+            try play(&game, kind: "0", opponentCorrect: false)
+        }
+        XCTAssertEqual(game.score(.violet), 5)
+        try play(&game, kind: "4", opponentCorrect: false) // 4-5 catch-up
+        XCTAssertTrue(game.state.catchUpPending)
+        let indexAfter = game.state.deck.index
+        try play(&game, kind: "3", opponentCorrect: false) // catch-up turn scores 3: 7-5
+        XCTAssertEqual(game.score(.amber), 7)
+        XCTAssertFalse(game.state.catchUpPending)
+        try game.undo()
+        XCTAssertEqual(game.score(.amber), 4)
+        XCTAssertEqual(game.score(.violet), 5)
+        XCTAssertTrue(game.state.catchUpPending)
+        XCTAssertEqual(game.state.activeTeam, .amber)
+        XCTAssertEqual(game.state.nextTeam, .amber)
+        XCTAssertEqual(game.state.deck.index, indexAfter)
+        XCTAssertEqual(game.state.phase, .reveal)
+
+        var winner = engine(target: 6, seed: 16)
+        try play(&winner, kind: "4", opponentCorrect: true) // 4-1
+        try play(&winner, kind: "2", opponentCorrect: true) // violet 4-4? wait violet scores 2 and amber correct: 5-3
+        // Restart a cleaner win.
+        var clinch = engine(target: 4, seed: 17)
+        try play(&clinch, kind: "4", opponentCorrect: true)
+        XCTAssertEqual(clinch.state.winner, .amber)
+        XCTAssertEqual(clinch.state.phase, .gameOver)
+        try clinch.undo()
+        XCTAssertNil(clinch.state.winner)
+        XCTAssertEqual(clinch.state.phase, .setup)
+        XCTAssertEqual(clinch.score(.amber), 0)
+        XCTAssertEqual(clinch.score(.violet), 1)
+        try clinch.startGame()
+        try clinch.showTarget()
+        try clinch.hideTarget()
+        try clinch.setNeedle(clinch.state.round!.layout.center)
+        try clinch.lockIn()
+        try clinch.call(.left)
+        XCTAssertEqual(clinch.state.winner, .amber)
+    }
+
+    func testMultipleUndosWalkBackEveryRound() throws {
+        var game = engine(target: 30, seed: 21)
+        try play(&game, kind: "2", opponentCorrect: false)
+        try play(&game, kind: "3", opponentCorrect: true)
+        try play(&game, kind: "0", opponentCorrect: true)
+        XCTAssertEqual(game.state.history.count, 3)
+        try game.undo()
+        try game.undo()
+        try game.undo()
+        XCTAssertTrue(game.state.history.isEmpty)
+        XCTAssertEqual(game.state.phase, .setup)
+        XCTAssertEqual(game.state.deck.index, 0)
+    }
+
+    func testDeckExhaustionReshuffleAndUndo() throws {
+        var game = GameEngine(cards: cards(3), seed: 11, firstTeam: .amber, winTarget: 40)
+        var firstPass: [String] = []
+        for round in 0..<3 {
+            try play(&game, kind: "0", opponentCorrect: false)
+            firstPass.append(game.state.history[round].card.id)
+        }
+        XCTAssertEqual(Set(firstPass).count, 3)
+        XCTAssertEqual(game.state.deck.index, 3)
+        let order = game.state.deck.cards.map(\.id)
+        try game.continueAfterReveal()
+        XCTAssertEqual(game.state.deck.index, 1)
+        XCTAssertEqual(Set(game.state.deck.cards.map(\.id)), Set(order))
+        let reshuffled = game.state.deck.cards.map(\.id)
+        try game.undo()
+        XCTAssertEqual(game.state.deck.cards.map(\.id), order)
+        XCTAssertEqual(game.state.deck.index, 3)
+        XCTAssertNotEqual(game.state.phase, .lookAway)
+        try game.continueAfterReveal()
+        XCTAssertEqual(game.state.deck.cards.map(\.id), reshuffled)
+    }
+
+    func testNewMatchKeepsDeckPosition() throws {
+        var game = engine(target: 20, seed: 4)
+        try play(&game, kind: "2", opponentCorrect: false)
+        let index = game.state.deck.index
+        let order = game.state.deck.cards.map(\.id)
+        game.newMatch(firstTeam: .violet, winTarget: 8, names: [.amber: "Comets", .violet: "Meteors"])
+        XCTAssertEqual(game.state.phase, .setup)
+        XCTAssertEqual(game.score(.violet), 0)
+        XCTAssertEqual(game.score(.amber), 1)
+        XCTAssertEqual(game.state.deck.index, index)
+        XCTAssertEqual(game.state.deck.cards.map(\.id), order)
+        XCTAssertTrue(game.state.history.isEmpty)
+        XCTAssertFalse(game.canUndo)
+        XCTAssertEqual(game.state.name(.amber), "Comets")
+    }
+
+    func testIllegalTransitionsThrow() throws {
+        var game = engine()
+        XCTAssertThrowsError(try game.showTarget())
+        XCTAssertThrowsError(try game.call(.left))
+        try game.startGame()
+        XCTAssertThrowsError(try game.lockIn())
+        XCTAssertThrowsError(try game.setNeedle(0.2))
+        try game.showTarget()
+        XCTAssertThrowsError(try game.call(.right))
+        try game.hideTarget()
+        try game.setNeedle(1.4)
+        XCTAssertEqual(game.state.round?.needle, 1)
+        try game.setNeedle(-2)
+        XCTAssertEqual(game.state.round?.needle, 0)
+        XCTAssertThrowsError(try game.rename(.amber, to: "   "))
+    }
+
+    func testTargetOneEndsBeforeARound() throws {
+        var game = engine(target: 1)
+        try game.startGame()
+        XCTAssertEqual(game.state.winner, .violet)
+        XCTAssertEqual(game.state.phase, .gameOver)
+        try game.undo()
+        XCTAssertEqual(game.state.phase, .setup)
+        XCTAssertNil(game.state.winner)
+    }
+
+    func testSelfTestPasses() {
+        XCTAssertNil(BuiltInSelfTest.run())
+    }
+
+    func testDialLayoutRoundTrip() {
+        let width = 640.0
+        let height = 380.0
+        for step in 0...20 {
+            let position = Double(step) / 20.0
+            let point = DialLayout.point(position: position, width: width, height: height)
+            let back = DialLayout.position(x: point.x, y: point.y, width: width, height: height)
+            XCTAssertEqual(back, position, accuracy: 1e-6)
+        }
+    }
+
+    /// 3,3,3,3,3,2 with every side call wrong lands on 9-9 and amber to play.
+    private func tieAtNineAmberToPlay(_ engine: inout GameEngine) throws {
+        try play(&engine, kind: "3", opponentCorrect: false)
+        try play(&engine, kind: "3", opponentCorrect: false)
+        try play(&engine, kind: "3", opponentCorrect: false)
+        try play(&engine, kind: "3", opponentCorrect: false)
+        try play(&engine, kind: "3", opponentCorrect: false)
+        try play(&engine, kind: "2", opponentCorrect: false)
+        XCTAssertEqual(engine.score(.amber), 9)
+        XCTAssertEqual(engine.score(.violet), 9)
+        XCTAssertEqual(engine.state.nextTeam, .amber)
+    }
+}
