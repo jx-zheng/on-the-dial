@@ -144,7 +144,12 @@ enum WindowShot {
         for extra in extras where extra.isVisible && extra.windowNumber != window.windowNumber {
             numbers.append(NSNumber(value: UInt32(extra.windowNumber)))
         }
-        if numbers.count > 1, let image = CGWindowListCreateImageFromArray(.null, numbers as CFArray, [.boundsIgnoreFraming, .bestResolution]) {
+        if numbers.count > 1,
+           let image = CGImage(
+            windowListFromArrayScreenBounds: .null,
+            windowArray: numbers as CFArray,
+            imageOption: [.boundsIgnoreFraming, .bestResolution]
+           ) {
             return image
         }
         return CGWindowListCreateImage(
