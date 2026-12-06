@@ -57,7 +57,13 @@ enum MainEntry {
 
 struct OnTheDialApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
-    @StateObject private var model = GameModel.makeFromLaunch()
+    @StateObject private var model: GameModel
+
+    init() {
+        LaunchTrace.write("app-init")
+        _model = StateObject(wrappedValue: GameModel.makeFromLaunch())
+        LaunchTrace.write("app-ready")
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -65,7 +71,11 @@ struct OnTheDialApp: App {
                 .environmentObject(model)
                 .frame(minWidth: 720, minHeight: 520)
                 .preferredColorScheme(forcedScheme)
-                .onAppear { delegate.bringWindowsForward() }
+                .onAppear {
+                    LaunchTrace.write("appear")
+                    model.startInteraction()
+                    delegate.bringWindowsForward()
+                }
         }
         .defaultSize(width: 1100, height: 720)
         .commands { DialCommands() }

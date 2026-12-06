@@ -19,8 +19,10 @@ final class GameModel: ObservableObject {
     let reduceMotion: Bool
     private let persist: Bool
     private let keys = KeyBag()
+    private var keyMonitor = false
 
     init(engine: GameEngine, mute: Bool = false, persist: Bool = false, reduceMotion: Bool = false) {
+        LaunchTrace.write("model")
         self.engine = engine
         self.nameAmber = engine.state.name(.amber)
         self.nameViolet = engine.state.name(.violet)
@@ -30,7 +32,13 @@ final class GameModel: ObservableObject {
         dial.reduceMotion = reduceMotion
         dial.onTick = { [weak self] in self?.sound.playTick() }
         sound.muted = mute
-        sound.preload()
+    }
+
+    func startInteraction() {
+        guard keyMonitor == nil else { return }
+        if !Runtime.config.uitest {
+            sound.preload()
+        }
         installKeys()
     }
 
@@ -201,6 +209,8 @@ final class GameModel: ObservableObject {
     }
 
     private func installKeys() {
+        guard !keyMonitor else { return }
+        keyMonitor = true
         keys.monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             MainActor.assumeIsolated {
                 guard let self else { return event }
