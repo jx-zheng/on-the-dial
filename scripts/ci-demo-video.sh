@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 ART="$ROOT/artifacts"
-APP="${RUNNER_TEMP:-$ROOT/dist}/OnTheDialRelease/OnTheDial.app"
+APP="$ROOT/build/DerivedDataUI/Build/Products/Debug/OnTheDial.app"
 BIN="$APP/Contents/MacOS/OnTheDial"
 mkdir -p "$ART/video" "$ART/screenshots"
 rm -rf /tmp/onthedial-screenshots

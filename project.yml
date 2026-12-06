@@ -1,6 +1,6 @@
 name: OnTheDial
 options:
-  bundleIdPrefix: com.kevinzheng
+  bundleIdPrefix: io.github.jx-zheng
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -29,8 +29,8 @@ targets:
         product: OnTheDialCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kevinzheng.onthedial
         PRODUCT_NAME: OnTheDial
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.jx-zheng.onthedial
         INFOPLIST_FILE: App/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -41,6 +41,11 @@ targets:
         ENABLE_APP_SANDBOX: "NO"
         ENABLE_HARDENED_RUNTIME: "NO"
         ENABLE_TESTABILITY: "YES"
+      configs:
+        Release:
+          ENABLE_APP_SANDBOX: "YES"
+          ENABLE_HARDENED_RUNTIME: "YES"
+          CODE_SIGN_ENTITLEMENTS: App/OnTheDial-Release.entitlements
   OnTheDialUITests:
     type: bundle.ui-testing
     platform: macOS
@@ -52,7 +57,7 @@ targets:
         product: OnTheDialCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kevinzheng.onthedial.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.jx-zheng.onthedial.uitests
         GENERATE_INFOPLIST_FILE: "YES"
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"

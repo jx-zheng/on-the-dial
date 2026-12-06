@@ -11,6 +11,11 @@ public struct DeckState: Codable, Equatable, Sendable {
 
     public var exhausted: Bool { index >= cards.count }
 
+    /// False when a saved position would read off the end of the deck.
+    public var positionIsValid: Bool {
+        !cards.isEmpty && index >= 0 && index <= cards.count
+    }
+
     public mutating func shuffle(using rng: inout SeededRNG) {
         guard cards.count > 1 else { return }
         var i = cards.count - 1
@@ -28,7 +33,15 @@ public struct DeckState: Codable, Equatable, Sendable {
     public mutating func drawNext(using rng: inout SeededRNG) -> SpectrumCard {
         precondition(!cards.isEmpty, "empty deck")
         if index >= cards.count {
+            let justPlayed = cards.last
             shuffle(using: &rng)
+            if cards.count > 1, let justPlayed, cards[0].id == justPlayed.id {
+                let swap = 1 + rng.int(below: cards.count - 1)
+                cards.swapAt(0, swap)
+            }
+            index = 0
+        }
+        if index < 0 {
             index = 0
         }
         let card = cards[index]

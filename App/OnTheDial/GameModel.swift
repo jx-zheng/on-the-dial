@@ -162,6 +162,9 @@ final class GameModel: ObservableObject {
         mutate { try $0.undo() }
         nameAmber = engine.state.name(.amber)
         nameViolet = engine.state.name(.violet)
+        if let needle = engine.state.round?.needle {
+            dial.setImmediate(needle)
+        }
         save()
     }
 
@@ -211,8 +214,19 @@ final class GameModel: ObservableObject {
 
     func save() {
         guard persist else { return }
-        SessionStore.save(SavedSession(seed: engine.seed, state: engine.state, undoStack: engine.undoStack, mute: muted))
+        let session = SavedSession(seed: engine.seed, state: engine.state, undoStack: engine.undoStack, mute: muted)
+        saveTicket &+= 1
+        let ticket = saveTicket
+        Self.latestSave = ticket
+        DispatchQueue.global(qos: .utility).async {
+            Thread.sleep(forTimeInterval: 0.25)
+            guard ticket == Self.latestSave else { return }
+            SessionStore.save(session)
+        }
     }
+
+    private var saveTicket = 0
+    private static var latestSave = 0
 
     private func installKeys() {
         guard !keyMonitor else { return }

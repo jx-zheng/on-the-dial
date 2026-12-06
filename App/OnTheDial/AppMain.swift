@@ -92,6 +92,7 @@ extension AppDelegate {
 
 enum WindowShot {
     static func save(_ name: String) {
+        #if DEBUG || DEMO
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
         guard let window = NSApp.windows.first(where: { $0.title == "On the Dial" && $0.frame.width > 200 }) else {
@@ -127,11 +128,13 @@ enum WindowShot {
         try? data.write(to: url)
         fputs("DEMO capture \(url.lastPathComponent) \(data.count)\n", stdout)
         fflush(stdout)
+        #endif
     }
 }
 
 enum VideoMark {
     static func write(_ name: String) {
+        #if DEBUG || DEMO
         let pointer = URL(fileURLWithPath: "/tmp/onthedial-marks")
         let raw = (try? String(contentsOf: pointer, encoding: .utf8)) ?? ""
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -139,14 +142,17 @@ enum VideoMark {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appendingPathComponent(name)
         try? "\(Date().timeIntervalSince1970)\n".write(to: url, atomically: true, encoding: .utf8)
+        #endif
     }
 }
 
 enum LaunchTrace {
     static func write(_ line: String) {
+        #if DEBUG || DEMO
         let url = URL(fileURLWithPath: "/tmp/onthedial-launch.txt")
         let existing = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
         try? (existing + line + "\n").write(to: url, atomically: true, encoding: .utf8)
+        #endif
     }
 }
 

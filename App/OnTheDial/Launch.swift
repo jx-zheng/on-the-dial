@@ -54,7 +54,7 @@ enum Runtime {
 struct SavedSession: Codable {
     var seed: UInt64
     var state: GameState
-    var undoStack: [GameState]
+    var undoStack: [UndoMark]
     var mute: Bool
 }
 
@@ -66,7 +66,7 @@ enum SessionStore {
             appropriateFor: nil,
             create: true
         )
-        let directory = base.appendingPathComponent("com.kevinzheng.onthedial", isDirectory: true)
+        let directory = base.appendingPathComponent("io.github.jx-zheng.onthedial", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return directory.appendingPathComponent("session.json")
     }
@@ -74,7 +74,9 @@ enum SessionStore {
     static func load() -> SavedSession? {
         guard let url = try? fileURL(),
               let data = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode(SavedSession.self, from: data)
+        guard let session = try? JSONDecoder().decode(SavedSession.self, from: data),
+              session.state.isRestorable else { return nil }
+        return session
     }
 
     static func save(_ session: SavedSession) {

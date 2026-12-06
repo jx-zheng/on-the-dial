@@ -23,11 +23,14 @@ public enum BuiltInSelfTest {
             if engine.state.winner != nil { return "unexpected winner" }
             try engine.undo()
             if engine.score(.amber) != 0 || engine.score(.violet) != 6 { return "undo scores" }
-            if engine.state.phase != .reveal { return "undo phase" }
+            if engine.state.phase != .opponentCall { return "undo phase \(engine.state.phase)" }
             if engine.state.catchUpPending { return "undo left catch-up set" }
-            try engine.continueAfterReveal()
-            if engine.state.round?.card.id != catchCard { return "undo did not restore the same card" }
-            try play(&engine, kind: .bullseye, opponentCorrect: false)
+            if engine.state.round?.card.id != catchCard { return "undo left the round" }
+            try engine.undo()
+            if engine.state.phase != .teamGuess { return "undo did not return to the guess" }
+            try engine.lockIn()
+            try engine.call(.left)
+            if !engine.state.catchUpPending { return "replayed catch-up missing" }
             if !engine.state.catchUpPending { return "replayed catch-up missing" }
             try engine.continueAfterReveal()
             try play(&engine, kind: .bullseye, opponentCorrect: false)
@@ -39,9 +42,9 @@ public enum BuiltInSelfTest {
             if engine.score(.violet) != 10 || engine.score(.amber) != 8 { return "final scores" }
             try engine.undo()
             if engine.state.winner != nil { return "undo did not clear the win" }
+            if engine.state.phase != .opponentCall { return "win undo phase" }
             if engine.score(.amber) != 8 || engine.score(.violet) != 6 { return "scores after win undo" }
-            try engine.continueAfterReveal()
-            try play(&engine, kind: .bullseye, opponentCorrect: true)
+            try engine.call(.left)
             if engine.state.winner != .violet { return "replayed win" }
         } catch {
             return "threw \(error)"
@@ -163,8 +166,9 @@ public enum BuiltInSelfTest {
             let after = engine.state.deck.cards.map(\.id)
             if Set(after) != Set(before) { return "reshuffle dropped a card" }
             try engine.undo()
-            if engine.state.deck.cards.map(\.id) != before { return "undo did not restore deck order" }
-            if engine.state.deck.index != 4 { return "undo deck index" }
+            if engine.state.phase != .reveal { return "reshuffle undo phase" }
+            if engine.state.deck.index != 1 { return "undo rewound the deck" }
+            if Set(engine.state.deck.cards.map(\.id)) != Set(before) { return "undo dropped a card" }
         } catch {
             return "deck threw \(error)"
         }

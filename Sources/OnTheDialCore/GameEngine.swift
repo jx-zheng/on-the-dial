@@ -128,6 +128,24 @@ public struct GameState: Codable, Equatable, Sendable {
     public func name(_ team: TeamID) -> String {
         teamNames[team] ?? team.rawValue
     }
+
+    /// Whether a saved session can be dealt without reading off the deck.
+    public var isRestorable: Bool {
+        guard deck.positionIsValid else { return false }
+        guard winTarget >= 1 else { return false }
+        guard score(.amber) >= 0, score(.violet) >= 0 else { return false }
+        guard score(.amber) < 1000, score(.violet) < 1000 else { return false }
+        if winner != nil, phase != .gameOver { return false }
+        switch phase {
+        case .setup:
+            if round != nil { return false }
+        case .lookAway, .psychicPeek, .teamGuess, .opponentCall, .reveal, .gameOver:
+            break
+        }
+        if phase != .setup, phase != .gameOver, round == nil { return false }
+        if let needle = round?.needle, needle < 0 || needle > 1 { return false }
+        return true
+    }
 }
 
 public enum GameError: Error, Equatable, CustomStringConvertible {
@@ -150,9 +168,39 @@ public enum GameError: Error, Equatable, CustomStringConvertible {
     }
 }
 
+/// A phase checkpoint. The deck and its random stream stay where they are,
+/// so stepping back never redraws a target the table already saw.
+public struct UndoMark: Codable, Equatable, Sendable {
+    public var phase: Phase
+    public var scores: [TeamID: Int]
+    public var activeTeam: TeamID
+    public var round: RoundSnapshot?
+    public var history: [HistoryEntry]
+    public var historyCounter: Int
+    public var suddenDeath: SuddenDeath?
+    public var nextTeam: TeamID?
+    public var catchUpPending: Bool
+    public var winner: TeamID?
+    public var needle: Double
+
+    public init(state: GameState) {
+        phase = state.phase
+        scores = state.scores
+        activeTeam = state.activeTeam
+        round = state.round
+        history = state.history
+        historyCounter = state.historyCounter
+        suddenDeath = state.suddenDeath
+        nextTeam = state.nextTeam
+        catchUpPending = state.catchUpPending
+        winner = state.winner
+        needle = state.round?.needle ?? 0.5
+    }
+}
+
 public struct GameEngine: Equatable, Sendable {
     public private(set) var state: GameState
-    public private(set) var undoStack: [GameState]
+    public private(set) var undoStack: [UndoMark]
     public let seed: UInt64
 
     public static let undoCap = 40
@@ -195,7 +243,7 @@ public struct GameEngine: Equatable, Sendable {
     }
 
     /// Restores a saved deck order and draw position without shuffling again.
-    public init(seed: UInt64, state: GameState, undoStack: [GameState]) {
+    public init(seed: UInt64, state: GameState, undoStack: [UndoMark]) {
         self.seed = seed
         self.state = state
         self.undoStack = undoStack
@@ -313,7 +361,7 @@ public struct GameEngine: Equatable, Sendable {
                 state.winner = amber > violet ? .amber : .violet
                 state.phase = .gameOver
             }
-            pushUndo(checkpoint)
+            pushUndo(UndoMark(state: checkpoint))
             return
         }
         try beginRound()
@@ -349,11 +397,13 @@ public struct GameEngine: Equatable, Sendable {
     public mutating func lockIn() throws {
         guard state.phase == .teamGuess else { throw GameError.wrongPhase(state.phase) }
         guard state.round != nil else { throw GameError.noRound }
+        pushUndo(UndoMark(state: state))
         state.phase = .opponentCall
     }
 
     public mutating func call(_ side: Side) throws {
         guard state.phase == .opponentCall else { throw GameError.wrongPhase(state.phase) }
+        pushUndo(UndoMark(state: state))
         guard var round = state.round else { throw GameError.noRound }
         let active = state.activeTeam
         let other = active.other
@@ -456,8 +506,17 @@ public struct GameEngine: Equatable, Sendable {
     }
 
     public mutating func undo() throws {
-        guard let snapshot = undoStack.popLast() else { throw GameError.nothingToUndo }
-        state = snapshot
+        guard let mark = undoStack.popLast() else { throw GameError.nothingToUndo }
+        state.phase = mark.phase
+        state.scores = mark.scores
+        state.activeTeam = mark.activeTeam
+        state.round = mark.round
+        state.history = mark.history
+        state.historyCounter = mark.historyCounter
+        state.suddenDeath = mark.suddenDeath
+        state.nextTeam = mark.nextTeam
+        state.catchUpPending = mark.catchUpPending
+        state.winner = mark.winner
     }
 
     private mutating func beginRound() throws {
@@ -488,11 +547,11 @@ public struct GameEngine: Equatable, Sendable {
         state.catchUpPending = false
         state.nextTeam = nil
         state.phase = .lookAway
-        pushUndo(checkpoint)
+        pushUndo(UndoMark(state: checkpoint))
     }
 
-    private mutating func pushUndo(_ snapshot: GameState) {
-        undoStack.append(snapshot)
+    private mutating func pushUndo(_ mark: UndoMark) {
+        undoStack.append(mark)
         if undoStack.count > GameEngine.undoCap {
             undoStack.removeFirst(undoStack.count - GameEngine.undoCap)
         }

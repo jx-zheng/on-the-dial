@@ -76,4 +76,4 @@ The needle's display link is created on release and invalidated when the needle 
 - `App` — SwiftUI app
 - `UITests` — scripted match driven through the real window
 - `scripts/build-release.sh` — Release `.app`
-- `project.yml` — XcodeGen spec, bundle id `com.kevinzheng.onthedial`
+- `project.yml` — XcodeGen spec, bundle id `io.github.jx-zheng.onthedial`

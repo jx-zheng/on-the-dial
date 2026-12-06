@@ -301,32 +301,31 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(game.state.winner, .violet)
     }
 
-    func testUndoRestoresScoreTurnDeckAndCatchUp() throws {
+    func testUndoStepsBackAPhaseAndKeepsTheCardHidden() throws {
         var game = engine(target: 30, seed: 12)
         try play(&game, kind: "2", opponentCorrect: true, clue: "first")
-        let afterFirst = game.state.deck.index
-        let firstCard = game.state.history[0].card.id
         try play(&game, kind: "0", opponentCorrect: true, clue: "second")
-        XCTAssertEqual(game.state.history.count, 2)
-        let secondCard = game.state.round?.card.id
-        try game.undo()
-        XCTAssertEqual(game.state.history.count, 1)
-        XCTAssertEqual(game.state.history[0].clue, "first")
-        XCTAssertEqual(game.state.deck.index, afterFirst)
+        let dealt = game.state.deck.index
+        let card = game.state.round?.card.id
+        let needle = game.state.round?.needle
         XCTAssertEqual(game.state.phase, .reveal)
-        XCTAssertEqual(game.state.round?.card.id, firstCard)
-        try game.continueAfterReveal()
-        XCTAssertEqual(game.state.round?.card.id, secondCard)
-        try game.showTarget()
-        try game.hideTarget()
         try game.undo()
+        XCTAssertEqual(game.state.phase, .opponentCall)
+        XCTAssertNil(game.state.round?.call)
+        XCTAssertNil(game.state.round?.points)
+        XCTAssertEqual(game.state.round?.card.id, card)
+        XCTAssertEqual(game.state.round?.needle, needle)
+        XCTAssertEqual(game.state.history.count, 1)
+        XCTAssertEqual(game.state.deck.index, dealt)
         try game.undo()
-        XCTAssertEqual(game.state.phase, .setup)
-        XCTAssertEqual(game.score(.amber), 0)
-        XCTAssertEqual(game.score(.violet), 1)
-        XCTAssertEqual(game.state.deck.index, 0)
-        XCTAssertFalse(game.canUndo)
-        XCTAssertThrowsError(try game.undo())
+        XCTAssertEqual(game.state.phase, .teamGuess)
+        XCTAssertEqual(game.state.round?.needle, needle)
+        XCTAssertEqual(game.state.deck.index, dealt)
+        try game.undo()
+        XCTAssertEqual(game.state.phase, .reveal)
+        XCTAssertEqual(game.state.history.count, 1)
+        XCTAssertEqual(game.state.deck.index, dealt, "leaving the round spends the card")
+        XCTAssertNotEqual(game.state.round?.card.id, card)
     }
 
     func testUndoAfterCatchUpAndAfterWin() throws {
@@ -342,33 +341,27 @@ final class RulesTests: XCTestCase {
         try play(&game, kind: "3", opponentCorrect: false) // catch-up turn scores 3: 7-5
         XCTAssertEqual(game.score(.amber), 7)
         XCTAssertFalse(game.state.catchUpPending)
+        let played = game.state.round?.card.id
         try game.undo()
         XCTAssertEqual(game.score(.amber), 4)
         XCTAssertEqual(game.score(.violet), 5)
-        XCTAssertTrue(game.state.catchUpPending)
+        XCTAssertEqual(game.state.phase, .opponentCall)
         XCTAssertEqual(game.state.activeTeam, .amber)
-        XCTAssertEqual(game.state.nextTeam, .amber)
-        XCTAssertEqual(game.state.deck.index, indexAfter)
-        XCTAssertEqual(game.state.phase, .reveal)
+        XCTAssertEqual(game.state.round?.card.id, played)
+        XCTAssertEqual(game.state.deck.index, indexAfter + 1)
+        XCTAssertNil(game.state.winner)
 
-        var winner = engine(target: 6, seed: 16)
-        try play(&winner, kind: "4", opponentCorrect: true) // 4-1
-        try play(&winner, kind: "2", opponentCorrect: true) // violet 4-4? wait violet scores 2 and amber correct: 5-3
-        // Restart a cleaner win.
         var clinch = engine(target: 4, seed: 17)
         try play(&clinch, kind: "4", opponentCorrect: true)
         XCTAssertEqual(clinch.state.winner, .amber)
         XCTAssertEqual(clinch.state.phase, .gameOver)
+        let winningCard = clinch.state.round?.card.id
         try clinch.undo()
         XCTAssertNil(clinch.state.winner)
-        XCTAssertEqual(clinch.state.phase, .setup)
+        XCTAssertEqual(clinch.state.phase, .opponentCall)
         XCTAssertEqual(clinch.score(.amber), 0)
         XCTAssertEqual(clinch.score(.violet), 1)
-        try clinch.startGame()
-        try clinch.showTarget()
-        try clinch.hideTarget()
-        try clinch.setNeedle(clinch.state.round!.layout.center)
-        try clinch.lockIn()
+        XCTAssertEqual(clinch.state.round?.card.id, winningCard)
         try clinch.call(.left)
         XCTAssertEqual(clinch.state.winner, .amber)
     }
@@ -379,12 +372,16 @@ final class RulesTests: XCTestCase {
         try play(&game, kind: "3", opponentCorrect: true)
         try play(&game, kind: "0", opponentCorrect: true)
         XCTAssertEqual(game.state.history.count, 3)
+        let dealt = game.state.deck.index
         try game.undo()
+        XCTAssertEqual(game.state.phase, .opponentCall)
+        XCTAssertEqual(game.state.history.count, 2)
         try game.undo()
+        XCTAssertEqual(game.state.phase, .teamGuess)
         try game.undo()
-        XCTAssertTrue(game.state.history.isEmpty)
-        XCTAssertEqual(game.state.phase, .setup)
-        XCTAssertEqual(game.state.deck.index, 0)
+        XCTAssertEqual(game.state.phase, .reveal)
+        XCTAssertEqual(game.state.history.count, 2)
+        XCTAssertEqual(game.state.deck.index, dealt)
     }
 
     func testDeckExhaustionReshuffleAndUndo() throws {
@@ -402,11 +399,10 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(Set(game.state.deck.cards.map(\.id)), Set(order))
         let reshuffled = game.state.deck.cards.map(\.id)
         try game.undo()
-        XCTAssertEqual(game.state.deck.cards.map(\.id), order)
-        XCTAssertEqual(game.state.deck.index, 3)
-        XCTAssertNotEqual(game.state.phase, .lookAway)
-        try game.continueAfterReveal()
-        XCTAssertEqual(game.state.deck.cards.map(\.id), reshuffled)
+        XCTAssertEqual(game.state.phase, .reveal)
+        XCTAssertEqual(game.state.deck.index, 1, "the reshuffle is not replayed")
+        XCTAssertEqual(Set(game.state.deck.cards.map(\.id)), Set(order))
+        _ = reshuffled
     }
 
     func testNewMatchKeepsDeckPosition() throws {
@@ -450,6 +446,41 @@ final class RulesTests: XCTestCase {
         try game.undo()
         XCTAssertEqual(game.state.phase, .setup)
         XCTAssertNil(game.state.winner)
+        XCTAssertEqual(game.score(.violet), 1)
+    }
+
+    func testRejectedSessionDoesNotTrustAWildDeckIndex() {
+        var state = engine().state
+        state.deck.index = -1
+        XCTAssertFalse(state.deck.positionIsValid)
+        XCTAssertFalse(state.isRestorable)
+        state.deck.index = state.deck.cards.count + 3
+        XCTAssertFalse(state.isRestorable)
+        state.deck.index = 0
+        state.scores[.amber] = -4
+        XCTAssertFalse(state.isRestorable)
+    }
+
+    func testReshuffleDoesNotOpenWithTheCardJustPlayed() {
+        let deck = cards(6)
+        var repeats = 0
+        for seed in 0..<40 {
+            var game = GameEngine(cards: deck, seed: UInt64(seed), winTarget: 80)
+            var last: String?
+            for _ in 0..<12 {
+                if game.state.phase == .setup { try? game.startGame() }
+                else { try? game.continueAfterReveal() }
+                let id = game.state.round?.card.id
+                if let last, id == last { repeats += 1 }
+                last = id
+                try? game.showTarget()
+                try? game.hideTarget()
+                try? game.setNeedle(0.02)
+                try? game.lockIn()
+                try? game.call(.left)
+            }
+        }
+        XCTAssertEqual(repeats, 0)
     }
 
     func testSelfTestPasses() {
