@@ -1304,52 +1304,17 @@ Tart cherry | Sweet cherry
 Sour apple | Honeycrisp
 Green apple | Caramel dip
 Crabapple | Apple butter
-Quince | Quince paste
-Persimmon | Persimmon pudding
-Pomegranate | Pomegranate juice
-Kiwi | Kiwi sorbet
-Papaya | Papaya boat
-Guava | Guava paste
-Passionfruit | Passionfruit curd
-Lychee | Lychee ice
-Starfruit | Starfruit garnish
-Plantain | Plantain chip
 Yam | Sweet potato pie
-Squash | Squash soup
-Pumpkin | Pumpkin pie
-Zucchini | Zucchini bread
-Eggplant | Eggplant parm
 Okra | Gumbo
 Collard | Potlikker
 Kale raw | Kale chip bake
-Chard | Chard gratin
 Spinach raw | Spinach pie
-Arugula | Arugula pizza
-Watercress | Watercress soup
-Endive | Endive salad
-Radicchio | Radicchio grill
-Fennel | Fennel salad
 Celery root | Celery soup
 Beet raw | Beet roast
 Carrot coin | Carrot cake
-Parsnip | Parsnip mash
-Turnip | Turnip gratin
-Rutabaga | Rutabaga mash
-Radish | Radish butter
-Daikon | Daikon pickle
-Jicama | Jicama stick
-Kohlrabi | Kohlrabi slaw
-Cabbage | Cabbage roll
-Brussels | Brussels roast
-Artichoke | Artichoke dip
-Asparagus | Asparagus grill
-Leek | Leek soup
-Scallion | Scallion pancake
-Shallot | Shallot jam
 Garlic clove | Garlic confit
 Onion ring raw | Onion ring fried
 Pepperoncini | Pepper jelly
-Jalapeno | Jalapeno popper
 Poblano | Chile relleno
 Serrano | Hot salsa
 Habanero | Dare bite
@@ -1367,15 +1332,11 @@ Snow pea | Pea stir
 Bean sprout | Bean cake
 Edamame salt | Edamame spicy
 Lima | Succotash
-Black bean | Black bean cake
 Pinto | Refried
 Kidney | Chili bean
 Navy | Bean soup
 Chickpea | Hummus swirl
 Lentil red | Lentil loaf
-Split pea | Split pea soup
-Barley | Barley stew
-Farro | Farro salad
 Buckwheat | Soba
 Quinoa red | Quinoa salad
 Wild rice | Rice pilaf
@@ -1386,11 +1347,8 @@ Basmati | Biryani
 Arborio | Risotto night
 Sushi rice | Onigiri
 Forbidden rice | Rice bowl
-Polenta | Polenta cake
 Grits | Shrimp grits
 Oat groat | Oat cookie
-Rye | Rye bread
-Spelt | Spelt loaf
 Einkorn | Ancient loaf
 Semolina | Pasta dough
 Durum | Fresh pasta
@@ -1400,98 +1358,42 @@ Whole wheat | White loaf
 Sourdough | Sandwich loaf
 Rye dense | Rye light
 Pumpernickel | Marble rye
-Baguette | Baguette butter
 Ciabatta | Panini
-Focaccia | Focaccia rosemary
-Naan | Naan garlic
-Pita | Pita pocket
 Tortilla corn | Tortilla flour
-Arepa | Arepa stuffed
-Crumpet | Crumpet butter
 English muffin | Eggs muffin
-Bialy | Bialy onion
 Pretzel soft | Pretzel mustard
 Soft roll | Slider bun
-Brioche | Brioche french
-Challah | Challah toast
-Panettone | Panettone toast
 Hot cross | Easter morning
 King cake | Mardi gras
-Fruitcake | Fruitcake brave
-Pound cake | Pound cake berry
 Angel food | Devil food
 Sponge | Trifle
 Genoise | Layer cake
 Cheesecake ny | Cheesecake fruit
-Pavlova | Pavlova berry
 Meringue | Lemon meringue
 Profiterole | Cream puff
-Eclair | Eclair chocolate
-Cannoli | Cannoli shell
-Knafeh | Knafeh warm
 Elephant ear | Fair ear
-Cotton candy | Cotton candy stick
 Taffy | Saltwater taffy
 Marshmallow roast | Marshmallow bag
-Graham | Graham s'more
 Chocolate square | Chocolate fountain
 Truffle shop | Truffle one
-Peppermint | Peppermint bark
-Candy cane | Candy cane cocoa
-Gingerbread | Gingerbread house
 Sugar cookie | Iced cookie
-Shortbread | Shortbread tin
-Biscotti | Biscotti coffee
-Financier | Financier almond
-Palmier | Palmier sugar
-Rugelah | Rugelah tin
-Hamantaschen | Hamantaschen poppy
-Kolache | Kolache fruit
-Empanada | Empanada party
-Samosa | Samosa chutney
 Spring roll fresh | Spring roll fried
-Gyoza | Gyoza crisp
-Wonton | Wonton soup
 Xiaolongbao | Soup dumpling
-Har gow | Har gow steamer
-Maki | Maki roll
-Nigiri | Nigiri set
-Tartare | Tartare toast
 Oyster raw | Oyster grilled
 Clam raw | Clam linguine
 Scallop seared | Scallop raw
-Octopus | Octopus grill
 Squid | Calamari
 Anchovy toast | Anchovy shy
-Sardine | Sardine toast
-Mackerel | Mackerel grill
-Trout | Trout almond
 Cod | Fish and chips
-Halibut | Halibut cheek
-Tuna | Tuna steak
-Swordfish | Swordfish grill
-Sea bass | Sea bass crisp
-Branzino | Branzino whole
-Snapper | Snapper fry
-Catfish | Catfish fry
-Tilapia | Tilapia taco
 Sardine tin | Sardine fresh
 Tuna melt | Tuna poke
 Chicken soup | Chicken roast
 Turkey sandwich | Turkey dinner
-Duck | Duck confit
-Goose | Goose dinner
 Cornish hen | Hen roast
-Meatball | Meatball sub
-Meatloaf | Meatloaf sandwich
-Brisket | Brisket sandwich
 Ribs | Rib platter
 Pulled pork | Pork plate
-Carnitas | Carnitas taco
-Barbacoa | Barbacoa taco
 Al pastor | Pastor taco
 Carne asada | Asada plate
-Fajita | Fajita sizzle
 Steak frites | Steak dinner
 Filet | Ribeye
 Sirloin | Porterhouse
@@ -1499,10 +1401,6 @@ Burger single | Burger double
 Smash burger | Pub burger
 Veggie patty | Beyond burger
 Black bean burger | Bean burger
-Portobello | Portobello burger
-Palak | Palak paneer
-Chana | Chana masala
-Dal | Dal fry
 Korma mild | Vindaloo
 Thai basil | Thai curry
 Green curry | Red curry
@@ -1510,75 +1408,34 @@ Massaman | Panang
 Pad thai | Pad see
 Drunken noodle | Noodle soup
 Ramen tonkotsu | Ramen shoyu
-Udon | Udon tempura
 Soba cold | Soba hot
 Rendang | Nasi
-Adobo | Adobo rice
 Curry goat | Goat roti
-Oxtail | Oxtail gravy
-Jollof | Jollof party
-Tamale | Tamale stack
-Crema | Crema drizzle
-Queso | Queso flood
 Chip few | Chip mountain
 Salsa mild | Salsa daring
 Margarita | Agua fresca
-Horchata | Horchata glass
-Jamaica | Jamaica glass
-Tamarind | Tamarind drink
-Limeade | Limeade pitcher
-Aguas | Aguas pitcher
-Paleta | Paleta drip
 Churro ice | Ice cream taco
-Concha | Concha coffee
 Bolillo | Torta
 Telera | Torta pile
 Breakfast taco | Taco feast
 Hash brown | Hash skillet
-Tamago | Tamago set
 Soft egg | Hard egg
-Souffle | Souffle rise
 Pancake one | Pancake tower
 Potato pancake | Applesauce
 Canadian bacon | Back bacon
-Spam | Spam musubi
-Tempeh | Tempeh bacon
-Seitan | Seitan sandwich
-Jackfruit | Jackfruit taco
 Cauliflower steak | Cauliflower wing
-Penne | Penne vodka
-Fusilli | Fusilli salad
-Farfalle | Farfalle pesto
-Orecchiette | Orecchiette sausage
-Tortellini | Tortellini soup
-Baozi | Baozi basket
-Xiaolong | Xiaolong basket
 Gyozas | Gyoza plate
 Potstickers | Potsticker feast
 Fresh roll | Fried roll
-Red beans | Red beans rice
 Gumbo zherbs | Greens pot
 Fried okra | Okra stew
-Brunswick | Brunswick stew
 Cincinnati | Texas bowl
 White chili | Red chili
 Verde chili | Rojo chili
 Pao de queijo | Cheese bread
-Manakish | Manakish zaatar
-Macarona | Macarona bechamel
-Kunafa | Kunafa warm
-Maamoul | Maamoul tin
 Kaab el ghzal | Gazelle horn
-Baghrir | Baghrir honey
 Shakshouka | Shakshuka feast
-Sucuk | Sucuk eggs
-Pide | Pide boat
-Urfa | Urfa kebab
-Manoushe | Manoushe zaatar
-Kaak | Kaak sesame
-Simit | Simit sesame
 Poğaça | Pogaca pile
-Lokma | Lokma honey
 Baklava pistachio | Baklava walnut
 Turkish delight | Delight box
 Tahini halva | Halva pistachio
@@ -1588,105 +1445,51 @@ Nut halva | Halva tin
 Honey halva | Halva piece
 Chocolate halva | Halva bite
 Marble halva | Halva slab
-Pecan | Pecan pie
-Hazelnut | Hazelnut spread
-Macadamia | Macadamia cookie
 Brazil nut | Mixed nut
 Pine nut | Pesto
-Chestnut | Chestnut roast
 Soy nut | Soy snack
 Sunflower seed | Sunflower butter
 Pumpkin seed | Pepita
-Chia | Chia pudding
-Flax | Flax muffin
 Hemp seed | Hemp heart
-Sesame | Sesame candy
-Poppy | Poppy muffin
 Caraway | Rye caraway
 Fennel seed | Fennel candy
-Anise | Anise cookie
 Coriander seed | Coriander crush
 Mustard seed | Mustard pickle
 Cumin seed | Cumin toast
-Cardamom | Cardamom bun
-Clove | Clove ham
-Allspice | Allspice dram
-Mace | Mace pinch
-Nutmeg | Nutmeg eggnog
 Cinnamon stick | Cinnamon sugar
 Star anise | Pho star
 Bay leaf | Bay stew
-Kaffir | Kaffir curry
-Lemongrass | Lemongrass soup
 Turmeric root | Turmeric rice
 Garlic head | Garlic sauce
 Shallot head | Shallot crisp
 Onion yellow | Onion red
 Leek white | Leek green
 Scallion white | Scallion green
-Chive | Chive blossom
 Parsley flat | Parsley curly
 Cilantro bunch | Cilantro stem
 Mint bunch | Mint sauce
 Basil bunch | Basil oil
 Thai basil | Holy basil
-Oregano | Oregano oil
-Marjoram | Marjoram butter
 Thyme bunch | Thyme butter
 Rosemary bunch | Rosemary oil
 Sage leaf | Sage butter
-Tarragon | Tarragon chicken
-Savory | Savory bean
-Lavender | Lavender shortbread
 Rose water | Rose syrup
 Orange blossom | Blossom syrup
-Tonka | Tonka shy
 Cocoa nib | Cocoa drink
-Hojicha | Hojicha latte
 Earl grey | Earl latte
 English breakfast | Breakfast tea
-Assam | Assam milk
-Rooibos | Rooibos latte
-Hibiscus | Hibiscus cooler
 Lemon verbena | Verbena cup
 Turmeric tea | Golden milk
-Taro | Taro milk
-Brown sugar | Brown sugar boba
 Sparkling tea | Still tea
 Lassi sweet | Lassi salt
-Ayran | Ayran salty
-Doogh | Doogh mint
-Buttermilk | Buttermilk biscuit
 Kefir water | Kefir milk
-Mascarpone | Mascarpone tiramisu
-Neufchatel | Neufchatel bagel
 Goat log | Goat crumble
-Halloumi | Halloumi grill
-Paneer | Paneer tikka
 Queso fresco | Queso fundido
-Oaxaca | Oaxaca melt
-Cotija | Cotija sprinkle
 Parmesan wedge | Parmesan grate
-Pecorino | Pecorino grate
-Grana | Grana grate
-Asiago | Asiago melt
-Fontina | Fontina melt
-Gruyere | Gruyere melt
-Comte | Comte wedge
 Gouda young | Gouda aged
-Leyden | Leyden cumin
-Manchego | Manchego wedge
-Idiazabal | Idiazabal wedge
 Mahón | Mahon wedge
-Tetilla | Tetilla wedge
-Cabrales | Cabrales brave
-Roquefort | Roquefort shy
-Gorgonzola | Gorgonzola dolce
-Stilton | Stilton brave
 Blue mild | Blue brave
 Brie young | Brie ripe
-Epoisses | Epoisses brave
-Taleggio | Taleggio melt
 Cheese pull | Cheese shy
 Nacho cheese | Real cheese
 American slice | Cheddar block
@@ -1717,13 +1520,6 @@ Foam dairy | Foam oat
 Steamed milk | Steamed oat
 Microfoam | Big foam
 Heart foam | Foam none
-Cortado | Cortado oat
-Gibraltar | Gibraltar oat
-Macchiato | Macchiato oat
-Flat white | Flat white oat
-Long black | Long black oat
-Red eye | Red eye oat
-Mocha | Mocha oat
 White mocha | Mocha dark
 Peppermint mocha | Mocha plain
 Caramel macchiato | Espresso straight
@@ -2642,3 +2438,207 @@ Amateur | Olympian
 Dabbler | Specialist
 Hobbyist | Professional
 Fan | Archivist
+Reader | Scholar
+Listener | Critic
+Viewer | Curator
+Guest | Host
+Visitor | Resident
+Tourist | Local
+Outsider | Insider
+Bystander | Principal
+Onlooker | Protagonist
+Witness | Judge
+Juror | Magistrate
+Clerk | Chancellor
+Aide | Sovereign
+Assistant | Executive
+Deputy | President
+Lieutenant | Commander
+Envoy | Ambassador
+Messenger | Herald
+Courier | Dispatch
+Memo | Decree
+Chit | Charter
+IOU | Treaty
+Tab | Ledger
+Receipt | Archive
+Invoice | Codex
+Bill | Constitution
+Check | Endowment
+Penny | Fortune
+Dime | Treasury
+Quarter | Mint
+Grant | Bequest
+Tip | Windfall
+Bonus | Jackpot
+Refund | Inheritance
+Coupon | Subsidy
+Voucher | Pension
+Wager | Allin
+Gamble | Certainty
+Guess | Verdict
+Theory | Law
+Hypothesis | Axiom
+Rumor | Record
+Gossip | Testimony
+Clue | Confession
+Lead | Conviction
+Doubt | Dogma
+Question | Doctrine
+Query | Catechism
+Puzzle | Solution
+Mystery | Explanation
+Enigma | Key
+Secret | Broadcast
+Grumble | Ultimatum
+Complaint | Indictment
+Gripe | Lawsuit
+Quibble | Prosecution
+Nit | Felony
+Infraction | Treason
+Misdemeanor | Capital
+Warning | Sentence
+Fine | Forfeiture
+Penalty | Exile
+Timeout | Banishment
+Scolding | Condemnation
+Frown | Anathema
+Pout | Grief
+Sulking | Mourning
+Huff | Outrage
+Snit | Uproar
+Tiff | Feud
+Spat | Vendetta
+Quarrel | War
+Skirmish | Campaign
+Clash | Siege
+Melee | Occupation
+Brawl | Conquest
+Scuffle | Annexation
+Shove | Invasion
+Push | Overthrow
+Elbow | Uprising
+Shoulder | Rebellion
+Friction | Schism
+Tension | Rupture
+Stress | Breakdown
+Pressure | Implosion
+Load | Cavein
+Weight | Crush
+Ounce | Ton
+Gram | Tonne
+Flour | Landslide
+Salt | Iceberg
+Pinch | Shovelful
+Smidgen | Cargo
+Trace | Shipment
+Whiff | Stench
+Aroma | Fumes
+Perfume | Miasma
+Fragrance | Stink
+Nose | Snout
+Soft | Deafening
+Quiet | Cacophony
+Hush | Din
+Still | Clamor
+Peace | Riot
+Ease | Frenzy
+Rest | Insomnia
+Snooze | Wake
+Slumber | Alert
+Dream | Nightmare
+Reverie | Terror
+Fantasy | Catastrophe
+Wish | Emergency
+Plan | Crisis
+Outline | Cataclysm
+Idea | Mandate
+Notion | Policy
+Whim | Tradition
+Impulse | Custom
+Urge | Ritual
+Fancy | Protocol
+Trial | System
+Attempt | Mastery
+Try | Perfection
+Practice | Performance
+Runthrough | Debut
+Workshop | Symposium
+Seminar | Congress
+Huddle | Assembly
+Chat | Keynote
+Conversation | Oration
+Dialogue | Filibuster
+Exchange | Debate
+Banter | Crossfire
+Tease | Accusation
+Rib | Arraignment
+Razz | Cross
+Prod | Inquisition
+Poke | Examination
+Touch | Autopsy
+Press | Operation
+Squeeze | Compression
+Nip | Amputation
+Scrape | Avulsion
+Abrasion | Trauma
+Rash | Epidemic
+Sniffle | Pneumonia
+Soreness | Torment
+Sting | Electrocution
+Prick | Impalement
+Jab | Stab
+Bluff | Onslaught
+Decoy | Ambush
+Distraction | Offensive
+Ruse | Stratagem
+Trick | Conspiracy
+Prank | Plot
+Hoax | Cabal
+Fib | Perjury
+Exaggeration | Fraud
+Gloss | Whitewash
+Excuse | Alibi
+Reason | Defense
+Story | Deposition
+Anecdote | Chronicle
+Fable | History
+Proverb | Code
+Motto | Creed
+Slogan | Manifesto
+Credit | Attribution
+Nod | Ovation
+Wave | Triumph
+Smile | Applause
+Grin | Cheer
+Chuckle | Guffaw
+Titter | Bellylaugh
+Laugh | Convulsion
+Teehee | Hilarity
+Heh | Hysteria
+Library | Stadium
+Reading | Tailgate
+Crossword | Superbowl
+Chess | Rugby
+Checkers | Demolition
+Solitaire | Mardi
+Jigsaw | Festival
+Mahjong | Casino
+Bridge | Worldseries
+Whist | Olympics
+Go | Marathon
+Backgammon | Derby
+Domino | Regatta
+Dice | Lottery
+Spinner | Roulette
+Dart | Artillery
+Arrow | Ballista
+Sling | Trebuchet
+Slingshot | Howitzer
+Watergun | Hydrant
+Spritz | Cloudburst
+Spray | Downpour
+Shower | Hurricane
+Waft | Scirocco
+Serenity | Chaos
+Order | Mayhem

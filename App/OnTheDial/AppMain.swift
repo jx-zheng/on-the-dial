@@ -97,10 +97,16 @@ extension AppDelegate {
 }
 
 enum WindowShot {
+    /// Asks the CI watcher to run `screencapture`. The app never captures the screen itself.
     static func save(_ name: String) {
         #if DEBUG || DEMO
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
+        guard FileManager.default.fileExists(atPath: "/tmp/onthedial-external-shots") else {
+            fputs("DEMO capture-skipped \(trimmed)\n", stdout)
+            fflush(stdout)
+            return
+        }
         guard let window = NSApp.windows.first(where: { $0.title == "On the Dial" && $0.frame.width > 200 }) else {
             fputs("DEMO no-window\n", stdout)
             fflush(stdout)
@@ -111,60 +117,49 @@ enum WindowShot {
         let folder = URL(fileURLWithPath: directory.isEmpty ? "/tmp/onthedial-screenshots" : directory, isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appendingPathComponent(trimmed + ".png")
-        let rep: NSBitmapImageRep?
-        if let image = Self.capture(window) {
-            rep = NSBitmapImageRep(cgImage: image)
-        } else if let view = window.contentView,
-                  let cached = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
-            view.cacheDisplay(in: view.bounds, to: cached)
-            rep = cached
-        } else {
-            rep = nil
+        try? FileManager.default.removeItem(at: url)
+        let wantsSheet = trimmed.contains("history") || trimmed.contains("how-to")
+        let sheet = wantsSheet ? sheetWindow(besides: window) : nil
+        let target = sheet ?? window
+        let primary = NSScreen.screens.first { $0.frame.origin == .zero } ?? window.screen ?? NSScreen.main
+        let rect = target.frame
+        let originY = (primary?.frame.height ?? rect.maxY) - rect.origin.y - rect.height
+        let body = """
+        \(trimmed)
+        \(target.windowNumber)
+        \(Int(rect.origin.x.rounded())),\(Int(originY.rounded())),\(Int(rect.width.rounded())),\(Int(rect.height.rounded()))
+        \(url.path)
+        \(wantsSheet ? "sheet" : "window")
+
+        """
+        let partial = URL(fileURLWithPath: "/tmp/onthedial-shot-request.partial")
+        let request = URL(fileURLWithPath: "/tmp/onthedial-shot-request")
+        try? body.write(to: partial, atomically: true, encoding: .utf8)
+        try? FileManager.default.removeItem(at: request)
+        try? FileManager.default.moveItem(at: partial, to: request)
+        let deadline = Date().addingTimeInterval(3)
+        while Date() < deadline {
+            if let data = try? Data(contentsOf: url), data.count > 1000 {
+                fputs("DEMO capture \(url.lastPathComponent) \(data.count)\n", stdout)
+                fflush(stdout)
+                try? FileManager.default.removeItem(at: request)
+                return
+            }
+            Thread.sleep(forTimeInterval: 0.05)
         }
-        guard let rep, let data = rep.representation(using: .png, properties: [:]), !data.isEmpty else {
-            fputs("DEMO capture-failed \(trimmed)\n", stdout)
-            fflush(stdout)
-            return
-        }
-        try? data.write(to: url)
-        fputs("DEMO capture \(url.lastPathComponent) \(data.count)\n", stdout)
+        fputs("DEMO capture-timeout \(trimmed)\n", stdout)
         fflush(stdout)
         #endif
     }
 
     #if DEBUG || DEMO
-    /// Sheets draw above the parent. A parent-only capture records the dimmed game and misses the sheet.
-    private static func capture(_ window: NSWindow) -> CGImage? {
-        var rect = window.frame
-        if let sheet = window.attachedSheet {
-            rect = rect.union(sheet.frame)
+    private static func sheetWindow(besides window: NSWindow) -> NSWindow? {
+        if let sheet = window.attachedSheet, sheet.isVisible, sheet.frame.width > 80 {
+            return sheet
         }
-        for child in window.childWindows ?? [] where child.isVisible {
-            rect = rect.union(child.frame)
+        return NSApp.windows.first { other in
+            other.windowNumber != window.windowNumber && other.isVisible && other.frame.width > 200 && other.frame.height > 160
         }
-        for other in NSApp.windows where other.isVisible && other.windowNumber != window.windowNumber && other.frame.intersects(window.frame) {
-            rect = rect.union(other.frame)
-            fputs("DEMO overlay-window \(other.windowNumber) \(NSStringFromRect(other.frame))\n", stdout)
-        }
-        fflush(stdout)
-        if let primary = NSScreen.screens.first(where: { $0.frame.origin == .zero }) ?? NSScreen.screens.first {
-            var screenRect = rect
-            screenRect.origin.y = primary.frame.height - rect.origin.y - rect.height
-            if let image = CGWindowListCreateImage(
-                screenRect,
-                .optionOnScreenOnly,
-                kCGNullWindowID,
-                [.boundsIgnoreFraming, .nominalResolution]
-            ) {
-                return image
-            }
-        }
-        return CGWindowListCreateImage(
-            .null,
-            .optionIncludingWindow,
-            CGWindowID(window.windowNumber),
-            [.boundsIgnoreFraming, .bestResolution]
-        )
     }
     #endif
 }

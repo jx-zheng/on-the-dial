@@ -190,6 +190,22 @@ public enum CardValidation {
         for (word, count) in suffixes where count > limit {
             throw CardIssue("template suffix \"\(word)\" covers \(count) sides; limit is \(limit)")
         }
+        let prefixed = prefixPairCount(cards)
+        if cards.count > 0, Double(prefixed) / Double(cards.count) >= 0.02 {
+            throw CardIssue("prefix pairs \(prefixed) of \(cards.count) are not under 2%")
+        }
+    }
+
+    /// One side's words are the start of the other side, as in "Kohlrabi / Kohlrabi slaw".
+    public static func prefixPairCount(_ cards: [SpectrumCard]) -> Int {
+        cards.reduce(into: 0) { count, card in
+            let left = words(card.left)
+            let right = words(card.right)
+            guard !left.isEmpty, !right.isEmpty, left != right else { return }
+            if right.starts(with: left) || left.starts(with: right) {
+                count += 1
+            }
+        }
     }
 }
 

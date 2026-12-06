@@ -40,6 +40,10 @@ final class CardTests: XCTestCase {
         let shaped = (0..<30).map { SpectrumCard(id: "s\($0)", left: "Alpha plate", right: "Zebra \($0)") }
         XCTAssertThrowsError(try CardValidation.validate(shaped, minimumCount: nil, enforceShapeCap: true))
 
+        let prefixed = (0..<10).map { SpectrumCard(id: "p\($0)", left: "Item\($0)", right: "Item\($0) kind\($0)") }
+        XCTAssertEqual(CardValidation.prefixPairCount(prefixed), 10)
+        XCTAssertThrowsError(try CardValidation.validate(prefixed, minimumCount: nil, enforceShapeCap: true))
+
         XCTAssertThrowsError(try CardValidation.validate(ok, minimumCount: 3))
     }
 

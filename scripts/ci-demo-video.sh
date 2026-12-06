@@ -26,6 +26,32 @@ rm -rf /tmp/onthedial-screenshots
 mkdir -p /tmp/onthedial-screenshots
 chmod 777 /tmp/onthedial-screenshots
 printf '%s\n' /tmp/onthedial-screenshots > /tmp/onthedial-shots
+touch /tmp/onthedial-external-shots
+rm -f /tmp/onthedial-shot-request /tmp/onthedial-shot-request.partial
+
+shot_watcher() {
+  while true; do
+    if [[ -s /tmp/onthedial-shot-request ]]; then
+      local name wid rect dest mode
+      name="$(sed -n '1p' /tmp/onthedial-shot-request)"
+      wid="$(sed -n '2p' /tmp/onthedial-shot-request)"
+      rect="$(sed -n '3p' /tmp/onthedial-shot-request)"
+      dest="$(sed -n '4p' /tmp/onthedial-shot-request)"
+      mode="$(sed -n '5p' /tmp/onthedial-shot-request)"
+      rm -f /tmp/onthedial-shot-request
+      if [[ "$mode" == "sheet" && "$rect" == *,*,*,* ]]; then
+        screencapture -x -o -R "$rect" "$dest" || screencapture -x -o -l"$wid" "$dest"
+      else
+        screencapture -x -o -l"$wid" "$dest"
+      fi
+      echo "external shot $name $mode $(wc -c < "$dest" 2>/dev/null || echo 0)"
+    fi
+    sleep 0.04
+  done
+}
+shot_watcher &
+SHOT_WATCHER=$!
+trap 'kill "$SHOT_WATCHER" 2>/dev/null || true' EXIT
 
 if [[ ! -x "$BIN" ]]; then
   echo "Demo app is missing at $BIN" >&2
@@ -155,7 +181,7 @@ cp -f "${shots[@]}" "$ART/screenshots/"
 shopt -u nullglob
 
 python3 - << 'PY'
-import json, struct, subprocess
+import json, struct, subprocess, sys
 from pathlib import Path
 
 art = Path("artifacts")
@@ -238,6 +264,42 @@ for appearance in ("light", "dark"):
     if end_average < 12:
         raise SystemExit(f"{appearance} ends on a black frame (luma {end_average:.1f})")
     print(f"{appearance} ending luma {end_average:.1f}")
+    ocr = Path("/tmp/ocr-dialog")
+    if not ocr.exists():
+        source = Path("/tmp/ocr-dialog.swift")
+        source.write_text(
+            "import AppKit\nimport Foundation\nimport Vision\n"
+            "let url = URL(fileURLWithPath: CommandLine.arguments[1])\n"
+            "guard let image = NSImage(contentsOf: url),\n"
+            "      let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) else {\n"
+            "    fputs(\"ocr unreadable\\n\", stderr); exit(2)\n"
+            "}\n"
+            "let request = VNRecognizeTextRequest()\n"
+            "request.recognitionLevel = .fast\n"
+            "let handler = VNImageRequestHandler(cgImage: cg)\n"
+            "do { try handler.perform([request]) } catch {\n"
+            "    fputs(\"ocr failed\\n\", stderr); exit(2)\n"
+            "}\n"
+            "let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: \"\\n\")\n"
+            "if text.localizedCaseInsensitiveContains(\"would like to record\") {\n"
+            "    fputs(text + \"\\n\", stderr); exit(1)\n"
+            "}\n"
+        )
+        subprocess.check_call(["swiftc", "-O", "-o", str(ocr), str(source)])
+    samples = [0.4, 1.4, 2.6, max(0.0, duration - 2.6), max(0.0, duration - 1.4), max(0.0, duration - 0.4)]
+    sample_dir = Path(f"/tmp/dialog-{appearance}")
+    sample_dir.mkdir(exist_ok=True)
+    for index, moment in enumerate(samples):
+        frame = sample_dir / f"{index}.jpg"
+        subprocess.check_call([
+            "ffmpeg", "-y", "-v", "error", "-ss", f"{moment:.3f}", "-i", str(movie),
+            "-frames:v", "1", str(frame),
+        ])
+        probe = subprocess.run([str(ocr), str(frame)], capture_output=True, text=True)
+        if probe.returncode != 0:
+            sys.stderr.write(probe.stderr)
+            raise SystemExit(f"{appearance} frame at {moment:.1f}s asks to record the screen")
+    print(f"{appearance} recording dialog check clean")
     reference, _ = ystats(shots / f"{appearance}-setup.png")
     frame_dir = Path(f"/tmp/frames-{appearance}")
     frame_dir.mkdir(exist_ok=True)

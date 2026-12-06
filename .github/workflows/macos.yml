@@ -55,11 +55,15 @@ jobs:
           BIN="$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app/Contents/MacOS/OnTheDial"
           "$BIN" --selftest
           /usr/bin/strings "$BIN" > "$RUNNER_TEMP/release-strings.txt"
-          if grep -F -e '--demo' -e '--uitest' -e 'nudgeLeft' -e 'ONTDEMO_BUILD' "$RUNNER_TEMP/release-strings.txt"; then
-            echo "Release binary still contains demo or uitest controls" >&2
+          if grep -F -e '--demo' -e '--uitest' -e 'nudgeLeft' -e 'ONTDEMO_BUILD' -e 'CGWindowListCreateImage' -e 'optionOnScreenOnly' "$RUNNER_TEMP/release-strings.txt"; then
+            echo "Release binary still contains demo, uitest, or screen-capture controls" >&2
             exit 1
           fi
-          echo "Release string check: no demo or uitest markers"
+          if nm -u "$BIN" | grep -F 'CGWindowListCreateImage'; then
+            echo "Release binary still links screen capture" >&2
+            exit 1
+          fi
+          echo "Release string check: no demo, uitest, or screen-capture markers"
 
       - name: Light screenshots
         run: |
