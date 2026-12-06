@@ -72,4 +72,14 @@ for item in items:
 PY
 cp -f /tmp/onthedial-screenshots/light-*.png /tmp/onthedial-screenshots/dark-*.png "$ROOT/artifacts/screenshots/" 2>/dev/null || true
 find "$ROOT/artifacts/screenshots" -type f \( -name 'light-*.png' -o -name 'dark-*.png' \) | head -50
+python3 - << 'PY'
+import os
+from pathlib import Path
+root = Path("artifacts/screenshots")
+if root.exists():
+    for path in root.rglob("*"):
+        if any(ch in path.name for ch in '"<>:|?*'):
+            path.unlink()
+            print("removed illegal artifact name", path.name)
+PY
 exit "$STATUS"

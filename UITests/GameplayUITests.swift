@@ -102,12 +102,11 @@ final class GameplayUITests: XCTestCase {
 
         tap("undoButton")
         beat()
-        XCTAssertEqual(score("amber"), 0, "undo should refund the catch-up round\n\(app.debugDescription)")
+        XCTAssertEqual(score("amber"), 0, "undo returns to the side call with the points off")
         XCTAssertEqual(score("violet"), 6)
         XCTAssertFalse(app.staticTexts["catchUpBanner"].exists)
-
-        tap("continueRound")
-        play(kind: .bullseye, alreadyStarted: true)
+        XCTAssertTrue(app.buttons["callLeft"].waitForExistence(timeout: 4))
+        tap("callLeft")
         XCTAssertTrue(app.staticTexts["catchUpBanner"].waitForExistence(timeout: 4))
 
         play(kind: .bullseye)
@@ -127,9 +126,8 @@ final class GameplayUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["winBanner"].exists)
         XCTAssertEqual(score("amber"), 8)
         XCTAssertEqual(score("violet"), 6)
-
-        tap("continueRound")
-        play(kind: .bullseye, alreadyStarted: true)
+        XCTAssertTrue(app.buttons["callLeft"].waitForExistence(timeout: 4))
+        tap("callLeft")
         XCTAssertTrue(app.staticTexts["winBanner"].waitForExistence(timeout: 6), app.debugDescription)
         mark("finished")
     }
