@@ -232,7 +232,8 @@ struct PlayView: View {
             layout: round?.layout,
             showsTarget: showsTarget,
             enabled: state.phase == .teamGuess,
-            revealCenter: state.phase == .psychicPeek ? round?.layout.center : nil
+            revealCenter: state.phase == .psychicPeek ? round?.layout.center : nil,
+            debugReadout: Runtime.config.uitest
         )
         .frame(maxWidth: 760, maxHeight: 430)
         .animation(model.reduceMotion ? nil : .easeInOut(duration: 0.55), value: showsTarget)

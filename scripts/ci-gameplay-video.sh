@@ -24,12 +24,15 @@ xcodebuild build-for-testing \
   CODE_SIGNING_ALLOWED=YES \
   ENABLE_HARDENED_RUNTIME=NO
 
+rm -rf /tmp/onthedial-screenshots
+mkdir -p /tmp/onthedial-screenshots
+chmod 777 /tmp/onthedial-screenshots
 printf '%s\n' dark > /tmp/onthedial-appearance
 printf '%s\n' paced > /tmp/onthedial-pace
-printf '%s\n' "$ART/screenshots" > /tmp/onthedial-shots
+printf '%s\n' /tmp/onthedial-screenshots > /tmp/onthedial-shots
 printf '%s\n' "$ART/marks" > /tmp/onthedial-marks
 export ONT_APPEARANCE=dark
-export ONT_SHOT_DIR="$ART/screenshots"
+export ONT_SHOT_DIR=/tmp/onthedial-screenshots
 export ONT_MARK_DIR="$ART/marks"
 
 START=$(date +%s)
@@ -55,6 +58,9 @@ sleep 1
 kill -INT "$REC" 2>/dev/null || true
 wait "$REC" 2>/dev/null || true
 sleep 1
+
+mkdir -p "$ART/screenshots"
+cp -R /tmp/onthedial-screenshots/. "$ART/screenshots/" || true
 
 if [[ ! -s "$ART/video/raw.mp4" ]]; then
   echo "screencapture did not write a video" >&2

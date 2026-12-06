@@ -4,6 +4,11 @@ import XCTest
 final class GameplayUITests: XCTestCase {
     private var app = XCUIApplication()
 
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+    }
+
     private var appearance: String {
         setting("ONT_APPEARANCE", file: "appearance", fallback: "dark")
     }
@@ -221,20 +226,17 @@ final class GameplayUITests: XCTestCase {
         return other
     }
 
-    private func number(_ key: String) -> Double {
-        let raw: String
-        let value = dialElement().value
-        if let text = value as? String {
-            raw = text
-        } else if let value {
-            raw = String(describing: value)
-        } else {
-            raw = dialElement().label
-        }
-        guard let range = raw.range(of: "\(key)=") else { return -1 }
-        let tail = raw[range.upperBound...]
-        let token = tail.prefix { $0.isNumber || $0 == "." }
+    private func labeledNumber(_ identifier: String) -> Double {
+        let element = app.staticTexts[identifier]
+        guard element.waitForExistence(timeout: 3) else { return -1 }
+        let token = element.label.split(separator: " ").last.map(String.init) ?? ""
         return Double(token) ?? -1
+    }
+
+    private func number(_ key: String) -> Double {
+        if key == "center" { return labeledNumber("centerReadout") }
+        if key == "needle" { return labeledNumber("needleReadout") }
+        return -1
     }
 
     private func score(_ team: String) -> Int {
