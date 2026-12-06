@@ -27,6 +27,16 @@ final class CardTests: XCTestCase {
         let banned = [SpectrumCard(id: "h", left: "WaveLength clue", right: "Other")]
         XCTAssertThrowsError(try CardValidation.validate(banned, minimumCount: nil))
 
+        let badArticle = [SpectrumCard(id: "i", left: "A apple", right: "An banana")]
+        XCTAssertThrowsError(try CardValidation.validate(badArticle, minimumCount: nil))
+        XCTAssertTrue(CardValidation.articleAgrees("An apple"))
+        XCTAssertTrue(CardValidation.articleAgrees("A banana"))
+        XCTAssertTrue(CardValidation.articleAgrees("An hour"))
+        XCTAssertFalse(CardValidation.articleAgrees("A hour"))
+
+        let crowded = (0..<20).map { SpectrumCard(id: "w\($0)", left: "Quiet \($0)", right: "Other \($0)") }
+        XCTAssertThrowsError(try CardValidation.validate(crowded, minimumCount: nil, enforceFirstWordCap: true))
+
         XCTAssertThrowsError(try CardValidation.validate(ok, minimumCount: 3))
     }
 
@@ -35,9 +45,13 @@ final class CardTests: XCTestCase {
         let spicy = try BundledCards.spicy()
         print("FAMILY_COUNT \(family.count)")
         print("SPICY_COUNT \(spicy.count)")
-        try CardValidation.validate(family, minimumCount: 1000)
-        try CardValidation.validate(spicy, minimumCount: 40)
+        try CardValidation.validate(family, minimumCount: 1000, maximumWords: 3, enforceFirstWordCap: true)
+        try CardValidation.validate(spicy, minimumCount: 40, enforceFirstWordCap: true)
         try CardValidation.validate(family + spicy, minimumCount: 1040)
+        for card in family {
+            XCTAssertLessThanOrEqual(CardValidation.words(card.left).count, 3, card.left)
+            XCTAssertLessThanOrEqual(CardValidation.words(card.right).count, 3, card.right)
+        }
         for card in family + spicy {
             XCTAssertFalse(card.left.trimmingCharacters(in: .whitespaces).isEmpty)
             XCTAssertFalse(card.right.trimmingCharacters(in: .whitespaces).isEmpty)

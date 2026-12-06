@@ -32,6 +32,39 @@ public struct CardIssue: Error, Equatable, CustomStringConvertible, Sendable {
 
 public enum CardValidation {
     public static let maximumEndLength = 48
+    public static let maximumWordsPerSide = 3
+    public static let bannedWords = ["wavelength"]
+
+    public static func words(_ raw: String) -> [String] {
+        normalize(raw).split(separator: " ").map(String.init)
+    }
+
+    public static func firstWord(_ raw: String) -> String {
+        words(raw).first ?? ""
+    }
+
+    /// A leading "a" or "an" has to match the next word's sound.
+    public static func articleAgrees(_ raw: String) -> Bool {
+        let parts = words(raw)
+        guard let article = parts.first, article == "a" || article == "an" else { return true }
+        guard parts.count >= 2 else { return false }
+        let vowel = startsWithVowelSound(parts[1])
+        return article == "an" ? vowel : !vowel
+    }
+
+    public static func startsWithVowelSound(_ word: String) -> Bool {
+        let anWords = ["hour", "honest", "honor", "honour", "heir"]
+        let aWords = ["uni", "use", "user", "usual", "euro", "one", "once", "ufo"]
+        if anWords.contains(where: { word.hasPrefix($0) }) { return true }
+        if aWords.contains(where: { word.hasPrefix($0) }) { return false }
+        guard let first = word.first else { return false }
+        return "aeiou".contains(first)
+    }
+
+    /// How many sides may share a first word: at most 1% of the deck.
+    public static func firstWordLimit(for count: Int) -> Int {
+        max(1, count / 100)
+    }
 
     public static func normalize(_ raw: String) -> String {
         let pieces = raw.split(whereSeparator: { $0.isWhitespace })
@@ -48,7 +81,12 @@ public enum CardValidation {
         return b + "\u{1F}" + a
     }
 
-    public static func validate(_ cards: [SpectrumCard], minimumCount: Int?) throws {
+    public static func validate(
+        _ cards: [SpectrumCard],
+        minimumCount: Int?,
+        maximumWords: Int? = nil,
+        enforceFirstWordCap: Bool = false
+    ) throws {
         if let minimumCount, cards.count < minimumCount {
             throw CardIssue("expected at least \(minimumCount) cards, found \(cards.count)")
         }
@@ -79,16 +117,42 @@ public enum CardValidation {
             if normL == normR {
                 throw CardIssue("both ends match on \(card.id)")
             }
-            if normL.contains("wavelength") || normR.contains("wavelength") {
-                throw CardIssue("banned word on \(card.id)")
+            if let banned = bannedWords.first(where: { normL.contains($0) || normR.contains($0) }) {
+                throw CardIssue("banned word \(banned) on \(card.id)")
+            }
+            if !articleAgrees(left) || !articleAgrees(right) {
+                throw CardIssue("article mismatch on \(card.id): \(left) / \(right)")
             }
             let key = pairKey(left: left, right: right)
             if !keys.insert(key).inserted {
                 throw CardIssue("duplicate pair \(card.id): \(left) / \(right)")
             }
+            if let maxWords = maximumWords {
+                if words(left).count > maxWords || words(right).count > maxWords || words(left).isEmpty {
+                    throw CardIssue("word count on \(card.id): \(left) / \(right)")
+                }
+            }
+        }
+        if enforceFirstWordCap {
+            try validateFirstWordCap(cards)
         }
     }
-}
+
+    public static func validateFirstWordCap(_ cards: [SpectrumCard]) throws {
+        var counts: [String: Int] = [:]
+        for card in cards {
+            for side in [card.left, card.right] {
+                let word = firstWord(side)
+                counts[word, default: 0] += 1
+            }
+        }
+        let limit = firstWordLimit(for: cards.count)
+        for (word, count) in counts where count > limit {
+            throw CardIssue("first word \"\(word)\" covers \(count) sides; limit is \(limit)")
+        }
+    }
+
+    }
 
 public enum BundledCards {
     public static func family() throws -> [SpectrumCard] {
