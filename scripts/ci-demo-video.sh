@@ -119,7 +119,15 @@ PY
 record_one light
 record_one dark
 
-cp -f /tmp/onthedial-screenshots/light-*.png /tmp/onthedial-screenshots/dark-*.png "$ART/screenshots/"
+shopt -s nullglob
+shots=(/tmp/onthedial-screenshots/*.png)
+if [[ ${#shots[@]} -eq 0 ]]; then
+  echo "demo did not write screenshots" >&2
+  ls -la /tmp/onthedial-screenshots >&2 || true
+  exit 1
+fi
+cp -f "${shots[@]}" "$ART/screenshots/"
+shopt -u nullglob
 
 python3 - << 'PY'
 import json, struct, subprocess

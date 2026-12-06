@@ -15,13 +15,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let appearance = Self.forcedAppearance() {
             NSApp.appearance = appearance
         }
-        if Runtime.config.uitest {
+        if Runtime.config.uitest || Runtime.config.demo {
             openTestWindow()
-        }
-        if Runtime.config.demo, let model = AppHolder.model {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                DemoDriver.start(model)
-            }
         }
         DispatchQueue.main.async { [weak self] in
             self?.bringWindowsForward()
@@ -43,8 +38,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.title = "On the Dial"
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         window.appearance = Self.forcedAppearance()
-        window.setContentSize(NSSize(width: 1000, height: 680))
-        window.center()
+        if Runtime.config.demo, let screen = window.screen ?? NSScreen.main {
+            window.setFrame(StageFrame.rect(on: screen), display: true)
+        } else {
+            window.setContentSize(NSSize(width: 1000, height: 680))
+            window.center()
+        }
         window.isReleasedWhenClosed = false
         window.makeKeyAndOrderFront(nil)
         window.orderFrontRegardless()
@@ -54,7 +53,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func bringWindowsForward() {
         NSApp.activate(ignoringOtherApps: true)
-        for window in NSApp.windows {
+        let windows = NSApp.windows.sorted { $0.frame.width < $1.frame.width }
+        for window in windows {
             window.setIsVisible(true)
             window.orderFrontRegardless()
             window.makeKeyAndOrderFront(nil)
@@ -94,7 +94,11 @@ enum WindowShot {
     static func save(_ name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        guard let window = NSApp.windows.first(where: { $0.title == "On the Dial" && $0.frame.width > 200 }) else { return }
+        guard let window = NSApp.windows.first(where: { $0.title == "On the Dial" && $0.frame.width > 200 }) else {
+            fputs("DEMO no-window\n", stdout)
+            fflush(stdout)
+            return
+        }
         let pointer = (try? String(contentsOfFile: "/tmp/onthedial-shots", encoding: .utf8)) ?? ""
         let directory = pointer.trimmingCharacters(in: .whitespacesAndNewlines)
         let folder = URL(fileURLWithPath: directory.isEmpty ? "/tmp/onthedial-screenshots" : directory, isDirectory: true)
@@ -176,7 +180,7 @@ struct OnTheDialApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                if Runtime.config.uitest {
+                if Runtime.config.uitest || Runtime.config.demo {
                     Color.clear.frame(width: 20, height: 20)
                 } else {
                     RootView()
