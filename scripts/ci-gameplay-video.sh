@@ -75,21 +75,28 @@ kill -INT "$REC" 2>/dev/null || true
 wait "$REC" 2>/dev/null || true
 sleep 1
 
-mkdir -p "$ART/screenshots"
+mkdir -p "$ART/screenshots" "$ART/dark-shots"
 cp -R /tmp/onthedial-screenshots/. "$ART/screenshots/" 2>/dev/null || true
 if [[ -d "$ART/gameplay.xcresult" ]]; then
   xcrun xcresulttool export attachments \
     --path "$ART/gameplay.xcresult" \
-    --output-path "$ART/screenshots" \
+    --output-path "$ART/dark-shots" \
+    || xcrun xcresulttool export attachments \
+      --legacy \
+      --path "$ART/gameplay.xcresult" \
+      --output-path "$ART/dark-shots" \
     || true
 fi
 
 python3 - << 'PY'
 import json, shutil
 from pathlib import Path
-root = Path("artifacts/screenshots")
+root = Path("artifacts/dark-shots")
+dest_root = Path("artifacts/screenshots")
+dest_root.mkdir(parents=True, exist_ok=True)
 manifest = root / "manifest.json"
 if not manifest.exists():
+    print("dark export produced no manifest")
     raise SystemExit(0)
 data = json.loads(manifest.read_text())
 items = data if isinstance(data, list) else [data]
@@ -102,11 +109,20 @@ for item in items:
         short = name.split("_0_")[0]
         if Path(short).suffix == "":
             short += src.suffix
-        dest = root / Path(short).name
-        if src.resolve() != dest.resolve():
-            shutil.copy(src, dest)
-            print(f"named {dest.name}")
+        dest = dest_root / Path(short).name
+        shutil.copy(src, dest)
+        print(f"named {dest.name}")
 PY
+
+if [[ "$STATUS" -eq 0 ]]; then
+  for shot in dark-setup dark-look-away dark-psychic-reveal dark-team-guessing dark-opponent-call dark-reveal-score dark-history dark-how-to dark-catch-up dark-win; do
+    if [[ ! -s "$ART/screenshots/${shot}.png" ]]; then
+      echo "missing ${shot}.png" >&2
+      find "$ART/dark-shots" -type f | head -40 >&2 || true
+      exit 1
+    fi
+  done
+fi
 
 CHOICE="$(python3 - "$ART" "$START" << 'PY'
 import os, subprocess, sys

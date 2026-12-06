@@ -51,6 +51,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             fputs("onthedial-window \(Int(window.frame.width))x\(Int(window.frame.height))\n", stdout)
         }
         LaunchTrace.write("windows \(NSApp.windows.count)")
+        if Runtime.config.uitest {
+            VideoMark.write("started")
+        }
+    }
+}
+
+enum VideoMark {
+    static func write(_ name: String) {
+        let pointer = URL(fileURLWithPath: "/tmp/onthedial-marks")
+        let raw = (try? String(contentsOf: pointer, encoding: .utf8)) ?? ""
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let folder = URL(fileURLWithPath: trimmed.isEmpty ? "/tmp/onthedial-markdir" : trimmed, isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent(name)
+        try? "\(Date().timeIntervalSince1970)\n".write(to: url, atomically: true, encoding: .utf8)
     }
 }
 
