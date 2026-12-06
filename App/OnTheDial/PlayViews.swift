@@ -266,6 +266,7 @@ struct PlayView: View {
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     .accessibilityIdentifier("hideTarget")
+                    .accessibilityValue(String(format: "%.4f", round?.layout.center ?? -1))
             }
         case .teamGuess:
             VStack(spacing: 10) {
@@ -277,6 +278,7 @@ struct PlayView: View {
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     .accessibilityIdentifier("lockIn")
+                    .accessibilityValue(String(format: "%.4f", dial.position))
             }
         case .opponentCall:
             VStack(spacing: 10) {

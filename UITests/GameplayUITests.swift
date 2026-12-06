@@ -52,10 +52,11 @@ final class GameplayUITests: XCTestCase {
         XCTAssertTrue(app.buttons["showTarget"].waitForExistence(timeout: 8), app.debugDescription)
         shot("look-away")
         tap("showTarget")
-        XCTAssertTrue(dialElement().waitForExistence(timeout: 8))
+        let hide = app.buttons["hideTarget"]
+        XCTAssertTrue(hide.waitForExistence(timeout: 8), app.debugDescription)
         beat()
         let center = number("center")
-        XCTAssertGreaterThan(center, 0)
+        XCTAssertGreaterThan(center, 0, "hide value \(String(describing: hide.value)) label \(hide.label)")
         XCTAssertLessThan(center, 1)
         let clue = app.textFields["clueField"]
         if clue.waitForExistence(timeout: 3) {
@@ -226,17 +227,19 @@ final class GameplayUITests: XCTestCase {
         return other
     }
 
-    private func labeledNumber(_ identifier: String) -> Double {
-        let element = app.staticTexts[identifier]
-        guard element.waitForExistence(timeout: 3) else { return -1 }
-        let token = element.label.split(separator: " ").last.map(String.init) ?? ""
-        return Double(token) ?? -1
-    }
-
     private func number(_ key: String) -> Double {
-        if key == "center" { return labeledNumber("centerReadout") }
-        if key == "needle" { return labeledNumber("needleReadout") }
-        return -1
+        let element = key == "center" ? app.buttons["hideTarget"] : app.buttons["lockIn"]
+        guard element.exists else { return -1 }
+        let raw: String
+        if let text = element.value as? String, !text.isEmpty {
+            raw = text
+        } else if let value = element.value {
+            raw = String(describing: value)
+        } else {
+            raw = element.label
+        }
+        let token = raw.split(whereSeparator: { !$0.isNumber && $0 != "." && $0 != "-" }).last.map(String.init) ?? ""
+        return Double(token) ?? -1
     }
 
     private func score(_ team: String) -> Int {
