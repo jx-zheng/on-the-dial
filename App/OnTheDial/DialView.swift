@@ -10,6 +10,24 @@ struct DialView: View {
     var debugReadout: Bool = false
 
     var body: some View {
+        VStack(spacing: 4) {
+            dialBody
+            if debugReadout {
+                HStack(spacing: 12) {
+                    if let revealCenter {
+                        Text(String(format: "center %.4f", revealCenter))
+                            .accessibilityIdentifier("centerReadout")
+                    }
+                    Text(String(format: "needle %.4f", dial.position))
+                        .accessibilityIdentifier("needleReadout")
+                }
+                .font(.system(size: 12, design: .monospaced))
+                .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var dialBody: some View {
         GeometryReader { geo in
             let size = geo.size
             ZStack {
@@ -22,21 +40,6 @@ struct DialView: View {
                 if !showsTarget {
                     shutter(size: size)
                         .transition(.move(edge: .top).combined(with: .opacity))
-                }
-                if debugReadout {
-                    VStack(alignment: .leading, spacing: 2) {
-                        if let revealCenter {
-                            Text(String(format: "center %.4f", revealCenter))
-                                .accessibilityIdentifier("centerReadout")
-                        }
-                        Text(String(format: "needle %.4f", dial.position))
-                            .accessibilityIdentifier("needleReadout")
-                    }
-                    .font(.system(size: 12, design: .monospaced))
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .padding(8)
-                    .allowsHitTesting(false)
                 }
             }
             .contentShape(Rectangle())
