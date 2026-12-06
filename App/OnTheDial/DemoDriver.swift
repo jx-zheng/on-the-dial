@@ -5,7 +5,7 @@ import OnTheDialCore
 
 enum DemoBuildToken {
     /// Distinct literal so CI can prove a Release binary does not contain the demo.
-    static let marker = "ONTDEMO_BUILD"
+    static let marker = "ONTDEMO_BUILD --demo --uitest nudgeLeft"
 }
 
 /// Plays a full match on the real window. Used by the screen recording, which
