@@ -133,11 +133,13 @@ final class GameplayUITests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["--uitest", "--seed", "424242", "--appearance", appearance, "--win-target", "10"]
         if fast { app.launchArguments.append("--reduce-motion") }
+        try? FileManager.default.removeItem(atPath: "/tmp/onthedial-launch.txt")
         app.launch()
         app.activate()
         mark("started")
         let window = app.windows.firstMatch
-        XCTAssertTrue(window.waitForExistence(timeout: 20), "windows=\(app.windows.count) \(app.debugDescription)")
+        let trace = (try? String(contentsOfFile: "/tmp/onthedial-launch.txt", encoding: .utf8)) ?? "no-trace"
+        XCTAssertTrue(window.waitForExistence(timeout: 20), "trace=\(trace) windows=\(app.windows.count)")
         window.click()
         XCTAssertTrue(app.buttons["startGame"].waitForExistence(timeout: 15), "windows=\(app.windows.count) \(app.debugDescription)")
     }

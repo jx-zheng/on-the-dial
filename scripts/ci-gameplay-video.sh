@@ -21,7 +21,6 @@ xcodebuild build-for-testing \
   -destination "platform=macOS" \
   -derivedDataPath "$DERIVED" \
   CODE_SIGN_IDENTITY="-" \
-  CODE_SIGNING_REQUIRED=NO \
   CODE_SIGNING_ALLOWED=YES \
   ENABLE_HARDENED_RUNTIME=NO
 
@@ -48,7 +47,6 @@ xcodebuild test-without-building \
   -resultBundlePath "$ART/gameplay.xcresult" \
   -parallel-testing-enabled NO \
   CODE_SIGN_IDENTITY="-" \
-  CODE_SIGNING_REQUIRED=NO \
   CODE_SIGNING_ALLOWED=YES
 STATUS=$?
 set -e

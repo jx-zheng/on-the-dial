@@ -4,6 +4,7 @@ import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        LaunchTrace.write("did-finish")
         NSApp.setActivationPolicy(.regular)
         bringWindowsForward()
         DispatchQueue.main.async { [weak self] in
@@ -19,14 +20,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window.makeKeyAndOrderFront(nil)
             fputs("onthedial-window \(Int(window.frame.width))x\(Int(window.frame.height))\n", stdout)
         }
-        fputs("onthedial-window-count \(NSApp.windows.count)\n", stdout)
-        fflush(stdout)
+        LaunchTrace.write("windows \(NSApp.windows.count)")
+    }
+}
+
+enum LaunchTrace {
+    static func write(_ line: String) {
+        let url = URL(fileURLWithPath: "/tmp/onthedial-launch.txt")
+        let existing = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        try? (existing + line + "\n").write(to: url, atomically: true, encoding: .utf8)
     }
 }
 
 @main
 enum MainEntry {
     static func main() {
+        LaunchTrace.write("main")
         let config = LaunchConfig.parse()
         Runtime.config = config
         if config.selfTest {
