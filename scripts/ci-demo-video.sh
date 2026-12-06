@@ -108,7 +108,7 @@ PY
 
   local offset length
   offset="$(python3 -c "import pathlib; mark=float(pathlib.Path('$marks/started').read_text().strip()); print(max(0.0, mark-$start-0.25))")"
-  length="$(python3 -c "import pathlib; a=float(pathlib.Path('$marks/started').read_text().strip()); b=float(pathlib.Path('$marks/finished').read_text().strip()); print(max(1.0, b-a+0.45))")"
+  length="$(python3 -c "import pathlib; a=float(pathlib.Path('$marks/started').read_text().strip()); b=float(pathlib.Path('$marks/finished').read_text().strip()); print(max(1.0, b-a-0.2))")"
   local out="$ART/video/on-the-dial-gameplay-$appearance.mp4"
   ffmpeg -y -ss "$offset" -t "$length" -i "$raw" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$out"
   rm -f "$raw"
@@ -206,9 +206,12 @@ for appearance in ("light", "dark"):
     if len(frames) < 40:
         raise SystemExit(f"{appearance} produced only {len(frames)} sample frames")
     dim = []
-    for frame in frames:
+    for index, frame in enumerate(frames):
         average, peak = ystats(frame)
         ratio = average / reference if reference else 0
+        # A single black frame at the very end is the app quitting, not the overlay.
+        if index == len(frames) - 1 and average < 1:
+            continue
         if peak < 170 or ratio < 0.48:
             dim.append(f"{frame.name} y={average:.1f} peak={peak:.0f} ratio={ratio:.2f} ref={reference:.1f}")
     if dim:
