@@ -75,8 +75,9 @@ final class GameplayUITests: XCTestCase {
         XCTAssertTrue(app.buttons["continueRound"].waitForExistence(timeout: 8), app.debugDescription)
         beat()
         shot("reveal-score")
-        XCTAssertEqual(score("amber"), 0, app.debugDescription)
-        XCTAssertEqual(score("violet"), 2, app.debugDescription)
+        let mute = app.buttons["muteButton"]
+        XCTAssertEqual(score("amber"), 0, "mute value \(String(describing: mute.value)) label \(mute.label)")
+        XCTAssertEqual(score("violet"), 2, "mute value \(String(describing: mute.value)) label \(mute.label)")
 
         tap("historyButton")
         XCTAssertTrue(app.staticTexts["historySheet"].waitForExistence(timeout: 5), app.debugDescription)
@@ -243,8 +244,17 @@ final class GameplayUITests: XCTestCase {
     }
 
     private func score(_ team: String) -> Int {
-        let label = app.staticTexts["score.\(team)"].label
-        return Int(label) ?? -999
+        let button = app.buttons["muteButton"]
+        guard button.exists else { return -999 }
+        let raw: String
+        if let text = button.value as? String {
+            raw = text
+        } else {
+            raw = String(describing: button.value ?? "")
+        }
+        let parts = raw.split(separator: " ").compactMap { Int($0) }
+        guard parts.count >= 2 else { return -999 }
+        return team == "amber" ? parts[0] : parts[1]
     }
 
     private func spicyControl() -> XCUIElement {

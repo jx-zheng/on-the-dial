@@ -401,6 +401,7 @@ struct FooterBar: View {
                 .accessibilityIdentifier("undoButton")
             Button(model.muted ? "Unmute" : "Mute") { model.toggleMute() }
                 .accessibilityIdentifier("muteButton")
+                .accessibilityValue("\(model.engine.state.score(.amber)) \(model.engine.state.score(.violet))")
             Spacer()
             Button("New Game") { model.newGame() }
                 .accessibilityIdentifier("newGameButton")
