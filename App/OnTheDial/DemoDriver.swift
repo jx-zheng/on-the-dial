@@ -1,6 +1,12 @@
+#if DEBUG || DEMO
 import AppKit
 import Foundation
 import OnTheDialCore
+
+enum DemoBuildToken {
+    /// Distinct literal so CI can prove a Release binary does not contain the demo.
+    static let marker = "ONTDEMO_BUILD"
+}
 
 /// Plays a full match on the real window. Used by the screen recording, which
 /// launches the app normally so the XCUITest overlay never appears.
@@ -12,6 +18,8 @@ final class DemoDriver {
     static func start(_ model: GameModel) {
         guard !started else { return }
         started = true
+        fputs(DemoBuildToken.marker + "\n", stdout)
+        fflush(stdout)
         let driver = DemoDriver(model: model)
         Task { @MainActor in
             await driver.run()
@@ -32,7 +40,11 @@ final class DemoDriver {
         await type(into: \.nameAmber, "Comets")
         await dwell(0.45)
         await type(into: \.nameViolet, "Meteors")
-        await dwell(4.2)
+        model.focusAmberField = true
+        await dwell(0.5)
+        shot("setup-focused")
+        model.focusAmberField = false
+        await dwell(3.7)
         shot("setup")
         await dwell(1.2)
 
@@ -197,3 +209,4 @@ final class DemoDriver {
         exit(1)
     }
 }
+#endif

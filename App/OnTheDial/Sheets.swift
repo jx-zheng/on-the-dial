@@ -18,7 +18,7 @@ struct HowToView: View {
                 }
                 Text("Two teams, one Mac. Pass it around. The clue is spoken out loud. The app keeps score, hides the target, and remembers the deck.")
                 rule("The dial", "A semicircle runs from the left idea to the right idea. Somewhere on it sits a fan of five bands: 2, then 3, then 4 in the middle, then 3, then 2. The fan is placed at random and always fits on the dial. The 4 is the narrowest band.")
-                rule("Giving the clue", "Everyone else looks away. The clue giver peeks, thinks of one everyday thing that would sit on that spot between the two ideas, says it, and hides the target before handing the Mac back. Skip synonyms of the card and skip numbers. A short clue is easier to enjoy.")
+                rule("Giving the clue", "Everyone else looks away. The clue giver peeks, picks one everyday thing that would sit on that spot, says it, and hides the target before handing the Mac back. Skip synonyms of the card. Skip numbers. A short clue is easier to place.")
                 rule("The guess", "The active team drags the needle. Let go and it coasts, then settles. Arrow keys nudge one degree; hold Shift for a bigger nudge. Lock the needle when the team agrees.")
                 rule("Left or right", "The other team says whether the middle of the target, the 4, is left or right of the needle. Left means toward the left idea.")
                 rule("Points", "The active team scores the band under the needle, or zero if it missed. A needle sitting on the line between two bands scores the higher one. The other team scores 1 for a correct side call, except when the active team hit the 4. A bullseye blocks that point.")
@@ -104,6 +104,6 @@ private struct HistoryRow: View {
         let side = entry.call == .left ? "left" : "right"
         let extra = entry.catchUpTriggered ? " Catch-up turn earned." : ""
         let sudden = entry.suddenDeath ? " Sudden death." : ""
-        return "\(clue). Needle \(Int((entry.needle * 100).rounded())) toward the right. Scored \(entry.activePoints). Side call \(side) for \(entry.opponentPoints).\(extra)\(sudden) Score \(entry.scoreAmber)–\(entry.scoreViolet)."
+        return "\(clue). Needle at \(String(format: "%.2f", entry.needle)). Scored \(entry.activePoints). Side call \(side) for \(entry.opponentPoints).\(extra)\(sudden) Score \(entry.scoreAmber)–\(entry.scoreViolet)."
     }
 }

@@ -12,6 +12,9 @@ final class GameModel: ObservableObject {
     @Published var showHowTo = false
     @Published var showHistory = false
     @Published var status: String?
+    #if DEBUG || DEMO
+    @Published var focusAmberField = false
+    #endif
     @Published var muted: Bool
 
     let dial = DialModel()
@@ -36,9 +39,13 @@ final class GameModel: ObservableObject {
 
     func startInteraction() {
         guard !keyMonitor else { return }
+        #if DEBUG || DEMO
         if !Runtime.config.uitest {
             sound.preload()
         }
+        #else
+        sound.preload()
+        #endif
         installKeys()
     }
 
@@ -49,6 +56,7 @@ final class GameModel: ObservableObject {
         let pool = family.isEmpty
             ? [SpectrumCard(id: "fallback", left: "Quiet", right: "Loud")]
             : family
+        #if DEBUG || DEMO
         if config.demo {
             let seed = config.seed ?? 424242
             let target = config.winTarget ?? 10
@@ -56,7 +64,12 @@ final class GameModel: ObservableObject {
             return GameModel(engine: engine, mute: true, persist: false, reduceMotion: false)
         }
         let mute = config.uitest ? false : UserDefaults.standard.bool(forKey: "onthedial.mute")
-        if !config.uitest, config.seed == nil, let saved = SessionStore.load() {
+        let skipSaved = config.uitest
+        #else
+        let mute = UserDefaults.standard.bool(forKey: "onthedial.mute")
+        let skipSaved = false
+        #endif
+        if !skipSaved, config.seed == nil, let saved = SessionStore.load() {
             let expected = Set((saved.state.spicyEnabled ? pool + spicy : pool).map(\.id))
             let actual = Set(saved.state.deck.cards.map(\.id))
             if expected == actual, !saved.state.deck.cards.isEmpty {
@@ -68,7 +81,12 @@ final class GameModel: ObservableObject {
         let seed = config.seed ?? generator.next()
         let target = config.winTarget ?? 10
         let engine = GameEngine(cards: pool, seed: seed, winTarget: target, spicyEnabled: false)
-        return GameModel(engine: engine, mute: mute, persist: !config.uitest, reduceMotion: config.reduceMotion)
+        #if DEBUG || DEMO
+        let persist = !config.uitest
+        #else
+        let persist = true
+        #endif
+        return GameModel(engine: engine, mute: mute, persist: persist, reduceMotion: config.reduceMotion)
     }
 
     var phase: Phase { engine.state.phase }

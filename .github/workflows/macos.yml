@@ -52,7 +52,12 @@ jobs:
 
       - name: Release self-test
         run: |
-          "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app/Contents/MacOS/OnTheDial" --selftest
+          BIN="$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app/Contents/MacOS/OnTheDial"
+          "$BIN" --selftest
+          if strings "$BIN" | grep -F -e '--demo' -e '--uitest' -e 'nudgeLeft' -e 'ONTDEMO_BUILD'; then
+            echo "Release binary still contains demo or uitest controls" >&2
+            exit 1
+          fi
 
       - name: Light screenshots
         run: |

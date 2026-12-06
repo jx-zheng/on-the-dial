@@ -1,6 +1,8 @@
 # On the Dial
 
-A local pass-and-play spectrum game for one Mac. Two teams share the laptop. There is no network, no account, and no analytics.
+A local pass-and-play spectrum game for one Mac. Two teams share the laptop.
+
+There is no network. Accounts are not part of the app. Nothing is sent off the machine.
 
 The app targets macOS 14 and later on Apple Silicon. The rules engine is a plain Swift package, `OnTheDialCore`, and its tests run on Linux as well as on a Mac.
 
@@ -13,15 +15,17 @@ The app targets macOS 14 and later on Apple Silicon. The rules engine is a plain
 5. The shutter opens. The active team scores 4, 3, 2, or 0. A needle on the line between two bands scores the higher one. The other team scores 1 for a correct side call, unless the active team hit the 4.
 6. A 4 that still leaves that team strictly behind earns another turn immediately.
 7. First to the target (10 unless you change it) wins. If both teams land on the same score at or above the target, each team takes one sudden-death turn, side points included. The higher total wins. A remaining tie starts another pair of turns, and the team that did not open the previous pair opens the next one.
-8. Undo (⌘Z) rewinds the last round: scores, whose turn it is, catch-up or sudden-death state, and the deck position.
+8. Undo (⌘Z) steps back one moment. From the score it returns to the side call, then to the guess, with the needle restored and the target still hidden. Leaving the round spends that card.
 
-The whole five-band fan always sits inside the dial. Cards are original. The optional Spicy pack is edgier adult humor and still not explicit.
+The five-band fan sits inside the dial. Cards are original.
+
+The Spicy pack is optional. It is edgier adult humor, and it stays non-explicit.
 
 ## Cards
 
 | Pack | Count |
 | --- | ---: |
-| Family | 1172 |
+| Family | 2644 |
 | Spicy | 263 |
 
 Regenerate the bundled JSON with `python3 scripts/generate_cards.py`. Sounds are synthesized by `python3 scripts/generate_sounds.py`. The icon is drawn by `python3 scripts/generate_icon.py`. Nothing is downloaded.

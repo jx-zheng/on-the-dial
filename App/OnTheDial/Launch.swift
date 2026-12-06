@@ -5,8 +5,10 @@ struct LaunchConfig {
     var seed: UInt64?
     var appearance: String?
     var winTarget: Int?
+    #if DEBUG || DEMO
     var uitest = false
     var demo = false
+    #endif
     var reduceMotion = false
     var selfTest = false
     var snapshotDir: String?
@@ -24,10 +26,12 @@ struct LaunchConfig {
             switch arg {
             case "--selftest":
                 config.selfTest = true
+            #if DEBUG || DEMO
             case "--uitest":
                 config.uitest = true
             case "--demo":
                 config.demo = true
+            #endif
             case "--reduce-motion":
                 config.reduceMotion = true
             case "--seed":

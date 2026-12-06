@@ -4,7 +4,22 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 ART="$ROOT/artifacts"
-APP="$ROOT/build/DerivedDataUI/Build/Products/Debug/OnTheDial.app"
+DEMO_DERIVED="$ROOT/build/DerivedDataDemo"
+xcodebuild \
+  -project "$ROOT/OnTheDial.xcodeproj" \
+  -scheme OnTheDial \
+  -configuration Release \
+  -destination "platform=macOS" \
+  -derivedDataPath "$DEMO_DERIVED" \
+  SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) DEMO' \
+  ENABLE_APP_SANDBOX=NO \
+  ENABLE_HARDENED_RUNTIME=NO \
+  CODE_SIGN_ENTITLEMENTS="$ROOT/App/OnTheDial.entitlements" \
+  CODE_SIGN_IDENTITY="-" \
+  CODE_SIGNING_REQUIRED=NO \
+  CODE_SIGNING_ALLOWED=YES \
+  build
+APP="$(find "$DEMO_DERIVED/Build/Products/Release" -maxdepth 2 -name 'OnTheDial.app' -print -quit)"
 BIN="$APP/Contents/MacOS/OnTheDial"
 mkdir -p "$ART/video" "$ART/screenshots"
 rm -rf /tmp/onthedial-screenshots
@@ -13,7 +28,15 @@ chmod 777 /tmp/onthedial-screenshots
 printf '%s\n' /tmp/onthedial-screenshots > /tmp/onthedial-shots
 
 if [[ ! -x "$BIN" ]]; then
-  echo "Release app is missing at $BIN" >&2
+  echo "Demo app is missing at $BIN" >&2
+  exit 1
+fi
+if ! strings "$BIN" | grep -F -q 'ONTDEMO_BUILD'; then
+  echo "DEMO build is missing the demo marker" >&2
+  exit 1
+fi
+if ! strings "$BIN" | grep -F -q 'nudgeLeft'; then
+  echo "DEMO build is missing the uitest nudge controls" >&2
   exit 1
 fi
 
@@ -137,7 +160,7 @@ art = Path("artifacts")
 video = art / "video"
 shots = art / "screenshots"
 names = [
-    "setup", "look-away", "psychic-reveal", "team-guessing", "opponent-call",
+    "setup", "setup-focused", "look-away", "psychic-reveal", "team-guessing", "opponent-call",
     "reveal-score", "history", "how-to", "catch-up", "win",
 ]
 

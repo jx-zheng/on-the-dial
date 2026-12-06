@@ -62,17 +62,7 @@ struct WindowFitter: NSViewRepresentable {
             guard let window = view.window else { return }
             window.title = "On the Dial"
             guard let screen = window.screen ?? NSScreen.main else { return }
-            let frame: NSRect
-            if Runtime.config.demo {
-                frame = StageFrame.rect(on: screen)
-            } else {
-                let visible = screen.visibleFrame
-                let width = Runtime.config.uitest ? visible.width - 12 : min(1100, max(720, visible.width - 48))
-                let height = Runtime.config.uitest ? visible.height - 12 : min(720, max(520, visible.height - 48))
-                let size = NSSize(width: width, height: height)
-                let origin = NSPoint(x: visible.midX - size.width / 2, y: visible.midY - size.height / 2)
-                frame = NSRect(origin: origin, size: size)
-            }
+            let frame = Self.frame(on: screen)
             window.setFrame(frame, display: true)
             window.orderFrontRegardless()
             window.makeKeyAndOrderFront(nil)
@@ -81,4 +71,25 @@ struct WindowFitter: NSViewRepresentable {
     }
 
     func updateNSView(_ nsView: NSView, context: Context) {}
+
+    private static func frame(on screen: NSScreen) -> NSRect {
+        #if DEBUG || DEMO
+        if Runtime.config.demo {
+            return StageFrame.rect(on: screen)
+        }
+        if Runtime.config.uitest {
+            let visible = screen.visibleFrame
+            let size = NSSize(width: visible.width - 12, height: visible.height - 12)
+            let origin = NSPoint(x: visible.midX - size.width / 2, y: visible.midY - size.height / 2)
+            return NSRect(origin: origin, size: size)
+        }
+        #endif
+        let visible = screen.visibleFrame
+        let size = NSSize(
+            width: min(1100, max(720, visible.width - 48)),
+            height: min(720, max(520, visible.height - 48))
+        )
+        let origin = NSPoint(x: visible.midX - size.width / 2, y: visible.midY - size.height / 2)
+        return NSRect(origin: origin, size: size)
+    }
 }

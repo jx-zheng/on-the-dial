@@ -15,14 +15,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let appearance = Self.forcedAppearance() {
             NSApp.appearance = appearance
         }
+        #if DEBUG || DEMO
         if Runtime.config.uitest || Runtime.config.demo {
             openTestWindow()
         }
+        #endif
         DispatchQueue.main.async { [weak self] in
             self?.bringWindowsForward()
         }
     }
 
+    #if DEBUG || DEMO
     private func openTestWindow() {
         guard let model = AppHolder.model else {
             LaunchTrace.write("no-model")
@@ -50,6 +53,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         heldWindow = window
         LaunchTrace.write("manual-window")
     }
+    #endif
 
     func bringWindowsForward() {
         NSApp.activate(ignoringOtherApps: true)
@@ -66,9 +70,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 window.appearance = appearance
             }
         }
+        #if DEBUG || DEMO
         if Runtime.config.uitest {
             VideoMark.write("started")
         }
+        #endif
     }
 }
 
@@ -194,6 +200,7 @@ struct OnTheDialApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
+                #if DEBUG || DEMO
                 if Runtime.config.uitest || Runtime.config.demo {
                     Color.clear.frame(width: 20, height: 20)
                 } else {
@@ -201,14 +208,24 @@ struct OnTheDialApp: App {
                         .environmentObject(model)
                         .frame(minWidth: 720, minHeight: 520)
                 }
+                #else
+                RootView()
+                    .environmentObject(model)
+                    .frame(minWidth: 720, minHeight: 520)
+                #endif
             }
             .preferredColorScheme(forcedScheme)
             .onAppear {
                 LaunchTrace.write("appear")
+                #if DEBUG || DEMO
                 if !Runtime.config.uitest {
                     model.startInteraction()
                     delegate.bringWindowsForward()
                 }
+                #else
+                model.startInteraction()
+                delegate.bringWindowsForward()
+                #endif
             }
         }
         .defaultSize(width: 1100, height: 720)
@@ -249,9 +266,11 @@ struct RootView: View {
         }
         .onAppear {
             model.startInteraction()
+            #if DEBUG || DEMO
             if Runtime.config.demo {
                 DemoDriver.start(model)
             }
+            #endif
         }
         .focusedSceneValue(\.gameModel, model)
         .sheet(isPresented: $model.showHowTo) {
@@ -287,7 +306,7 @@ struct DialCommands: Commands {
                 .keyboardShortcut("n", modifiers: .command)
         }
         CommandGroup(replacing: .undoRedo) {
-            Button("Undo Last Round") { model?.undo() }
+            Button("Undo") { model?.undo() }
                 .keyboardShortcut("z", modifiers: .command)
                 .disabled(model?.canUndo != true)
         }

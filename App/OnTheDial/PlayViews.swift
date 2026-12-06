@@ -4,6 +4,7 @@ import SwiftUI
 
 struct SetupView: View {
     @ObservedObject var model: GameModel
+    @FocusState private var focusedTeam: TeamID?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
@@ -62,6 +63,11 @@ struct SetupView: View {
                 .controlSize(.large)
                 .accessibilityIdentifier("startGame")
             Text("Pass the Mac to the clue giver when the match begins. Everyone else will be asked to look away.")
+            #if DEBUG || DEMO
+            .onChange(of: model.focusAmberField) { _, focused in
+                focusedTeam = focused ? .amber : nil
+            }
+            #endif
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }
@@ -79,8 +85,16 @@ struct SetupView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             TextField("Team name", text: name)
-                .textFieldStyle(.roundedBorder)
+                .textFieldStyle(.plain)
                 .font(.system(size: 22, weight: .semibold, design: .rounded))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .center)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .stroke(Color(nsColor: .separatorColor), lineWidth: 1)
+                )
+                .focused($focusedTeam, equals: team)
                 .accessibilityIdentifier("teamName.\(team.rawValue)")
             Text("\(model.engine.score(team))")
                 .font(.system(size: 28, weight: .bold, design: .rounded).monospacedDigit())
@@ -283,6 +297,7 @@ struct PlayView: View {
                     .font(.system(.title2, design: .rounded).weight(.semibold))
                 Text("Drag the needle. Arrows nudge it. Shift-arrows move faster.")
                     .foregroundStyle(.secondary)
+                #if DEBUG || DEMO
                 if Runtime.config.uitest {
                     HStack(spacing: 8) {
                         Button("-10") { model.nudge(-10) }.accessibilityIdentifier("nudgeLeft")
@@ -293,6 +308,7 @@ struct PlayView: View {
                     .controlSize(.small)
                     .font(.system(size: 11, design: .monospaced))
                 }
+                #endif
                 Button("Lock in") { model.lockIn() }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
@@ -409,15 +425,18 @@ struct WinOverlay: View {
 struct FooterBar: View {
     @ObservedObject var model: GameModel
 
+    #if DEBUG || DEMO
     private var shotPrefix: String { Runtime.config.appearance == "dark" ? "dark" : "light" }
 
     private let shotNames = [
-        "setup", "look-away", "psychic-reveal", "team-guessing", "opponent-call",
+        "setup", "setup-focused", "look-away", "psychic-reveal", "team-guessing", "opponent-call",
         "reveal-score", "history", "how-to", "catch-up", "win"
     ]
+    #endif
 
     var body: some View {
         HStack(spacing: 12) {
+            #if DEBUG || DEMO
             if Runtime.config.uitest {
                 ForEach(shotNames, id: \.self) { name in
                     Button(name) { WindowShot.save("\(self.shotPrefix)-\(name)") }
@@ -426,6 +445,7 @@ struct FooterBar: View {
                         .frame(width: 8, height: 8)
                 }
             }
+            #endif
             Button("How to Play") { model.showHowTo = true }
                 .accessibilityIdentifier("howToButton")
             Button("History") { model.showHistory = true }
