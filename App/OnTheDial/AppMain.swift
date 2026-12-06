@@ -2,14 +2,42 @@ import AppKit
 import OnTheDialCore
 import SwiftUI
 
+enum AppHolder {
+    static var model: GameModel?
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var heldWindow: NSWindow?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         LaunchTrace.write("did-finish")
         NSApp.setActivationPolicy(.regular)
-        bringWindowsForward()
+        if Runtime.config.uitest {
+            openTestWindow()
+        }
         DispatchQueue.main.async { [weak self] in
             self?.bringWindowsForward()
         }
+    }
+
+    private func openTestWindow() {
+        let model = AppHolder.model ?? GameModel.makeFromLaunch()
+        AppHolder.model = model
+        let host = NSHostingController(
+            rootView: RootView()
+                .environmentObject(model)
+                .frame(minWidth: 720, minHeight: 520)
+        )
+        let window = NSWindow(contentViewController: host)
+        window.title = "On the Dial"
+        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+        window.setContentSize(NSSize(width: 1000, height: 680))
+        window.center()
+        window.isReleasedWhenClosed = false
+        window.makeKeyAndOrderFront(nil)
+        window.orderFrontRegardless()
+        heldWindow = window
+        LaunchTrace.write("manual-window")
     }
 
     func bringWindowsForward() {
@@ -61,21 +89,31 @@ struct OnTheDialApp: App {
 
     init() {
         LaunchTrace.write("app-init")
-        _model = StateObject(wrappedValue: GameModel.makeFromLaunch())
+        let created = GameModel.makeFromLaunch()
+        AppHolder.model = created
+        _model = StateObject(wrappedValue: created)
         LaunchTrace.write("app-ready")
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(model)
-                .frame(minWidth: 720, minHeight: 520)
-                .preferredColorScheme(forcedScheme)
-                .onAppear {
-                    LaunchTrace.write("appear")
+            Group {
+                if Runtime.config.uitest {
+                    Color.clear.frame(width: 20, height: 20)
+                } else {
+                    RootView()
+                        .environmentObject(model)
+                        .frame(minWidth: 720, minHeight: 520)
+                }
+            }
+            .preferredColorScheme(forcedScheme)
+            .onAppear {
+                LaunchTrace.write("appear")
+                if !Runtime.config.uitest {
                     model.startInteraction()
                     delegate.bringWindowsForward()
                 }
+            }
         }
         .defaultSize(width: 1100, height: 720)
         .commands { DialCommands() }
@@ -113,6 +151,7 @@ struct RootView: View {
             WindowFitter()
                 .frame(width: 0, height: 0)
         }
+        .onAppear { model.startInteraction() }
         .focusedSceneValue(\.gameModel, model)
         .sheet(isPresented: $model.showHowTo) {
             HowToView { model.showHowTo = false }

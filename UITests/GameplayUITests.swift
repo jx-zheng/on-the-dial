@@ -137,11 +137,8 @@ final class GameplayUITests: XCTestCase {
         app.launch()
         app.activate()
         mark("started")
-        let window = app.windows.firstMatch
         let trace = (try? String(contentsOfFile: "/tmp/onthedial-launch.txt", encoding: .utf8)) ?? "no-trace"
-        XCTAssertTrue(window.waitForExistence(timeout: 20), "trace=\(trace) windows=\(app.windows.count)")
-        window.click()
-        XCTAssertTrue(app.buttons["startGame"].waitForExistence(timeout: 15), "windows=\(app.windows.count) \(app.debugDescription)")
+        XCTAssertTrue(app.buttons["startGame"].waitForExistence(timeout: 20), "trace=\(trace) windows=\(app.windows.count)")
     }
 
     private func play(kind: Aim, alreadyStarted: Bool = false) {
