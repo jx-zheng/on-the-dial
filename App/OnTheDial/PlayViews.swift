@@ -142,7 +142,7 @@ struct PlayView: View {
                     .font(.system(.headline, design: .rounded))
                     .multilineTextAlignment(.center)
                     .accessibilityIdentifier("turnBanner")
-                Text("Round \(max(state.history.count, round == nil ? 0 : state.history.count + 1))")
+                Text("Round \(roundNumber)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -170,6 +170,15 @@ struct PlayView: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .stroke(active ? Theme.team(team) : Color.clear, lineWidth: 3)
         )
+    }
+
+    private var roundNumber: Int {
+        switch state.phase {
+        case .reveal, .gameOver:
+            return max(state.history.count, 1)
+        default:
+            return state.history.count + (round == nil ? 0 : 1)
+        }
     }
 
     private var turnLine: String {
@@ -233,7 +242,7 @@ struct PlayView: View {
             showsTarget: showsTarget,
             enabled: state.phase == .teamGuess,
             revealCenter: state.phase == .psychicPeek ? round?.layout.center : nil,
-            debugReadout: Runtime.config.uitest
+            debugReadout: false
         )
         .frame(maxWidth: 760, maxHeight: 430)
         .animation(model.reduceMotion ? nil : .easeInOut(duration: 0.55), value: showsTarget)

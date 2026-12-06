@@ -36,9 +36,25 @@ export ONT_SHOT_DIR=/tmp/onthedial-screenshots
 export ONT_MARK_DIR="$ART/marks"
 
 START=$(date +%s)
-screencapture -v "$ART/video/raw.mp4" >/tmp/screencapture-onthedial.log 2>&1 &
+ffmpeg -hide_banner -f avfoundation -list_devices true -i "" > /tmp/avfoundation-devices.txt 2>&1 || true
+SCREEN="$(python3 - << 'PY'
+import re
+text = open("/tmp/avfoundation-devices.txt", errors="replace").read()
+match = re.search(r"\[(\d+)\] Capture screen 0", text)
+print(match.group(1) if match else "1")
+PY
+)"
+echo "capturing avfoundation device ${SCREEN}"
+ffmpeg -y -hide_banner -f avfoundation -framerate 30 -capture_cursor 1 \
+  -i "${SCREEN}:none" \
+  -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
+  "$ART/video/raw.mp4" > /tmp/ffmpeg-capture.log 2>&1 &
 REC=$!
 sleep 1
+if ! kill -0 "$REC" 2>/dev/null; then
+  echo "ffmpeg capture exited early" >&2
+  cat /tmp/ffmpeg-capture.log >&2 || true
+fi
 
 set +e
 xcodebuild test-without-building \
@@ -68,17 +84,89 @@ if [[ -d "$ART/gameplay.xcresult" ]]; then
     || true
 fi
 
-if [[ ! -s "$ART/video/raw.mp4" ]]; then
-  echo "screencapture did not write a video" >&2
-  cat /tmp/screencapture-onthedial.log >&2 || true
+python3 - << 'PY'
+import json, shutil
+from pathlib import Path
+root = Path("artifacts/screenshots")
+manifest = root / "manifest.json"
+if not manifest.exists():
+    raise SystemExit(0)
+data = json.loads(manifest.read_text())
+items = data if isinstance(data, list) else [data]
+for item in items:
+    for attachment in item.get("attachments", []):
+        name = attachment.get("suggestedHumanReadableName") or ""
+        src = root / attachment.get("exportedFileName", "")
+        if not name or not src.exists():
+            continue
+        short = name.split("_0_")[0]
+        if Path(short).suffix == "":
+            short += src.suffix
+        dest = root / Path(short).name
+        if src.resolve() != dest.resolve():
+            shutil.copy(src, dest)
+            print(f"named {dest.name}")
+PY
+
+CHOICE="$(python3 - "$ART" "$START" << 'PY'
+import os, subprocess, sys
+art, start = sys.argv[1], float(sys.argv[2])
+raw = os.path.join(art, "video", "raw.mp4")
+
+def duration(path):
+    if not path or not os.path.isfile(path) or os.path.getsize(path) < 1000:
+        return 0.0
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", path],
+        capture_output=True, text=True,
+    )
+    try:
+        return float(out.stdout.strip() or 0)
+    except ValueError:
+        return 0.0
+
+best, best_dur = raw, duration(raw)
+print(f"raw duration {best_dur:.2f}", file=sys.stderr)
+for base in (os.path.join(art, "screenshots"), os.path.join(art, "gameplay.xcresult")):
+    if not os.path.isdir(base):
+        continue
+    for dirpath, _, files in os.walk(base):
+        for name in files:
+            if not name.endswith(".mp4"):
+                continue
+            path = os.path.join(dirpath, name)
+            if os.path.abspath(path) == os.path.abspath(raw):
+                continue
+            dur = duration(path)
+            print(f"alternate {dur:.2f} {path}", file=sys.stderr)
+            if dur > best_dur + 5:
+                best, best_dur = path, dur
+mode = "capture" if os.path.abspath(best) == os.path.abspath(raw) else "attachment"
+print(f"{mode}\n{best}")
+PY
+)"
+START_MODE="$(printf '%s\n' "$CHOICE" | sed -n '1p')"
+SOURCE="$(printf '%s\n' "$CHOICE" | sed -n '2p')"
+echo "using ${START_MODE} ${SOURCE}"
+
+if [[ ! -s "$SOURCE" ]]; then
+  echo "no gameplay video was recorded" >&2
+  cat /tmp/ffmpeg-capture.log >&2 || true
   exit 1
 fi
 
-OFFSET="0"
-if [[ -f "$ART/marks/started" ]]; then
-  OFFSET="$(python3 -c "import pathlib; mark=float(pathlib.Path('$ART/marks/started').read_text().strip()); print(max(0.0, mark-$START-0.6))")"
+OFFSET="0.2"
+if [[ "$START_MODE" == "capture" && -f "$ART/marks/started" ]]; then
+  OFFSET="$(python3 -c "import pathlib; mark=float(pathlib.Path('$ART/marks/started').read_text().strip()); print(max(0.0, mark-$START-0.4))")"
 fi
 
-ffmpeg -y -ss "$OFFSET" -i "$ART/video/raw.mp4" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$ART/video/gameplay.mp4"
-ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$ART/video/gameplay.mp4" | tee "$ART/video/duration.txt"
+ffmpeg -y -ss "$OFFSET" -i "$SOURCE" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$ART/video/gameplay.mp4"
+DURATION="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$ART/video/gameplay.mp4")"
+echo "$DURATION" | tee "$ART/video/duration.txt"
+python3 - << PY
+duration=float("${DURATION}" or 0)
+print(f"gameplay duration {duration:.1f}s from ${START_MODE}")
+if duration < 30:
+    raise SystemExit("gameplay video is too short")
+PY
 exit "$STATUS"

@@ -47,5 +47,28 @@ if [[ -d "$ROOT/artifacts/light.xcresult" ]]; then
       --output-path "$ROOT/artifacts/screenshots" \
     || true
 fi
-find "$ROOT/artifacts/screenshots" -type f | head -50
+python3 - << 'PY'
+import json, shutil
+from pathlib import Path
+root = Path("artifacts/screenshots")
+manifest = root / "manifest.json"
+if not manifest.exists():
+    raise SystemExit(0)
+data = json.loads(manifest.read_text())
+items = data if isinstance(data, list) else [data]
+for item in items:
+    for attachment in item.get("attachments", []):
+        name = attachment.get("suggestedHumanReadableName") or ""
+        src = root / attachment.get("exportedFileName", "")
+        if not name or not src.exists():
+            continue
+        short = name.split("_0_")[0]
+        if Path(short).suffix == "":
+            short += src.suffix
+        dest = root / Path(short).name
+        if src.resolve() != dest.resolve():
+            shutil.copy(src, dest)
+            print(f"named {dest.name}")
+PY
+find "$ROOT/artifacts/screenshots" -type f -name 'light-*.png' -o -name 'dark-*.png' | head -50
 exit "$STATUS"

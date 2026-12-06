@@ -177,7 +177,7 @@ final class GameplayUITests: XCTestCase {
     private func moveNeedle(to target: Double) {
         let dial = dialElement()
         XCTAssertTrue(dial.waitForExistence(timeout: 5), app.debugDescription)
-        app.staticTexts["turnBanner"].click()
+        app.activate()
         let frame = dial.frame
         let current = number("needle")
         let start = DialLayout.point(position: current < 0 ? 0.5 : current, width: frame.width, height: frame.height)
@@ -190,19 +190,36 @@ final class GameplayUITests: XCTestCase {
             dx: clamp(CGFloat(end.x) / frame.width),
             dy: clamp(CGFloat(end.y) / frame.height)
         ))
-        begin.press(forDuration: 0.2, thenDragTo: finish)
+        begin.press(forDuration: 0.35, thenDragTo: finish, withVelocity: .slow, thenHoldForDuration: 0.25)
         settle()
+        // Two degrees is inside the centre band and still clear of a miss.
+        if abs(target - number("needle")) < 0.012 { return }
+        app.activate()
+        dial.click()
         var spins = 0
-        while spins < 90 {
+        var stuck = 0
+        while spins < 40 {
             let now = number("needle")
             let delta = target - now
-            if abs(delta) < 0.004 { return }
+            if abs(delta) < 0.012 { return }
             let coarse = abs(delta) >= (10.0 / 180.0)
             let key: XCUIKeyboardKey = delta > 0 ? .rightArrow : .leftArrow
-            app.typeKey(key, modifierFlags: coarse ? [.shift] : [])
+            dial.typeKey(key, modifierFlags: coarse ? [.shift] : [])
+            usleep(fast ? 25_000 : 90_000)
+            let after = number("needle")
+            if abs(after - now) < 0.0005 {
+                stuck += 1
+                app.activate()
+                dial.click()
+                if stuck >= 4 { break }
+            } else {
+                stuck = 0
+            }
             spins += 1
         }
-        XCTFail("needle \(number("needle")) never reached \(target). value=\(dialElement().value ?? "nil")")
+        let landed = number("needle")
+        if abs(target - landed) < 0.012 { return }
+        XCTFail("needle \(landed) never reached \(target)")
     }
 
     private func settle() {
@@ -300,7 +317,7 @@ final class GameplayUITests: XCTestCase {
     }
 
     private func beat() {
-        usleep(fast ? 40_000 : 450_000)
+        usleep(fast ? 40_000 : 220_000)
     }
 
     private func mark(_ name: String) {
