@@ -74,7 +74,16 @@ record_one() {
   fi
 
   set +e
-  "$BIN" --demo --appearance "$appearance" --seed 424242 --win-target 10
+  python3 - "$BIN" "$appearance" << 'PY'
+import subprocess, sys
+binary, appearance = sys.argv[1], sys.argv[2]
+try:
+    completed = subprocess.run([binary, "--demo", "--appearance", appearance, "--seed", "424242", "--win-target", "10"], timeout=240)
+    sys.exit(completed.returncode)
+except subprocess.TimeoutExpired:
+    print(f"demo {appearance} timed out", file=sys.stderr)
+    sys.exit(124)
+PY
   local status=$?
   set -e
   sleep 0.4

@@ -98,8 +98,18 @@ enum WindowShot {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
         process.arguments = ["-l", String(CGWindowID(window.windowNumber)), "-x", "-o", url.path]
-        try? process.run()
-        process.waitUntilExit()
+        let group = DispatchGroup()
+        group.enter()
+        DispatchQueue.global(qos: .userInitiated).async {
+            try? process.run()
+            process.waitUntilExit()
+            group.leave()
+        }
+        let deadline = Date().addingTimeInterval(8)
+        while group.wait(timeout: .now() + 0.05) == .timedOut {
+            RunLoop.current.run(mode: .common, before: Date().addingTimeInterval(0.05))
+            if Date() > deadline { break }
+        }
     }
 }
 
