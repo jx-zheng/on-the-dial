@@ -133,24 +133,31 @@ enum WindowShot {
     }
 
     #if DEBUG || DEMO
-    /// The sheet is its own window. Capturing only the parent records the dimmed game twice.
+    /// Sheets draw above the parent. A parent-only capture records the dimmed game and misses the sheet.
     private static func capture(_ window: NSWindow) -> CGImage? {
-        var numbers = [NSNumber(value: UInt32(window.windowNumber))]
-        var extras: [NSWindow] = []
+        var rect = window.frame
         if let sheet = window.attachedSheet {
-            extras.append(sheet)
+            rect = rect.union(sheet.frame)
         }
-        extras.append(contentsOf: window.childWindows ?? [])
-        for extra in extras where extra.isVisible && extra.windowNumber != window.windowNumber {
-            numbers.append(NSNumber(value: UInt32(extra.windowNumber)))
+        for child in window.childWindows ?? [] where child.isVisible {
+            rect = rect.union(child.frame)
         }
-        if numbers.count > 1,
-           let image = CGImage(
-            windowListFromArrayScreenBounds: .null,
-            windowArray: numbers as CFArray,
-            imageOption: [.boundsIgnoreFraming, .bestResolution]
-           ) {
-            return image
+        for other in NSApp.windows where other.isVisible && other.windowNumber != window.windowNumber && other.frame.intersects(window.frame) {
+            rect = rect.union(other.frame)
+            fputs("DEMO overlay-window \(other.windowNumber) \(NSStringFromRect(other.frame))\n", stdout)
+        }
+        fflush(stdout)
+        if let primary = NSScreen.screens.first(where: { $0.frame.origin == .zero }) ?? NSScreen.screens.first {
+            var screenRect = rect
+            screenRect.origin.y = primary.frame.height - rect.origin.y - rect.height
+            if let image = CGWindowListCreateImage(
+                screenRect,
+                .optionOnScreenOnly,
+                kCGNullWindowID,
+                [.boundsIgnoreFraming, .nominalResolution]
+            ) {
+                return image
+            }
         }
         return CGWindowListCreateImage(
             .null,
