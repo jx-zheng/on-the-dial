@@ -190,31 +190,25 @@ final class GameplayUITests: XCTestCase {
             dx: clamp(CGFloat(end.x) / frame.width),
             dy: clamp(CGFloat(end.y) / frame.height)
         ))
-        begin.press(forDuration: 0.35, thenDragTo: finish, withVelocity: .slow, thenHoldForDuration: 0.25)
+        begin.press(forDuration: 0.2, thenDragTo: finish)
         settle()
         // Two degrees is inside the centre band and still clear of a miss.
         if abs(target - number("needle")) < 0.012 { return }
-        app.activate()
-        dial.click()
         var spins = 0
-        var stuck = 0
         while spins < 40 {
             let now = number("needle")
             let delta = target - now
             if abs(delta) < 0.012 { return }
-            let coarse = abs(delta) >= (10.0 / 180.0)
-            let key: XCUIKeyboardKey = delta > 0 ? .rightArrow : .leftArrow
-            dial.typeKey(key, modifierFlags: coarse ? [.shift] : [])
-            usleep(fast ? 25_000 : 90_000)
-            let after = number("needle")
-            if abs(after - now) < 0.0005 {
-                stuck += 1
-                app.activate()
-                dial.click()
-                if stuck >= 4 { break }
+            let identifier: String
+            if abs(delta) >= (10.0 / 180.0) {
+                identifier = delta > 0 ? "nudgeRight" : "nudgeLeft"
             } else {
-                stuck = 0
+                identifier = delta > 0 ? "stepRight" : "stepLeft"
             }
+            let button = app.buttons[identifier]
+            XCTAssertTrue(button.waitForExistence(timeout: 3), identifier)
+            button.click()
+            usleep(fast ? 20_000 : 40_000)
             spins += 1
         }
         let landed = number("needle")

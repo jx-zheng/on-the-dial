@@ -283,6 +283,16 @@ struct PlayView: View {
                     .font(.system(.title2, design: .rounded).weight(.semibold))
                 Text("Drag the needle. Arrows nudge it. Shift-arrows move faster.")
                     .foregroundStyle(.secondary)
+                if Runtime.config.uitest {
+                    HStack(spacing: 8) {
+                        Button("-10") { model.nudge(-10) }.accessibilityIdentifier("nudgeLeft")
+                        Button("+10") { model.nudge(10) }.accessibilityIdentifier("nudgeRight")
+                        Button("-1") { model.nudge(-1) }.accessibilityIdentifier("stepLeft")
+                        Button("+1") { model.nudge(1) }.accessibilityIdentifier("stepRight")
+                    }
+                    .controlSize(.small)
+                    .font(.system(size: 11, design: .monospaced))
+                }
                 Button("Lock in") { model.lockIn() }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
