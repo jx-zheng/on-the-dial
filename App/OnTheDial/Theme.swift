@@ -1,4 +1,5 @@
 import AppKit
+import OnTheDialCore
 import SwiftUI
 
 enum Theme {

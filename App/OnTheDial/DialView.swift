@@ -75,7 +75,7 @@ struct DialView: View {
     private func draw(context: GraphicsContext, size: CGSize) {
         let pivot = DialLayout.pivot(width: size.width, height: size.height)
         let center = CGPoint(x: pivot.x, y: pivot.y)
-        var track = arc(from: 0, to: 1, size: size)
+        let track = arc(from: 0, to: 1, size: size)
         context.stroke(track, with: .color(Color.primary.opacity(0.18)), style: StrokeStyle(lineWidth: 18, lineCap: .round))
         var ticks = Path()
         for step in stride(from: 0.0, through: 1.0, by: 10.0 / 180.0) {
@@ -105,7 +105,6 @@ struct DialView: View {
         let knob = Path(ellipseIn: CGRect(x: tip.x - 7, y: tip.y - 7, width: 14, height: 14))
         context.fill(knob, with: .color(Color.white))
         context.stroke(knob, with: .color(Theme.needle), lineWidth: 3)
-        _ = track
     }
 
     private func arc(from start: Double, to end: Double, size: CGSize) -> Path {
@@ -172,7 +171,7 @@ struct ShutterShape: Shape {
             if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
         }
         path.addLine(to: CGPoint(x: pivot.x, y: pivot.y + 8))
-        path.close()
+        path.closeSubpath()
         return path
     }
 }

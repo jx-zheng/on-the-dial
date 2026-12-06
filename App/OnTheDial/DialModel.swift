@@ -1,7 +1,6 @@
-import AppKit
 import Combine
+import CoreVideo
 import Foundation
-import QuartzCore
 
 /// Needle physics. A display link runs only while the needle is still moving.
 @MainActor
@@ -14,10 +13,11 @@ final class DialModel: ObservableObject {
 
     private var velocity: Double = 0
     private var lastSampleTime: TimeInterval = 0
+    private var lastTick: TimeInterval = 0
     private var lastDetent: Int = 90
     private var settleElapsed: Double = 0
-    private var link: CADisplayLink?
-    private var proxy: TickProxy?
+    private var displayLink: CVDisplayLink?
+    private var linkBox: LinkBox?
     private let stepSize = 1.0 / 180.0
 
     func setImmediate(_ value: Double) {
@@ -64,16 +64,25 @@ final class DialModel: ObservableObject {
     }
 
     func stop() {
-        link?.invalidate()
-        link = nil
-        proxy = nil
+        if let displayLink {
+            CVDisplayLinkStop(displayLink)
+        }
+        displayLink = nil
+        linkBox = nil
         animating = false
         velocity = 0
         settleElapsed = 0
+        lastTick = 0
     }
 
     fileprivate func step(timestamp: TimeInterval) {
-        let dt = min(1.0 / 30.0, max(1.0 / 240.0, timestamp == 0 ? 1.0 / 120.0 : 1.0 / 120.0))
+        let dt: Double
+        if lastTick == 0 {
+            dt = 1.0 / 120.0
+        } else {
+            dt = min(1.0 / 30.0, max(1.0 / 240.0, timestamp - lastTick))
+        }
+        lastTick = timestamp
         settleElapsed += dt
         velocity *= exp(-3.4 * dt)
         var next = position + velocity * dt
@@ -104,14 +113,29 @@ final class DialModel: ObservableObject {
     }
 
     private func startLink() {
-        guard link == nil else { return }
+        guard displayLink == nil else { return }
         animating = true
-        let proxy = TickProxy()
-        proxy.owner = self
-        let link = CADisplayLink(target: proxy, selector: #selector(TickProxy.tick(_:)))
-        link.add(to: .main, forMode: .common)
-        self.proxy = proxy
-        self.link = link
+        let box = LinkBox()
+        box.owner = self
+        linkBox = box
+        var link: CVDisplayLink?
+        guard CVDisplayLinkCreateWithActiveCGDisplays(&link) == kCVReturnSuccess, let link else {
+            animating = false
+            return
+        }
+        let pointer = Unmanaged.passUnretained(box).toOpaque()
+        CVDisplayLinkSetOutputCallback(link, { _, _, _, _, _, userInfo -> CVReturn in
+            guard let userInfo else { return kCVReturnSuccess }
+            let box = Unmanaged<LinkBox>.fromOpaque(userInfo).takeUnretainedValue()
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    box.owner?.step(timestamp: Date().timeIntervalSinceReferenceDate)
+                }
+            }
+            return kCVReturnSuccess
+        }, pointer)
+        CVDisplayLinkStart(link)
+        displayLink = link
     }
 
     private func snap(_ value: Double) -> Double {
@@ -147,13 +171,6 @@ final class DialModel: ObservableObject {
     }
 }
 
-private final class TickProxy: NSObject {
+private final class LinkBox {
     weak var owner: DialModel?
-
-    @objc func tick(_ link: CADisplayLink) {
-        let stamp = link.timestamp
-        MainActor.assumeIsolated {
-            owner?.step(timestamp: stamp)
-        }
-    }
 }
