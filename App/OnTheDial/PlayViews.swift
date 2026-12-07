@@ -241,8 +241,11 @@ struct PlayView: View {
         HStack {
             Text(round?.card.left ?? "")
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "arrow.left.and.right")
-                .foregroundStyle(.secondary)
+            if DialCover.showsAxisArrow(in: state.phase) {
+                Image(systemName: "arrow.left.and.right")
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
             Text(round?.card.right ?? "")
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }

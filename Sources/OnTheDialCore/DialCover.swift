@@ -11,6 +11,12 @@ public enum DialCover {
         schemeIsDark ? Self.dark : light
     }
 
+    /// The left-right glyph between the two ends. It is not the needle.
+    /// The side call omits it so the only pointer on the dial is the locked needle.
+    public static func showsAxisArrow(in phase: Phase) -> Bool {
+        phase != .opponentCall
+    }
+
     /// The clue giver's peek, the reveal, and the win show the fan.
     /// Every other round phase paints the target zone with the cover.
     public static func hidesTarget(in phase: Phase) -> Bool {

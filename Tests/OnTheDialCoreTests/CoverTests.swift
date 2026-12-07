@@ -27,4 +27,16 @@ final class CoverTests: XCTestCase {
         }
         XCTAssertEqual(DialCover.opacity, 1)
     }
+
+    func testSideCallHidesTheAxisArrowInEveryOtherPhaseItStays() {
+        let phases: [Phase] = [.setup, .lookAway, .psychicPeek, .teamGuess, .opponentCall, .reveal, .gameOver]
+        for phase in phases {
+            let shown = DialCover.showsAxisArrow(in: phase)
+            if phase == .opponentCall {
+                XCTAssertFalse(shown)
+            } else {
+                XCTAssertTrue(shown, "\(phase)")
+            }
+        }
+    }
 }
