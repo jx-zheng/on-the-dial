@@ -389,17 +389,22 @@ public struct GameEngine: Equatable, Sendable {
 
     public static let skipsPerTurn = 2
 
+    /// Skip is offered only while the topic is on screen for the clue giver.
+    public static func skipTopicIsOffered(phase: Phase, skipsLeft: Int) -> Bool {
+        phase == .psychicPeek && skipsLeft > 0
+    }
+
     public var canSkipTopic: Bool {
-        (state.phase == .lookAway || state.phase == .psychicPeek) && state.skipsLeft > 0
+        GameEngine.skipTopicIsOffered(phase: state.phase, skipsLeft: state.skipsLeft)
     }
 
     /// Replaces the current card before the clue is given. Two skips a turn.
     /// A skipped card is not dealt again in this match.
     public mutating func skipTopic() throws {
-        guard state.phase == .lookAway || state.phase == .psychicPeek else {
-            throw GameError.wrongPhase(state.phase)
+        guard GameEngine.skipTopicIsOffered(phase: state.phase, skipsLeft: state.skipsLeft) else {
+            if state.phase != .psychicPeek { throw GameError.wrongPhase(state.phase) }
+            throw GameError.noSkips
         }
-        guard state.skipsLeft > 0 else { throw GameError.noSkips }
         guard var round = state.round else { throw GameError.noRound }
         if !state.seenCardIDs.contains(round.card.id) {
             state.seenCardIDs.append(round.card.id)

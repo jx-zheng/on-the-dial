@@ -88,30 +88,29 @@ def write(name: str, samples: list[float]) -> None:
 
 
 def main() -> None:
+    # The drag tick stays as it was: 880 Hz, 45 ms, peak 0.07.
     tick = tone(880, 0.045, volume=0.07, attack=0.004, release=0.036)
-    whoosh = noise(0.42, 0.55, seed=7)
+    whoosh = mix(
+        tone(196, 0.22, volume=0.04, attack=0.04, release=0.12),
+        tone(247, 0.22, volume=0.02, attack=0.05, release=0.12),
+    )
     chime = mix(
-        tone(523.25, 0.55, 0.22, 0.01, 0.28),
-        tone(659.25, 0.55, 0.16, 0.015, 0.3),
-        tone(783.99, 0.5, 0.1, 0.02, 0.26),
+        tone(349.23, 0.24, volume=0.04, attack=0.03, release=0.14),
+        tone(440, 0.24, volume=0.028, attack=0.04, release=0.14),
     )
     score = concat(
-        tone(523.25, 0.12, 0.28, 0.005, 0.04),
-        tone(659.25, 0.16, 0.28, 0.005, 0.08),
+        tone(262, 0.11, volume=0.05, attack=0.02, release=0.06),
+        tone(330, 0.12, volume=0.05, attack=0.02, release=0.07),
     )
     bull = concat(
-        tone(523.25, 0.1, 0.26, 0.004, 0.03),
-        tone(659.25, 0.1, 0.26, 0.004, 0.03),
-        tone(783.99, 0.1, 0.26, 0.004, 0.03),
-        tone(1046.5, 0.28, 0.3, 0.004, 0.16),
+        tone(262, 0.08, volume=0.045, attack=0.015, release=0.04),
+        tone(330, 0.08, volume=0.045, attack=0.015, release=0.04),
+        tone(392, 0.08, volume=0.04, attack=0.015, release=0.04),
     )
-    win = concat(
-        tone(523.25, 0.16, 0.26, 0.005, 0.04),
-        tone(659.25, 0.16, 0.26, 0.005, 0.04),
-        tone(783.99, 0.16, 0.26, 0.005, 0.04),
-        tone(1046.5, 0.34, 0.3, 0.005, 0.18),
-        silence(0.05),
-        mix(tone(783.99, 0.4, 0.18, 0.01, 0.2), tone(1046.5, 0.45, 0.16, 0.01, 0.24)),
+    win = mix(
+        tone(262, 0.24, volume=0.03, attack=0.03, release=0.14),
+        tone(330, 0.24, volume=0.02, attack=0.04, release=0.14),
+        tone(392, 0.24, volume=0.015, attack=0.05, release=0.14),
     )
     write("tick", tick)
     write("whoosh", whoosh)

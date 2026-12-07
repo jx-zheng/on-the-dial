@@ -25,7 +25,7 @@ The Spicy pack is optional. It is edgier adult humor, and it stays non-explicit.
 
 | Pack | Count |
 | --- | ---: |
-| Family | 2644 |
+| Family | 186 |
 | Spicy | 263 |
 
 Regenerate the bundled JSON with `python3 scripts/generate_cards.py`. Sounds are synthesized by `python3 scripts/generate_sounds.py`. The icon is drawn by `python3 scripts/generate_icon.py`. Nothing is downloaded.

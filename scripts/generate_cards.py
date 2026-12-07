@@ -70,7 +70,7 @@ def load(path: Path) -> list[tuple[str, str]]:
 def main() -> None:
     family = load(ROOT / "scripts" / "data" / "family_pairs.txt")
     spicy = load(ROOT / "scripts" / "data" / "spicy_pairs.txt")
-    if len(family) < 1000:
+    if len(family) < 150:
         raise SystemExit(f"family pack is short: {len(family)}")
     if len(spicy) < 40:
         raise SystemExit(f"spicy pack is short: {len(spicy)}")

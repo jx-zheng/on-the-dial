@@ -65,6 +65,10 @@ jobs:
           fi
           echo "Release string check: no demo, uitest, or screen-capture markers"
 
+      - name: Release window check
+        run: |
+          scripts/ci-launch-check.sh "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app"
+
       - name: Light screenshots
         run: |
           scripts/ci-screenshots.sh
@@ -84,6 +88,13 @@ jobs:
           if [[ -d "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app" ]]; then
             ditto -c -k --keepParent "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app" artifacts/OnTheDial.app.zip
           fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-check
+          path: artifacts/launch/
+          if-no-files-found: warn
 
       - uses: actions/upload-artifact@v4
         if: always()

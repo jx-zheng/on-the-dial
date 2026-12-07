@@ -233,7 +233,6 @@ struct PlayView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .accessibilityIdentifier("showTarget")
-            skipButton
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -285,7 +284,9 @@ struct PlayView: View {
                 .textFieldStyle(.roundedBorder)
                 .frame(maxWidth: 420)
                 .accessibilityIdentifier("clueField")
-                skipButton
+                if model.canSkipTopic {
+                    skipButton
+                }
                 Button("Hide and hand it back") { model.hideTarget() }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)

@@ -487,15 +487,33 @@ final class RulesTests: XCTestCase {
         XCTAssertNil(BuiltInSelfTest.run())
     }
 
+    func testSkipTopicIsOfferedOnlyWhileTheTopicIsShowing() {
+        let phases: [Phase] = [.setup, .lookAway, .psychicPeek, .teamGuess, .opponentCall, .reveal, .gameOver]
+        for phase in phases {
+            let offered = GameEngine.skipTopicIsOffered(phase: phase, skipsLeft: 2)
+            if phase == .psychicPeek {
+                XCTAssertTrue(offered)
+            } else {
+                XCTAssertFalse(offered, "\(phase)")
+            }
+        }
+        XCTAssertFalse(GameEngine.skipTopicIsOffered(phase: .psychicPeek, skipsLeft: 0))
+        XCTAssertFalse(GameEngine.skipTopicIsOffered(phase: .psychicPeek, skipsLeft: -1))
+    }
+
     func testSkipTopicCountsResetsAndDoesNotRepeat() throws {
         var game = engine(seed: 9, count: 8)
         try game.startGame()
         XCTAssertEqual(game.state.skipsLeft, 2)
+        XCTAssertEqual(game.state.phase, .lookAway)
+        XCTAssertFalse(game.canSkipTopic)
         let first = try XCTUnwrap(game.state.round).card.id
+        try game.showTarget()
         XCTAssertTrue(game.canSkipTopic)
         try game.skipTopic()
         XCTAssertEqual(game.state.skipsLeft, 1)
         XCTAssertEqual(game.state.phase, .lookAway)
+        XCTAssertFalse(game.canSkipTopic)
         let second = try XCTUnwrap(game.state.round).card.id
         XCTAssertNotEqual(second, first)
         try game.showTarget()
@@ -505,10 +523,11 @@ final class RulesTests: XCTestCase {
         let third = try XCTUnwrap(game.state.round).card.id
         XCTAssertNotEqual(third, first)
         XCTAssertNotEqual(third, second)
+        try game.showTarget()
+        XCTAssertFalse(game.canSkipTopic)
         XCTAssertThrowsError(try game.skipTopic()) { error in
             XCTAssertEqual(error as? GameError, .noSkips)
         }
-        try game.showTarget()
         try game.hideTarget()
         try game.setNeedle(game.state.round!.layout.center)
         try game.lockIn()
