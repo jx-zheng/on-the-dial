@@ -20,12 +20,18 @@ if [[ -z "$PID" ]]; then
   echo "app did not launch" | tee "$OUT/launch.txt"
   exit 1
 fi
+trap 'kill "$PID" 2>/dev/null || true' EXIT
 sleep 2
 
 swiftc -O -o /tmp/onthedial-launch-check "$ROOT/scripts/launch-check.swift"
-set +e
-/tmp/onthedial-launch-check "$PID" "$OUT/release-launch.png" | tee "$OUT/launch.txt"
-STATUS=$?
-set -e
+INFO="$(/tmp/onthedial-launch-check windows "$PID")"
+printf '%s\n' "$INFO" | tee "$OUT/launch.txt"
+WID="$(printf '%s\n' "$INFO" | awk '/^window-id /{print $2}')"
+if [[ -z "$WID" ]]; then
+  echo "no window id" | tee -a "$OUT/launch.txt"
+  kill "$PID" 2>/dev/null || true
+  exit 1
+fi
+screencapture -x -o -l"$WID" "$OUT/release-launch.png"
+/tmp/onthedial-launch-check image "$OUT/release-launch.png" | tee -a "$OUT/launch.txt"
 kill "$PID" 2>/dev/null || true
-exit "$STATUS"
