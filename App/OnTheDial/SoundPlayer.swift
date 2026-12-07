@@ -24,10 +24,13 @@ final class SoundPlayer {
     }
 
     func playTick() {
+        guard !muted, let player = players["tick"] else { return }
+        if player.isPlaying { return }
         let now = Date()
-        guard now.timeIntervalSince(lastTick) > 0.028 else { return }
+        guard now.timeIntervalSince(lastTick) >= 1.0 / 18.0 else { return }
         lastTick = now
-        play("tick")
+        player.currentTime = 0
+        player.play()
     }
 
     func playReveal(bullseye: Bool, win: Bool) {

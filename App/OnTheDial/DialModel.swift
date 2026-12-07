@@ -19,6 +19,8 @@ final class DialModel: ObservableObject {
     private var displayLink: CVDisplayLink?
     private var linkBox: LinkBox?
     private let stepSize = 1.0 / 180.0
+    /// One tick each time the drag crosses this many degree marks.
+    private let tickEveryDegrees = 4
 
     func setImmediate(_ value: Double) {
         stop()
@@ -58,9 +60,10 @@ final class DialModel: ObservableObject {
     func nudge(steps: Int) {
         stop()
         let next = clamp(position + Double(steps) * stepSize)
-        noteDetents(from: position, to: next)
         position = next
+        lastDetent = detent(position)
         velocity = 0
+        onTick?()
     }
 
     func stop() {
@@ -146,12 +149,10 @@ final class DialModel: ObservableObject {
         Int((value / stepSize).rounded())
     }
 
-    private func noteDetents(from old: Double, to new: Double) {
+    private func noteDetents(from _: Double, to new: Double) {
         let next = detent(new)
-        if next != lastDetent {
+        if abs(next - lastDetent) >= tickEveryDegrees {
             onTick?()
-            lastDetent = next
-        } else if abs(new - old) > 0.0001 {
             lastDetent = next
         }
     }

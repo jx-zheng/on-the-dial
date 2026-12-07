@@ -487,6 +487,38 @@ final class RulesTests: XCTestCase {
         XCTAssertNil(BuiltInSelfTest.run())
     }
 
+    func testSkipTopicCountsResetsAndDoesNotRepeat() throws {
+        var game = engine(seed: 9, count: 8)
+        try game.startGame()
+        XCTAssertEqual(game.state.skipsLeft, 2)
+        let first = try XCTUnwrap(game.state.round).card.id
+        XCTAssertTrue(game.canSkipTopic)
+        try game.skipTopic()
+        XCTAssertEqual(game.state.skipsLeft, 1)
+        XCTAssertEqual(game.state.phase, .lookAway)
+        let second = try XCTUnwrap(game.state.round).card.id
+        XCTAssertNotEqual(second, first)
+        try game.showTarget()
+        try game.skipTopic()
+        XCTAssertEqual(game.state.skipsLeft, 0)
+        XCTAssertFalse(game.canSkipTopic)
+        let third = try XCTUnwrap(game.state.round).card.id
+        XCTAssertNotEqual(third, first)
+        XCTAssertNotEqual(third, second)
+        XCTAssertThrowsError(try game.skipTopic()) { error in
+            XCTAssertEqual(error as? GameError, .noSkips)
+        }
+        try game.showTarget()
+        try game.hideTarget()
+        try game.setNeedle(game.state.round!.layout.center)
+        try game.lockIn()
+        try game.call(.left)
+        try game.continueAfterReveal()
+        XCTAssertEqual(game.state.skipsLeft, 2)
+        let next = try XCTUnwrap(game.state.round).card.id
+        XCTAssertFalse([first, second, third].contains(next))
+    }
+
     func testDialLayoutRoundTrip() {
         let width = 640.0
         let height = 380.0

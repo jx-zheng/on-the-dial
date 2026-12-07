@@ -48,4 +48,35 @@ public struct DeckState: Codable, Equatable, Sendable {
         index += 1
         return card
     }
+
+    /// Draws the next card whose id is not in `avoiding`. Seen cards stay out
+    /// until the unseen pool is empty.
+    public mutating func drawUnseen(using rng: inout SeededRNG, avoiding: Set<String>) -> SpectrumCard {
+        precondition(!cards.isEmpty, "empty deck")
+        if index < 0 { index = 0 }
+        var cursor = index
+        while cursor < cards.count, avoiding.contains(cards[cursor].id) {
+            cursor += 1
+        }
+        if cursor < cards.count {
+            if cursor != index {
+                cards.swapAt(index, cursor)
+            }
+            let card = cards[index]
+            index += 1
+            return card
+        }
+        let justPlayed = index > 0 ? cards[index - 1].id : cards.last?.id
+        let fresh = cards.filter { !avoiding.contains($0.id) }
+        cards = fresh.isEmpty ? cards : fresh
+        shuffle(using: &rng)
+        if cards.count > 1, let justPlayed, cards[0].id == justPlayed {
+            let swap = 1 + rng.int(below: cards.count - 1)
+            cards.swapAt(0, swap)
+        }
+        index = 0
+        let card = cards[0]
+        index = 1
+        return card
+    }
 }

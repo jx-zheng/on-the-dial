@@ -339,6 +339,9 @@ struct DialCommands: Commands {
         CommandMenu("Dial") {
             Button("Show or Hide Target") { model?.toggleCover() }
                 .keyboardShortcut("r", modifiers: .command)
+            Button("Skip Topic") { model?.skipTopic() }
+                .keyboardShortcut("s", modifiers: [.command, .shift])
+                .disabled(model?.canSkipTopic != true)
             Button("Lock In") { model?.lockIn() }
                 .keyboardShortcut(.return, modifiers: .command)
             Button("Call Left") { model?.call(.left) }

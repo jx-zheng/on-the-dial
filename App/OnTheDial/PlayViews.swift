@@ -233,6 +233,7 @@ struct PlayView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .accessibilityIdentifier("showTarget")
+            skipButton
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -259,7 +260,6 @@ struct PlayView: View {
             debugReadout: false
         )
         .frame(maxWidth: 760, maxHeight: 430)
-        .animation(model.reduceMotion ? nil : .easeInOut(duration: 0.55), value: showsTarget)
     }
 
     private var showsTarget: Bool {
@@ -285,6 +285,7 @@ struct PlayView: View {
                 .textFieldStyle(.roundedBorder)
                 .frame(maxWidth: 420)
                 .accessibilityIdentifier("clueField")
+                skipButton
                 Button("Hide and hand it back") { model.hideTarget() }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
@@ -364,6 +365,13 @@ struct PlayView: View {
                     .accessibilityIdentifier("continueRound")
             }
         }
+    }
+
+    private var skipButton: some View {
+        Button(model.skipTitle) { model.skipTopic() }
+            .disabled(!model.canSkipTopic)
+            .accessibilityIdentifier("skipTopic")
+            .accessibilityLabel("Skip topic, \(model.engine.state.skipsLeft) left")
     }
 
     private var continueTitle: String {

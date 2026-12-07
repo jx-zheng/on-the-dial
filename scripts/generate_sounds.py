@@ -88,7 +88,7 @@ def write(name: str, samples: list[float]) -> None:
 
 
 def main() -> None:
-    tick = tone(1680, 0.035, volume=0.22, attack=0.001, release=0.028)
+    tick = tone(880, 0.045, volume=0.07, attack=0.004, release=0.036)
     whoosh = noise(0.42, 0.55, seed=7)
     chime = mix(
         tone(523.25, 0.55, 0.22, 0.01, 0.28),

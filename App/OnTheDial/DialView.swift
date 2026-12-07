@@ -3,6 +3,7 @@ import SwiftUI
 
 struct DialView: View {
     @ObservedObject var dial: DialModel
+    @Environment(\.colorScheme) private var scheme
     var layout: TargetLayout?
     var showsTarget: Bool
     var enabled: Bool
@@ -36,10 +37,6 @@ struct DialView: View {
                 }
                 if showsTarget, let layout {
                     bandLabels(layout: layout, size: size)
-                }
-                if !showsTarget {
-                    shutter(size: size)
-                        .transition(.move(edge: .top).combined(with: .opacity))
                 }
             }
             .contentShape(Rectangle())
@@ -94,8 +91,11 @@ struct DialView: View {
     private func draw(context: GraphicsContext, size: CGSize) {
         let pivot = DialLayout.pivot(width: size.width, height: size.height)
         let center = CGPoint(x: pivot.x, y: pivot.y)
+        let face = DialCover.color(dark: scheme == .dark)
+        let cover = Color(red: face.r, green: face.g, blue: face.b)
+        context.fill(facePath(size: size), with: .color(cover))
         let track = arc(from: 0, to: 1, size: size)
-        context.stroke(track, with: .color(Color.primary.opacity(0.18)), style: StrokeStyle(lineWidth: 18, lineCap: .round))
+        context.stroke(track, with: .color(cover), style: StrokeStyle(lineWidth: 28, lineCap: .butt))
         var ticks = Path()
         for step in stride(from: 0.0, through: 1.0, by: 10.0 / 180.0) {
             let outer = point(step, size: size, scale: 1.0)
@@ -103,7 +103,7 @@ struct DialView: View {
             ticks.move(to: outer)
             ticks.addLine(to: inner)
         }
-        context.stroke(ticks, with: .color(Color.primary.opacity(0.28)), lineWidth: 1.2)
+        context.stroke(ticks, with: .color(Color.primary), lineWidth: 1.2)
         if showsTarget, let layout {
             for band in layout.bands {
                 let path = arc(from: band.lower, to: band.upper, size: size)
@@ -124,6 +124,23 @@ struct DialView: View {
         let knob = Path(ellipseIn: CGRect(x: tip.x - 7, y: tip.y - 7, width: 14, height: 14))
         context.fill(knob, with: .color(Color.white))
         context.stroke(knob, with: .color(Theme.needle), lineWidth: 3)
+    }
+
+    private func facePath(size: CGSize) -> Path {
+        var path = Path()
+        let steps = 48
+        let pivot = DialLayout.pivot(width: size.width, height: size.height)
+        for index in 0...steps {
+            let t = Double(index) / Double(steps)
+            let raw = DialLayout.point(position: t, width: size.width, height: size.height)
+            let x = pivot.x + (raw.x - pivot.x) * 1.08
+            let y = pivot.y + (raw.y - pivot.y) * 1.08
+            let point = CGPoint(x: x, y: y)
+            if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
+        }
+        path.addLine(to: CGPoint(x: pivot.x, y: pivot.y + 8))
+        path.closeSubpath()
+        return path
     }
 
     private func arc(from start: Double, to end: Double, size: CGSize) -> Path {
@@ -160,40 +177,5 @@ struct DialView: View {
             }
         }
         .allowsHitTesting(false)
-    }
-
-    private func shutter(size: CGSize) -> some View {
-        let pivot = DialLayout.pivot(width: size.width, height: size.height)
-        let radius = DialLayout.radius(width: size.width, height: size.height)
-        return ZStack {
-            ShutterShape()
-                .fill(.ultraThinMaterial)
-            ShutterShape()
-                .stroke(Color.primary.opacity(0.18), lineWidth: 1)
-            Text("Hidden")
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
-                .foregroundStyle(.secondary)
-                .position(x: pivot.x, y: pivot.y - radius * 0.55)
-        }
-        .allowsHitTesting(false)
-    }
-}
-
-struct ShutterShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        let steps = 48
-        let pivot = DialLayout.pivot(width: rect.width, height: rect.height)
-        for index in 0...steps {
-            let t = Double(index) / Double(steps)
-            let raw = DialLayout.point(position: t, width: rect.width, height: rect.height)
-            let x = pivot.x + (raw.x - pivot.x) * 1.06
-            let y = pivot.y + (raw.y - pivot.y) * 1.06
-            let point = CGPoint(x: x, y: y)
-            if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
-        }
-        path.addLine(to: CGPoint(x: pivot.x, y: pivot.y + 8))
-        path.closeSubpath()
-        return path
     }
 }

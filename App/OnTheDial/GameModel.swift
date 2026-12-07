@@ -133,6 +133,16 @@ final class GameModel: ObservableObject {
         save()
     }
 
+    var canSkipTopic: Bool { engine.canSkipTopic }
+
+    var skipTitle: String { "Skip topic (\(engine.state.skipsLeft) left)" }
+
+    func skipTopic() {
+        mutate { try $0.skipTopic() }
+        dial.setImmediate(0.5)
+        save()
+    }
+
     func showTarget() {
         mutate { try $0.showTarget() }
         sound.play("chime")

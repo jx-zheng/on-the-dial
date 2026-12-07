@@ -122,6 +122,10 @@ public struct GameState: Codable, Equatable, Sendable {
     public var catchUpPending: Bool
     public var winner: TeamID?
     public var historyCounter: Int
+    /// Skips remaining before the clue is given. Two at the start of each turn.
+    public var skipsLeft: Int = 2
+    /// Card ids already dealt or skipped in this match.
+    public var seenCardIDs: [String] = []
 
     public func score(_ team: TeamID) -> Int { scores[team] ?? 0 }
 
@@ -144,6 +148,7 @@ public struct GameState: Codable, Equatable, Sendable {
         }
         if phase != .setup, phase != .gameOver, round == nil { return false }
         if let needle = round?.needle, needle < 0 || needle > 1 { return false }
+        if skipsLeft < 0 || skipsLeft > 2 { return false }
         return true
     }
 }
@@ -155,6 +160,7 @@ public enum GameError: Error, Equatable, CustomStringConvertible {
     case nothingToUndo
     case invalidName
     case invalidTarget
+    case noSkips
 
     public var description: String {
         switch self {
@@ -164,6 +170,7 @@ public enum GameError: Error, Equatable, CustomStringConvertible {
         case .nothingToUndo: return "nothing to undo"
         case .invalidName: return "invalid name"
         case .invalidTarget: return "invalid target"
+        case .noSkips: return "no skips"
         }
     }
 }
@@ -330,6 +337,7 @@ public struct GameEngine: Equatable, Sendable {
         state.catchUpPending = false
         state.winner = nil
         state.historyCounter = 0
+        state.skipsLeft = 2
     }
 
     public mutating func replaceDeck(cards: [SpectrumCard], spicy: Bool, reshuffle: Bool) {
@@ -342,6 +350,8 @@ public struct GameEngine: Equatable, Sendable {
             state.deck = DeckState(cards: cards, index: 0)
         }
         state.spicyEnabled = spicy
+        state.seenCardIDs = []
+        state.skipsLeft = 2
     }
 
     public mutating func startGame() throws {
@@ -375,6 +385,44 @@ public struct GameEngine: Equatable, Sendable {
     public mutating func hideTarget() throws {
         guard state.phase == .psychicPeek else { throw GameError.wrongPhase(state.phase) }
         state.phase = .teamGuess
+    }
+
+    public static let skipsPerTurn = 2
+
+    public var canSkipTopic: Bool {
+        (state.phase == .lookAway || state.phase == .psychicPeek) && state.skipsLeft > 0
+    }
+
+    /// Replaces the current card before the clue is given. Two skips a turn.
+    /// A skipped card is not dealt again in this match.
+    public mutating func skipTopic() throws {
+        guard state.phase == .lookAway || state.phase == .psychicPeek else {
+            throw GameError.wrongPhase(state.phase)
+        }
+        guard state.skipsLeft > 0 else { throw GameError.noSkips }
+        guard var round = state.round else { throw GameError.noRound }
+        if !state.seenCardIDs.contains(round.card.id) {
+            state.seenCardIDs.append(round.card.id)
+        }
+        var avoiding = Set(state.seenCardIDs)
+        if avoiding.count >= Set(state.deck.cards.map(\.id)).count {
+            avoiding = [round.card.id]
+            state.seenCardIDs = [round.card.id]
+        }
+        let card = state.deck.drawUnseen(using: &state.rng, avoiding: avoiding)
+        if !state.seenCardIDs.contains(card.id) {
+            state.seenCardIDs.append(card.id)
+        }
+        let center = DialProportions.randomCenter(using: &state.rng)
+        round.card = card
+        round.layout = DialProportions.layout(center: center)
+        round.needle = 0.5
+        round.clue = ""
+        round.call = nil
+        round.points = nil
+        state.round = round
+        state.skipsLeft -= 1
+        state.phase = .lookAway
     }
 
     public mutating func setClue(_ clue: String) throws {
@@ -531,7 +579,11 @@ public struct GameEngine: Equatable, Sendable {
         }
         let catchUp = checkpoint.catchUpPending
         let sudden = state.suddenDeath != nil
-        let card = state.deck.drawNext(using: &state.rng)
+        let card = state.deck.drawUnseen(using: &state.rng, avoiding: Set(state.seenCardIDs))
+        if !state.seenCardIDs.contains(card.id) {
+            state.seenCardIDs.append(card.id)
+        }
+        state.skipsLeft = GameEngine.skipsPerTurn
         let center = DialProportions.randomCenter(using: &state.rng)
         let layout = DialProportions.layout(center: center)
         state.round = RoundSnapshot(
