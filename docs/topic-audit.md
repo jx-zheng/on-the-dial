@@ -1,3 +1,320 @@
+# Family review for 250
+
+Before: 186 family pairs. After: 264 family pairs. Spicy stays at 122.
+
+A pair is clear only when a clue can sit at the left, in the middle, or at the right, the two ends are plain opposites, and no other pair is that same line. Words that name a side of the needle are out: left, right, center, middle, needle, side, target, and the close variants central, centre, aside, and sideways.
+
+## Pass 1
+
+The draft was the previous 186 pairs plus the new candidates, 264 pairs in all, with five of the old pairs still in their earlier wording and six new candidates that did not hold up.
+
+Unclear: 11.
+
+| Pair | Rating | Reason |
+| --- | --- | --- |
+| Micromanaged / Left alone | unclear | The word left clashes with the side call. |
+| Main road / Side street | unclear | The word side clashes with the side call. |
+| One listener / Packed stadium | unclear | Same audience-size line as Block party / Worldwide broadcast. |
+| Underseasoned / Oversalted | unclear | Same flavor-intensity line as Bland / Flavorful. |
+| Low risk / High risk | unclear | Same danger line as Safe / Dangerous. |
+| Free returns / Final sale | unclear | Same buyer-protection line as Under warranty / Sold as is. |
+| Cartoon / Lifelike | unclear | Same realism line as Abstract painting / Photorealistic. |
+| Bubbly / Flat affect | unclear | Same energy line as Lively / Worn out. |
+| Custom order / Mass produced | unclear | Same production line as Handmade / Factory made. |
+| Creamy / Watery | unclear | Too close to Thick / Thin. A thick soup and a watery soup are thickness. |
+| Dead room / Echoey hall | unclear | Studio jargon. A player should not need that vocabulary. |
+
+## Replacements
+
+| Old | New | Reason |
+| --- | --- | --- |
+| Underseasoned / Oversalted | Muted colors / Vivid colors | Same flavor-intensity line as Bland / Flavorful. |
+| Micromanaged / Left alone | Hovering / Hands-off | The word left clashes with the side call. |
+| One listener / Packed stadium | Drip / Gush | Same audience-size line as Block party / Worldwide broadcast. |
+| Low risk / High risk | Decaf / Double espresso | Same danger line as Safe / Dangerous. |
+| Main road / Side street | Interstate / Neighborhood lane | The word side clashes with the side call. |
+| Free returns / Final sale | Lullaby / Marching band | The return policy repeated the warranty pair. A lullaby, a folk song, and a marching band are one line. |
+| Cartoon / Lifelike | Dry humor / Slapstick | Cartoon and lifelike repeated the realism pair. A deadpan line, a witty joke, and a pratfall are one line. |
+| Bubbly / Flat affect | Pampered pet / Working animal | Bubbly and flat repeated Lively / Worn out. A lap dog, a family dog that also hikes, and a herding dog are one line. |
+| Custom order / Mass produced | Limited edition / Paperback reprint | Custom and mass-produced repeated Handmade / Factory made. A numbered edition, a later hardcover, and a paperback reprint are one line. |
+| Creamy / Watery | Silky sauce / Chunky sauce | Creamy and watery were thickness again. A smooth gravy, a sauce with bits, and a chunky stew are one line. |
+| Dead room / Echoey hall | Muffled room / Echoey room | The ends were jargon. A coat closet, a bedroom, and a tile bathroom are one line. |
+
+## Pass 2
+
+Those 11 were replaced. The full list was read again.
+
+Unclear: 0. Clear: 264.
+
+| Pair | Rating | Reason | Left example | Middle example | Right example |
+| --- | --- | --- | --- | --- | --- |
+| Hot / Cold | clear | Temperature. | ice water | warm tea | boiling soup |
+| Big / Small | clear | Size of an object. | a marble | a shoebox | a refrigerator |
+| Fast / Slow | clear | Speed. | a stroll | a jog | a sprint |
+| Old / Young | clear | Age of a person. | a toddler | a parent in their forties | a grandparent |
+| Heavy / Light | clear | Weight you carry. | a feather | a bag of groceries | a box of books |
+| Tall / Short | clear | A person's height. | a child who needs a stool | someone of average height | someone who ducks doorways |
+| Wide / Narrow | clear | How wide a space is. | a tight alley | a normal hallway | a wide boulevard |
+| Near / Far | clear | Distance from you. | across the room | across town | across the country |
+| Cheap / Expensive | clear | Price. | a dollar-store mug | a mid-price mug | a designer mug |
+| Good / Bad | clear | Overall quality. | a broken umbrella | a decent umbrella | an umbrella you trust in a storm |
+| Easy / Hard | clear | How much effort a task takes. | tying your shoes | assembling a shelf | fixing a car engine |
+| Loud / Quiet | clear | Volume. | a library whisper | a conversation | a concert |
+| Bright / Dark | clear | How much light there is. | a dark closet | a dim lamp | noon sun |
+| Sweet / Sour | clear | Sweetness against tartness. | a lemon | lemonade | honey |
+| Spicy / Mild | clear | Chili heat. | plain yogurt | a mild salsa | a habanero |
+| Fresh / Stale | clear | How recently food was made. | week-old bread | yesterday's bread | bread from the oven |
+| Wet / Dry | clear | Whether a surface is wet. | a dry towel | a damp sponge | a soaked towel |
+| Clean / Dirty | clear | How clean something is. | muddy boots | boots that need a wipe | boots you would wear inside |
+| Safe / Dangerous | clear | How safe a situation is. | a fenced playground | a bike ride in traffic | a cliff edge |
+| Plush / Scratchy | clear | How a fabric feels on skin. | burlap | cotton | a fleece blanket |
+| Strong / Weak | clear | Physical strength, or the strength of a brew. | a weak tea | a normal coffee | a grip that opens a jar |
+| Full / Empty | clear | How full a container is. | an empty glass | a glass half full | a glass about to spill |
+| Tedious / Thrilling | clear | How gripping an activity is. | filling out a long form | a decent podcast | a last-minute game |
+| Public / Private | clear | Who can see it. | a diary | a note shared with a few friends | a billboard |
+| Early / Late | clear | Timing against the clock. | an hour early | on time | an hour late |
+| Fancy / Plain | clear | How decorated something is. | a plain white plate | a nice everyday plate | a gold-rimmed plate |
+| Formal / Casual | clear | Dress code. | sweatpants | business casual | a suit |
+| Polite / Rude | clear | Manners. | interrupting and insulting | blunt but civil | please and thank you |
+| Kind / Mean | clear | How a person treats someone. | an insult | indifference | helping with the bags |
+| Generous / Selfish | clear | Willingness to share. | taking the last slice | splitting the slice | giving the slice away |
+| Honest / Dishonest | clear | How truthful a statement is. | a made-up excuse | leaving out a detail | the whole story |
+| Fair / Unfair | clear | How even a split is. | one person does all the work | a slightly uneven chore split | an even split |
+| Small fine / Long sentence | clear | How heavy a penalty is. | a parking ticket | a large fine | years in prison |
+| Believable / Unbelievable | clear | How easy a story is to believe. | a claim of a two-hour commute | a fish story | a claim you saw a dragon |
+| Real / Fake | clear | Whether a thing is genuine. | a plastic jewel | a good costume replica | a diamond |
+| Natural / Artificial | clear | How natural a material is. | polyester fur | wood-grain laminate | a wooden board |
+| Wild / Tame | clear | How wild an animal is. | a house cat | a dog that sometimes bolts | a wolf |
+| Crowded / Deserted | clear | How many people are around. | an empty parking lot | a few people on a platform | a packed train |
+| Indoor / Outdoor | clear | How indoors a place is. | an open field | a screened porch | a windowless room |
+| Hallway rumor / Front page news | clear | How far a story has spread. | a whisper in a hallway | the group chat | the front page |
+| Summer / Winter | clear | Season. | a snow day | a spring afternoon | a hot August day |
+| Local / Foreign | clear | How far from home an item comes from. | from your town | from another state | from another country |
+| Famous / Unknown | clear | How widely someone is known. | a neighbor | known around town | on every magazine cover |
+| Loved / Ignored | clear | How much attention a thing gets. | a comment no one reads | liked by a few people | a post everyone shares |
+| Common / Rare | clear | How often you encounter it. | a pigeon | an uncommon bird at the feeder | a bird you have never seen |
+| Useful / Useless | clear | How useful a tool is. | a broken pen | a pen that works once a year | a pen you use every day |
+| Important / Trivial | clear | How much it matters. | a typo in a note to yourself | a bill due next month | a deadline today |
+| Optional / Required | clear | How required something is. | a mandatory form | a strongly recommended form | a form you can skip |
+| Permanent / Temporary | clear | How long it lasts. | a weekend visit | a one-year lease | a house you will not leave |
+| Serious / Silly | clear | How serious the tone is. | a joke hat | playful but with a point | a courtroom |
+| Funny / Boring | clear | How funny it is. | a lecture that drags | a small chuckle | a joke that makes the room laugh |
+| Beautiful / Ugly | clear | How beautiful something looks. | a stained wall | a plain but pleasant room | a garden in bloom |
+| Know the way / Hopelessly lost | clear | Whether you know where you are. | lost with no landmarks | turned around but recovering | you could draw the route |
+| Calm / Angry | clear | Anger. | slamming a door | irritated | a calm voice |
+| Busy / Idle | clear | How full the day is. | nothing on the calendar | a few errands | back-to-back meetings |
+| Rich / Poor | clear | Wealth. | choosing which bill to pay | getting by | money is not the constraint |
+| Healthy / Sick | clear | Health. | in bed with the flu | a mild cold | feeling well |
+| Awake / Asleep | clear | Sleep. | fully asleep | dozing on the couch | wide awake |
+| Brave / Scared | clear | Courage in the moment. | too scared to look | nervous but going | walking in without hesitation |
+| Happy / Sad | clear | Mood. | crying | neither, just okay | grinning |
+| Smooth / Rough | clear | How even a surface is. | sandpaper | a lightly textured wall | glass |
+| Sharp / Dull | clear | How sharp an edge is. | a butter knife | a knife that cuts a tomato if you press | a razor |
+| Cooked / Raw | clear | How cooked food is. | a raw steak | seared on the outside | cooked through |
+| Healthy meal / Junk food | clear | How healthy a meal is. | a bag of chips for dinner | a homemade burger | grilled fish and vegetables |
+| Homemade / Takeout | clear | Who cooked. | delivery | a meal kit | cooked at home from scratch |
+| Snack / Meal | clear | How much of a meal it is. | a few crackers | a light lunch | a full dinner |
+| Breakfast / Dinner | clear | Time of the meal. | cereal | lunch | an evening meal |
+| Messy / Neat | clear | Clutter. | clothes on the floor | one pile on a chair | everything put away |
+| Simple / Complicated | clear | How many steps something has. | one button | a few steps | a manual |
+| Obvious / Subtle | clear | How easy a detail is to notice. | a whisper of a detail | you notice it the second time | a sign in huge letters |
+| Shaky hands / Steady hands | clear | How steady the hands are. | hands that spill the coffee | a careful pour | hands that do not shake |
+| Likely / Unlikely | clear | Probability. | almost no chance | a toss-up | almost sure |
+| Crisp shirt / Threadbare shirt | clear | How worn clothing is. | a shirt with holes | a shirt worn for a season | a crisp new shirt |
+| Often / Rarely | clear | Frequency. | once a year | sometimes | most days |
+| City / Country | clear | Urban or rural. | a farm | a suburb | downtown |
+| North / South | clear | North against south. | Louisiana | Kansas | Minnesota |
+| Soft light / Harsh glare | clear | Quality of light, not the amount. | a bare bulb in your eyes | a desk lamp | light through a curtain |
+| Up / Down | clear | Vertical direction. | downhill | level ground | uphill |
+| Front / Back | clear | Position in a line or a room. | the back row | halfway along the row | the front row |
+| Start / Finish | clear | Progress through a task. | not begun | halfway through a puzzle | the last piece |
+| Drizzle / Downpour | clear | How hard it is raining. | a mist | a steady rain | a downpour |
+| Comedy / Tragedy | clear | Comic or tragic tone. | a funeral scene | a bittersweet movie | a farce |
+| Fiction / Nonfiction | clear | How invented a story is. | a history book | a memoir with invented scenes | a fantasy novel |
+| Love / Hate | clear | Affection against dislike. | cannot stand them | likes them | loves them |
+| Best friend / Worst enemy | clear | Where someone sits in your life. | a person who works against you | someone you are civil with | the person you call first |
+| Together / Alone | clear | Company. | by yourself | with one person | a full table |
+| Many / Few | clear | How many. | two | a handful | a crowd of them |
+| High pitch / Low pitch | clear | Pitch of a sound. | a bass note | a speaking voice | a whistle |
+| Quick errand / All-day chore | clear | How long a task takes. | mailing a letter | an hour of work | painting a room |
+| Deep / Shallow | clear | Physical depth. | a puddle | knee-deep water | over your head |
+| Thick / Thin | clear | Thickness. | a sheet of paper | a magazine | a dictionary |
+| Beginner / Expert | clear | Skill. | a first lesson | competent | the person others ask |
+| Dabbled / Obsessed | clear | How consuming an interest is. | tried it once | a weekend hobby | you think about it daily |
+| Quick glance / Long stare | clear | How long a look lasts. | a glance | a normal look | a stare |
+| Followed the recipe / Improvised dinner | clear | How closely you follow instructions. | dinner with no recipe | you change one step | you follow every step |
+| Shy / Outgoing | clear | Social comfort. | hides at a party | talks once warmed up | introduces themself to the room |
+| Takes charge / Hangs back | clear | Who runs a task. Not the same as shy or outgoing. | waits to be asked | shares the lead | assigns the jobs |
+| Work / Play | clear | How much an activity feels like work. | a game | a hobby that sometimes pays | a shift you count down |
+| Weekday / Weekend | clear | Where a day sits in the week. | Tuesday | Friday afternoon | Sunday |
+| Planned / Spontaneous | clear | How planned something is. | decided on the spot | a loose plan | a written itinerary |
+| Patient / Impatient | clear | Patience. | taps the table immediately | fidgets a little | waits without complaint |
+| Humble / Arrogant | clear | Humility. | brags | confident without bragging | gives the credit away |
+| Optimistic / Pessimistic | clear | Outlook. | expects the worst | guarded hope | expects it to work out |
+| Baggy clothes / Skinny fit | clear | How tight clothes fit. Not the same as formal or casual. | skin-tight | a regular fit | swimming in the fabric |
+| Overrated / Underrated | clear | Reputation against reality. | better than people say | rated about right | hyped past what it is |
+| Underpaid / Overpaid | clear | Whether the pay matches the work. | paid too little | paid fairly | paid more than the work |
+| Artsy film / Crowd pleaser | clear | Taste of a movie, not whether it is good. | a crowd-pleasing sequel | a smart popular movie | an experimental film |
+| Easy to spell / Hard to spell | clear | Spelling difficulty, not general difficulty. | cat | restaurant | a name you have to check |
+| Hard to find / Easy to find | clear | How findable something is. | in the first drawer | you look in two places | you search the whole house |
+| Blank page / Covered in notes | clear | How written-in a page is. | an empty page | a few lines | a page with no space left |
+| Underdog / Favorite | clear | Who is expected to win. | the favorite | a toss-up | the long shot |
+| On purpose / By accident | clear | How intentional an act is. | you dropped it | a habit you did not plan | you meant to do it |
+| Rough draft / Final draft | clear | How finished a piece of writing is. The only pair on this line. | notes on a napkin | a revised draft | the version you send |
+| Day / Night | clear | Time of day. | midnight | dusk | noon |
+| Current / Dated | clear | How current a style is. | a decade out of date | a few years old | what people wear now |
+| Top / Bottom | clear | Position in a stack. | the bottom shelf | a shelf between the two | the top shelf |
+| New / Used | clear | Whether you are the first owner. | from a thrift store | refurbished | still in the box |
+| Crunchy / Soggy | clear | Crunch against sogginess. | cereal left in milk | chewy | a fresh chip |
+| Bland / Flavorful | clear | How much flavor food has. | plain rice | lightly seasoned soup | a bold curry |
+| Handmade / Factory made | clear | How an object was made. | a factory mug | a small workshop | made by hand |
+| Free / Paid | clear | Whether you pay. | a ticket | pay what you can | no charge |
+| Luxury / Basic | clear | How deluxe a product is. | the basic model | a mid-range model | the luxury model |
+| Traditional / Modern | clear | Tradition against a new form. | a glass tower | an old house with a new kitchen | a ceremony done the old way |
+| Timeless / Flashy | clear | How showy a look is. | sequins | a classic cut with one bright detail | a look that never dates |
+| Matte finish / High gloss | clear | Shine. | a glossy counter | a soft sheen | a matte wall |
+| Idle curiosity / Burning question | clear | How strong the curiosity is. | you might look it up later | you look it up today | you cannot let it go |
+| Stuck / Sorted | clear | How stuck a problem is. | no idea what to do | you have a lead | it is handled |
+| Faint scent / Strong smell | clear | How strong a smell is. | you have to lean in | a normal soap | a cologne that fills the room |
+| Past / Future | clear | Time relative to now. | last year | today | next year |
+| Block party / Worldwide broadcast | clear | How big an audience is. The only pair on this line. | a few neighbors | a city festival | a broadcast the world can watch |
+| Muted colors / Vivid colors | clear | Color intensity. Not how bright the room is. | a gray photo | a normal snapshot | a vivid poster |
+| All / None | clear | How much of a set you have. | none of them | some of them | all of them |
+| Top marks / Poor marks | clear | Grades. | a failing grade | a C | the top grade |
+| By the book / Makes own rules | clear | How closely someone follows rules. | ignores the rules | bends one rule | follows the rulebook |
+| Pictured it / Lived it | clear | Imagined or actually done. | a daydream | a vivid memory | you were there |
+| Hovering / Hands-off | clear | How closely a boss watches. Replaces a pair that used the word left. | a check every hour | a weekly check-in | you hear from them once a quarter |
+| Drip / Gush | clear | How fast water comes from a source. Not rain and not the ocean. | a leaky faucet | a kitchen tap | a fire hose |
+| Frowned on / Strictly banned | clear | How tolerated something is. | people glare | tolerated | banned |
+| Original / Copy | clear | Original against a reproduction. | a photocopy | a print of a painting | the original painting |
+| Literal reading / Wild reading | clear | How freely a text is read. | what the words say | a fair inference | a reading the text will not support |
+| Proven / Rumored | clear | How confirmed a claim is. | a rumor | one solid source | documented |
+| Wanted / Unwanted | clear | How wanted something is. | you would return it | you are unsure | you hoped for it |
+| Loose thread / Tight knot | clear | How tangled something is. | a loose thread | a neat stitch | a knot you cannot undo |
+| Worth keeping / Worth tossing | clear | Whether to keep an object. | straight to the trash | the donate pile | you would miss it |
+| Expected / Surprise | clear | How surprising an event is. | you knew it was coming | a small surprise you half expected | you had no idea |
+| Decaf / Double espresso | clear | Caffeine. Not the same as awake or asleep. | decaf | a regular coffee | a double espresso |
+| Eggshell / Cast iron | clear | How easily something breaks. | cast iron | a ceramic mug | an eggshell |
+| Morning person / Night owl | clear | When a person is alert. Not the same as day and night. | useless before noon | fine either way | up and sharp at dawn |
+| Fully remote / Always on site | clear | How often the work is in person. | in the office every day | a hybrid week | never goes in |
+| Barefoot / Bundled up | clear | How much clothing the weather calls for. | shorts and bare feet | a light jacket | coat, hat, and scarf |
+| Ashamed / Proud | clear | Shame against pride. | will not meet your eye | fine with it | pleased to show it |
+| Welcomed / Shut out | clear | Inclusion. Not the same as kind or mean. | the door is closed to you | a polite nod | they saved you a seat |
+| Tiny scratch / Deep wound | clear | How bad an injury is. | a scratch | a bruise | a cut that needs stitches |
+| Settled / Restless | clear | How settled a person feels. | cannot sit still | content but not rooted | unpacked and at home |
+| Gentle slope / Steep hill | clear | Incline. | flat | a ramp | a hill you feel in your legs |
+| Tight budget / Money to burn | clear | How freely money is spent. Not the same as rich or poor. | you check the price twice | normal spending | price is not a question |
+| Headwind / Tailwind | clear | Whether the wind helps. | wind in your face | still air | wind at your back |
+| Visible / Invisible | clear | How seeable something is. | you cannot see it | hard to spot in the shade | you cannot miss it |
+| Ordinary / Special | clear | How special an occasion feels. | an ordinary Tuesday | a low-key birthday | a once-in-a-year event |
+| Normal / Weird | clear | How strange something is. | what everyone does | a quirky habit | nobody does this |
+| Sincere / Sarcastic | clear | Whether the words mean what they say. | the opposite of the words | dry but sincere | they mean it |
+| Interstate / Neighborhood lane | clear | Size of a road, without the word side. | a lane past houses | a state highway | an interstate |
+| Paved road / Dirt track | clear | Road surface. Not the same as how steep the road is. | a dirt track | gravel | fresh pavement |
+| Patched it up / Tore it down | clear | Repair against demolition. | torn down | a small repair | rebuilt |
+| Remember / Forget | clear | Memory. | gone | fuzzy | you can retell it |
+| Agree / Disagree | clear | Agreement. | you reject it | you see the point and still differ | you agree |
+| Believe / Doubt | clear | Belief in a claim. | you doubt it | you lean toward it | you are convinced |
+| Peace / War | clear | Conflict between groups. | active fighting | a tense ceasefire | peace |
+| Cool breeze / Stuffy room | clear | How fresh the air in a room feels. | a closed stuffy room | a fan | a cool breeze through the window |
+| Unread book / Dog-eared favorite | clear | How used a book is. | still on the shelf unread | you started it | the pages are soft from rereading |
+| Kiddie pool / Open ocean | clear | How wild the water is. | a kiddie pool | a lake | the open ocean |
+| Narrow lead / Comfortable lead | clear | How safe a lead is. | one point ahead | a small cushion | the result is not in doubt |
+| Abundant / Scarce | clear | How available something is. The only pair on this line. | the last one | a normal stock | shelves of them |
+| Routine meal / Different every day | clear | How much the meals vary. | the same lunch daily | a weekly rotation | never the same meal |
+| Background extra / Lead role | clear | How central a person is in one performance. | in the background | a supporting part | the lead |
+| Eager / Reluctant | clear | Willingness. | dragging their feet | willing if asked | they volunteer |
+| Tickle / Throbbing pain | clear | How strong a sensation is. Not the same as how bad a wound is. | a tickle | a sore muscle | a throbbing toothache |
+| Lively / Worn out | clear | Energy while awake. | ready for a nap | a normal afternoon | bouncing |
+| Briny / Sugary | clear | Salt against sugar. | candy | a salted caramel | olives |
+| Straight / Curved | clear | Shape of a line. | a hairpin | a gentle bend | a straight road |
+| Flexible / Stiff | clear | How much something bends. | a steel rod | a plastic ruler | a rubber hose |
+| Liquid / Solid | clear | State of matter. | ice | honey | water |
+| Round / Pointy | clear | Round against pointed. | a needle tip | an oval | a ball |
+| Prepared / Caught short | clear | How prepared you are. | missing the one thing you need | you have most of it | you packed for it |
+| Polite clap / Standing ovation | clear | How strong the applause is. | a polite clap | real applause | a standing ovation |
+| Urgent / Routine | clear | Urgency. | it can wait | it should happen this week | it has to happen now |
+| Sticky / Slippery | clear | Grip. | honey on your hands | a wooden spoon | a wet bar of soap |
+| Opaque / See-through | clear | Whether you can see through a material. | a brick | frosted glass | a clean window |
+| Sleeps through storms / Wakes at noise | clear | How easily a person wakes. | sleeps through a storm | wakes for the alarm | wakes at a floorboard |
+| Chatty / Tight-lipped | clear | How much someone talks. Not the same as shy or outgoing. | a monologue | a normal back and forth | answers in a few words |
+| Gullible / Skeptical | clear | How readily a person believes a story. | believes a chain message | checks one source | doubts the forecast |
+| Tender / Tough | clear | How tender food is. | a ripe peach | a firm apple | a cheap steak |
+| Unripe / Ripe | clear | Ripeness. | a green banana | a yellow banana | a spotted banana |
+| Saltwater / Fresh water | clear | Salt in the water, not sweetness. | the ocean | a brackish bay | a lake |
+| Still water / Choppy water | clear | Movement of a water surface. | a pond | a rippled lake | a choppy bay |
+| Loyal / Fickle | clear | How steady someone's loyalty is. | stands by you for years | drifts in and out | switches sides weekly |
+| Hears new ideas / Won't budge | clear | Openness to changing a view. | changes their mind | listens and stays put | will not hear it |
+| Practical / Dreamy | clear | Practical plans against daydreams. | a shopping list | a plan with one wish in it | a castle in the air |
+| Concrete / Abstract | clear | How graspable an idea is. | a hammer | a map | a poem about time |
+| Specific / Vague | clear | How specific the instructions are. | a street address | downtown | somewhere nice |
+| Direct / Roundabout | clear | How directly something is said. | says the thing | a short hint | hints for an hour |
+| Handwritten / Typed | clear | Pen against a keyboard. | a letter in pen | a printed card with a handwritten note | a plain email |
+| Full color / Black and white | clear | Whether color is present. | a black and white portrait | a faded photo | a color snapshot |
+| In focus / Blurry | clear | Focus of a photo. Not how sharp a knife is. | a blur | a slightly soft photo | a crisp photo |
+| Tight frame / Wide view | clear | How tight the framing is. | a freckle filling the frame | a portrait | a landscape |
+| Acoustic / Electric | clear | Amplification of an instrument. | a campfire guitar | an amplified folk set | a distorted guitar |
+| One guitar / Full orchestra | clear | Size of a musical ensemble. | one guitar | a quartet | an orchestra |
+| Homegrown / Store-bought | clear | Where produce came from. | a tomato from the yard | a farmers-market tomato | a supermarket tomato |
+| Mild cheddar / Aged cheddar | clear | Sharpness of cheese. Not chili heat and not a knife. | mild cheddar | medium cheddar | a long-aged cheddar |
+| Drought / Flood | clear | A season of water, not one rainstorm. | a cracked field | a normal rainy year | a flooded street |
+| Humid / Bone-dry | clear | Moisture in the air. | a steamy kitchen | a normal afternoon | desert air |
+| Soft breeze / Gale | clear | How hard the wind blows. Not whether it helps you. | a leaf barely moving | a kite wind | a gale |
+| Cloudy / Blue sky | clear | Cloud cover. | a gray lid | broken clouds | blue sky |
+| Foggy / Clear view | clear | How far you can see outdoors. | fog | a haze | a sharp horizon |
+| Muffled room / Echoey room | clear | How much a room echoes. | a closet full of coats | a bedroom | a tile bathroom |
+| Flat voice / Singsong | clear | Melody in a speaking voice. | a flat reading | everyday speech | a singsong voice |
+| Mumbled / Clearly spoken | clear | How clear the words are. | mushy words | everyday speech | a newscaster |
+| Thick accent / Faint accent | clear | How strong an accent is. | hard to follow | noticeable | barely there |
+| Textbook English / Street slang | clear | Register of the language. Not a dress code. | a manual | a newspaper | street slang |
+| Epic tale / One-liner | clear | How long a story runs. | a plot that takes an hour to tell | a short anecdote | a one-liner |
+| Cozy story / Scary story | clear | Comfort against fright in a story. | a bedtime story | a mystery | a horror story |
+| Brutal film / Gentle film | clear | How violent a film is. | a war film | a drama with one fight | a film with no violence |
+| Romantic / Platonic | clear | Romantic love against friendship. | a date | a close friendship | coworkers who share lunch |
+| Competitive / Cooperative | clear | Competition against cooperation. | a race | a game where you can trade | painting a mural together |
+| Early rehearsal / Opening night | clear | How ready a show is. | a table read | a dress rehearsal | opening night |
+| Live show / Studio recording | clear | Live against recorded. | a concert in the room | a live album | a studio album |
+| Jam session / Scripted play | clear | Improvisation against a script. | a jam | a set with a loose list | a scripted play |
+| Abstract painting / Photorealistic | clear | How realistic a picture is. | a field of color | a loose portrait | a photograph |
+| Toy car / Real car | clear | Scale against the real object. A toy car is not merely small. | a toy car | a go-kart | a sedan |
+| Sparse room / Ornate room | clear | How much decoration a room has. | one chair | a normal living room | a gilded room |
+| Symmetrical / Lopsided | clear | Balance of a shape. | a stack about to fall | a slight lean | a balanced stack |
+| Stable / Wobbly | clear | How stable an object is. | a stool on ice | a chair that rocks a little | a sturdy table |
+| Mattress / Bare concrete | clear | How hard a landing is. | a mattress | a wood floor | bare concrete |
+| Boomy bass / Tinny speaker | clear | Bass against tinny sound. Not the pitch of a note. | a subwoofer | a normal speaker | a phone speaker |
+| Surround sound / One speaker | clear | How many directions the sound comes from. | speakers around the room | two speakers | one small speaker |
+| Veteran / New arrival | clear | Time in a place. A newcomer can still be skilled. | years on the job | a few months in | the first day |
+| Neighborhood spot / Tourist trap | clear | Who a place is for. | a diner the regulars use | a place locals and visitors share | a trap locals avoid |
+| Walkable / Drive only | clear | Whether you need a car. A nearby store can still require one. | a corner store | a shop a few blocks away | a store past the highway |
+| Flat fare / Running meter | clear | Whether the price is fixed. | a bus ride | a short taxi trip | a taxi stuck in traffic |
+| Nonstop / Three stops | clear | How many stops a trip has. | a nonstop flight | one connection | three stops |
+| Repairable / Disposable | clear | Whether a thing can be fixed. | a boot you can resole | a phone with a swappable battery | a disposable camera |
+| Under warranty / Sold as is | clear | Whether a seller will repair it. | a new appliance | a refurbished one | a yard-sale gadget sold as is |
+| Treasured gift / Passed along | clear | What happens to a gift. | you keep it out | you might pass it on | you pass it on |
+| Potluck / Catered | clear | Who provides the spread. | everyone brings a dish | pizza plus a salad someone made | a catered dinner |
+| Pale toast / Burnt toast | clear | Browning. Not the same as raw or cooked. | pale bread | golden toast | burnt toast |
+| Fizzy / Flat | clear | Carbonation. | a soda just opened | a soda open for an hour | a flat soda |
+| Silky sauce / Chunky sauce | clear | Texture of a sauce. | a smooth gravy | a sauce with a few bits | a chunky stew |
+| Filling / Still hungry | clear | How filling a meal is. | a pasta bowl | a normal lunch | a few crackers |
+| Balanced plate / Only fries | clear | Variety on the plate. A healthy meal can still be one note. | protein, vegetables, and starch | a sandwich and chips | a plate of only fries |
+| Smoky / Clean taste | clear | Smoke in the flavor. | a burnt marshmallow | grilled corn | a cucumber |
+| Floral / Earthy | clear | A flavor or scent family. | a rose | chamomile | a mushroom |
+| Greasy / Dry-cooked | clear | How much oil is in the cooking. | a diner burger | a light saute | grilled chicken with no oil |
+| Pickled / Garden fresh | clear | Preserved against just picked. | a dill pickle | a cucumber with salt | a cucumber off the vine |
+| Molten / Brittle | clear | How set a sweet is. | a lava cake | a chewy brownie | peanut brittle |
+| Family style / Individual plates | clear | How food is served. | one shared platter | a platter plus your own plate | individual plates |
+| Expressive / Poker face | clear | How much feeling shows on a face. | laughs and cries openly | smiles but holds back | a poker face |
+| Takes it hard / Shrugs it off | clear | How hard a remark lands. | an insult ruins the afternoon | they notice the joke | it rolls off |
+| Mesh shirt / Rubber raincoat | clear | How much a fabric breathes. | a mesh shirt | a cotton tee | a rubber raincoat |
+| Waterproof / Soaks through | clear | Whether water gets through. | a raincoat | a denim jacket | a paper bag in the rain |
+| Hand-cranked / Fully automatic | clear | How automatic a machine is. | a hand-crank can opener | a dishwasher you start | a faucet that turns on by itself |
+| Lullaby / Marching band | clear | Gentleness of music against force. | a lullaby | a folk song | a marching band |
+| Dry humor / Slapstick | clear | Style of a joke. | a deadpan line | a witty joke | a pratfall |
+| Pampered pet / Working animal | clear | A pet's life against a working animal. | a lap dog | a family dog that also hikes | a herding dog |
+| Limited edition / Paperback reprint | clear | How limited a printing is. | a numbered edition | a later hardcover | a paperback reprint |
+
+The list itself is `scripts/data/family_pairs.txt`.
+
 # Reviewer pass
 
 Every family pair and every spicy pair was read again. A pair stays only if a clue can land on the left, in the middle, or on the right, and no other pair is that same line.

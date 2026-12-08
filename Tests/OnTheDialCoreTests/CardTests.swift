@@ -52,9 +52,9 @@ final class CardTests: XCTestCase {
         let spicy = try BundledCards.spicy()
         print("FAMILY_COUNT \(family.count)")
         print("SPICY_COUNT \(spicy.count)")
-        try CardValidation.validate(family, minimumCount: 186, maximumWords: 3)
+        try CardValidation.validate(family, minimumCount: 264, maximumWords: 3)
         try CardValidation.validate(spicy, minimumCount: 122, enforceFirstWordCap: true)
-        try CardValidation.validate(family + spicy, minimumCount: 308)
+        try CardValidation.validate(family + spicy, minimumCount: 386)
         for card in family {
             XCTAssertLessThanOrEqual(CardValidation.words(card.left).count, 3, card.left)
             XCTAssertLessThanOrEqual(CardValidation.words(card.right).count, 3, card.right)

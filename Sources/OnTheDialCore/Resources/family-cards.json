@@ -653,8 +653,8 @@
     },
     {
       "id": "f0131",
-      "left": "Underseasoned",
-      "right": "Oversalted"
+      "left": "Muted colors",
+      "right": "Vivid colors"
     },
     {
       "id": "f0132",
@@ -678,13 +678,13 @@
     },
     {
       "id": "f0136",
-      "left": "Micromanaged",
-      "right": "Left alone"
+      "left": "Hovering",
+      "right": "Hands-off"
     },
     {
       "id": "f0137",
-      "left": "One listener",
-      "right": "Packed stadium"
+      "left": "Drip",
+      "right": "Gush"
     },
     {
       "id": "f0138",
@@ -728,8 +728,8 @@
     },
     {
       "id": "f0146",
-      "left": "Low risk",
-      "right": "High risk"
+      "left": "Decaf",
+      "right": "Double espresso"
     },
     {
       "id": "f0147",
@@ -808,8 +808,8 @@
     },
     {
       "id": "f0162",
-      "left": "Main road",
-      "right": "Side street"
+      "left": "Interstate",
+      "right": "Neighborhood lane"
     },
     {
       "id": "f0163",
@@ -930,6 +930,396 @@
       "id": "f0186",
       "left": "Urgent",
       "right": "Routine"
+    },
+    {
+      "id": "f0187",
+      "left": "Sticky",
+      "right": "Slippery"
+    },
+    {
+      "id": "f0188",
+      "left": "Opaque",
+      "right": "See-through"
+    },
+    {
+      "id": "f0189",
+      "left": "Sleeps through storms",
+      "right": "Wakes at noise"
+    },
+    {
+      "id": "f0190",
+      "left": "Chatty",
+      "right": "Tight-lipped"
+    },
+    {
+      "id": "f0191",
+      "left": "Gullible",
+      "right": "Skeptical"
+    },
+    {
+      "id": "f0192",
+      "left": "Tender",
+      "right": "Tough"
+    },
+    {
+      "id": "f0193",
+      "left": "Unripe",
+      "right": "Ripe"
+    },
+    {
+      "id": "f0194",
+      "left": "Saltwater",
+      "right": "Fresh water"
+    },
+    {
+      "id": "f0195",
+      "left": "Still water",
+      "right": "Choppy water"
+    },
+    {
+      "id": "f0196",
+      "left": "Loyal",
+      "right": "Fickle"
+    },
+    {
+      "id": "f0197",
+      "left": "Hears new ideas",
+      "right": "Won't budge"
+    },
+    {
+      "id": "f0198",
+      "left": "Practical",
+      "right": "Dreamy"
+    },
+    {
+      "id": "f0199",
+      "left": "Concrete",
+      "right": "Abstract"
+    },
+    {
+      "id": "f0200",
+      "left": "Specific",
+      "right": "Vague"
+    },
+    {
+      "id": "f0201",
+      "left": "Direct",
+      "right": "Roundabout"
+    },
+    {
+      "id": "f0202",
+      "left": "Handwritten",
+      "right": "Typed"
+    },
+    {
+      "id": "f0203",
+      "left": "Full color",
+      "right": "Black and white"
+    },
+    {
+      "id": "f0204",
+      "left": "In focus",
+      "right": "Blurry"
+    },
+    {
+      "id": "f0205",
+      "left": "Tight frame",
+      "right": "Wide view"
+    },
+    {
+      "id": "f0206",
+      "left": "Acoustic",
+      "right": "Electric"
+    },
+    {
+      "id": "f0207",
+      "left": "One guitar",
+      "right": "Full orchestra"
+    },
+    {
+      "id": "f0208",
+      "left": "Homegrown",
+      "right": "Store-bought"
+    },
+    {
+      "id": "f0209",
+      "left": "Mild cheddar",
+      "right": "Aged cheddar"
+    },
+    {
+      "id": "f0210",
+      "left": "Drought",
+      "right": "Flood"
+    },
+    {
+      "id": "f0211",
+      "left": "Humid",
+      "right": "Bone-dry"
+    },
+    {
+      "id": "f0212",
+      "left": "Soft breeze",
+      "right": "Gale"
+    },
+    {
+      "id": "f0213",
+      "left": "Cloudy",
+      "right": "Blue sky"
+    },
+    {
+      "id": "f0214",
+      "left": "Foggy",
+      "right": "Clear view"
+    },
+    {
+      "id": "f0215",
+      "left": "Muffled room",
+      "right": "Echoey room"
+    },
+    {
+      "id": "f0216",
+      "left": "Flat voice",
+      "right": "Singsong"
+    },
+    {
+      "id": "f0217",
+      "left": "Mumbled",
+      "right": "Clearly spoken"
+    },
+    {
+      "id": "f0218",
+      "left": "Thick accent",
+      "right": "Faint accent"
+    },
+    {
+      "id": "f0219",
+      "left": "Textbook English",
+      "right": "Street slang"
+    },
+    {
+      "id": "f0220",
+      "left": "Epic tale",
+      "right": "One-liner"
+    },
+    {
+      "id": "f0221",
+      "left": "Cozy story",
+      "right": "Scary story"
+    },
+    {
+      "id": "f0222",
+      "left": "Brutal film",
+      "right": "Gentle film"
+    },
+    {
+      "id": "f0223",
+      "left": "Romantic",
+      "right": "Platonic"
+    },
+    {
+      "id": "f0224",
+      "left": "Competitive",
+      "right": "Cooperative"
+    },
+    {
+      "id": "f0225",
+      "left": "Early rehearsal",
+      "right": "Opening night"
+    },
+    {
+      "id": "f0226",
+      "left": "Live show",
+      "right": "Studio recording"
+    },
+    {
+      "id": "f0227",
+      "left": "Jam session",
+      "right": "Scripted play"
+    },
+    {
+      "id": "f0228",
+      "left": "Abstract painting",
+      "right": "Photorealistic"
+    },
+    {
+      "id": "f0229",
+      "left": "Toy car",
+      "right": "Real car"
+    },
+    {
+      "id": "f0230",
+      "left": "Sparse room",
+      "right": "Ornate room"
+    },
+    {
+      "id": "f0231",
+      "left": "Symmetrical",
+      "right": "Lopsided"
+    },
+    {
+      "id": "f0232",
+      "left": "Stable",
+      "right": "Wobbly"
+    },
+    {
+      "id": "f0233",
+      "left": "Mattress",
+      "right": "Bare concrete"
+    },
+    {
+      "id": "f0234",
+      "left": "Boomy bass",
+      "right": "Tinny speaker"
+    },
+    {
+      "id": "f0235",
+      "left": "Surround sound",
+      "right": "One speaker"
+    },
+    {
+      "id": "f0236",
+      "left": "Veteran",
+      "right": "New arrival"
+    },
+    {
+      "id": "f0237",
+      "left": "Neighborhood spot",
+      "right": "Tourist trap"
+    },
+    {
+      "id": "f0238",
+      "left": "Walkable",
+      "right": "Drive only"
+    },
+    {
+      "id": "f0239",
+      "left": "Flat fare",
+      "right": "Running meter"
+    },
+    {
+      "id": "f0240",
+      "left": "Nonstop",
+      "right": "Three stops"
+    },
+    {
+      "id": "f0241",
+      "left": "Repairable",
+      "right": "Disposable"
+    },
+    {
+      "id": "f0242",
+      "left": "Under warranty",
+      "right": "Sold as is"
+    },
+    {
+      "id": "f0243",
+      "left": "Treasured gift",
+      "right": "Passed along"
+    },
+    {
+      "id": "f0244",
+      "left": "Potluck",
+      "right": "Catered"
+    },
+    {
+      "id": "f0245",
+      "left": "Pale toast",
+      "right": "Burnt toast"
+    },
+    {
+      "id": "f0246",
+      "left": "Fizzy",
+      "right": "Flat"
+    },
+    {
+      "id": "f0247",
+      "left": "Silky sauce",
+      "right": "Chunky sauce"
+    },
+    {
+      "id": "f0248",
+      "left": "Filling",
+      "right": "Still hungry"
+    },
+    {
+      "id": "f0249",
+      "left": "Balanced plate",
+      "right": "Only fries"
+    },
+    {
+      "id": "f0250",
+      "left": "Smoky",
+      "right": "Clean taste"
+    },
+    {
+      "id": "f0251",
+      "left": "Floral",
+      "right": "Earthy"
+    },
+    {
+      "id": "f0252",
+      "left": "Greasy",
+      "right": "Dry-cooked"
+    },
+    {
+      "id": "f0253",
+      "left": "Pickled",
+      "right": "Garden fresh"
+    },
+    {
+      "id": "f0254",
+      "left": "Molten",
+      "right": "Brittle"
+    },
+    {
+      "id": "f0255",
+      "left": "Family style",
+      "right": "Individual plates"
+    },
+    {
+      "id": "f0256",
+      "left": "Expressive",
+      "right": "Poker face"
+    },
+    {
+      "id": "f0257",
+      "left": "Takes it hard",
+      "right": "Shrugs it off"
+    },
+    {
+      "id": "f0258",
+      "left": "Mesh shirt",
+      "right": "Rubber raincoat"
+    },
+    {
+      "id": "f0259",
+      "left": "Waterproof",
+      "right": "Soaks through"
+    },
+    {
+      "id": "f0260",
+      "left": "Hand-cranked",
+      "right": "Fully automatic"
+    },
+    {
+      "id": "f0261",
+      "left": "Lullaby",
+      "right": "Marching band"
+    },
+    {
+      "id": "f0262",
+      "left": "Dry humor",
+      "right": "Slapstick"
+    },
+    {
+      "id": "f0263",
+      "left": "Pampered pet",
+      "right": "Working animal"
+    },
+    {
+      "id": "f0264",
+      "left": "Limited edition",
+      "right": "Paperback reprint"
     }
   ]
 }

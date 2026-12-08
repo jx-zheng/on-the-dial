@@ -43,7 +43,7 @@
 ## Features
 
 - Pass-and-play for two named teams on one Mac.
-- 186 family pairs. The spicy pack adds 122 and stays off until you turn it on before the match.
+- 264 family pairs. The spicy pack adds 122 and stays off until you turn it on before the match.
 - The clue giver can skip a topic only while it is showing. Two skips each turn. A skipped card does not come back in this match.
 - The needle coasts after you let go, then settles on a degree.
 - A needle on the line between two bands scores the higher band. A miss scores 0.

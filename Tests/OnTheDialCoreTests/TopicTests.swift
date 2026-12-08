@@ -4,8 +4,8 @@ import XCTest
 final class TopicTests: XCTestCase {
     func testBundledTopicsArePlainPairs() throws {
         let cards = try BundledCards.family()
-        XCTAssertGreaterThanOrEqual(cards.count, 186)
-        XCTAssertEqual(TopicLint.problems(in: cards), [])
+        XCTAssertGreaterThanOrEqual(cards.count, 264)
+        XCTAssertEqual(TopicLint.problems(in: cards, enforceNeedleWords: true), [])
     }
 
     func testTopicLintCatchesBadPairs() throws {
@@ -45,6 +45,9 @@ final class TopicTests: XCTestCase {
         ]
         XCTAssertFalse(TopicLint.problems(in: sameCluster).isEmpty)
 
+        let needleWord = [SpectrumCard(id: "n", left: "Main road", right: "Side street")]
+        XCTAssertFalse(TopicLint.problems(in: needleWord, enforceNeedleWords: true).isEmpty)
+
         let spicy = try BundledCards.spicy()
         XCTAssertEqual(TopicLint.problems(in: spicy), [])
     }
@@ -64,7 +67,7 @@ final class TopicTests: XCTestCase {
 }
 
 enum TopicLint {
-    static func problems(in cards: [SpectrumCard]) -> [String] {
+    static func problems(in cards: [SpectrumCard], enforceNeedleWords: Bool = false) -> [String] {
         var found: [String] = []
         var keys = Set<String>()
         var completeSides: [String: String] = [:]
@@ -88,6 +91,11 @@ enum TopicLint {
                 let normalized = CardValidation.normalize(side)
                 if bannedCompleteSides.contains(normalized) {
                     found.append("banned side \(side)")
+                }
+                if enforceNeedleWords {
+                    for word in CardValidation.words(side) where needleClashWords.contains(word) {
+                        found.append("needle word \(word) in \(side)")
+                    }
                 }
                 if let previous = completeSides[normalized] {
                     found.append("side \(side) repeats \(previous)")
@@ -131,6 +139,12 @@ enum TopicLint {
         "cause", "effect", "input", "output", "supply", "demand", "guest", "host", "buyer", "seller",
         "more", "less", "first", "last", "first try", "last try", "sure thing", "coin flip",
         "win", "lose", "finished", "unfinished"
+    ]
+
+    /// Words that clash with calling a side of the needle.
+    static let needleClashWords: Set<String> = [
+        "left", "right", "center", "centre", "central", "middle", "needle",
+        "side", "sides", "target", "aside", "sideways"
     ]
 
     /// Synonym clusters. A deck may use each cluster once.

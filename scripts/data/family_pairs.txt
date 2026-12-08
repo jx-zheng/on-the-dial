@@ -128,13 +128,13 @@ Stuck | Sorted
 Faint scent | Strong smell
 Past | Future
 Block party | Worldwide broadcast
-Underseasoned | Oversalted
+Muted colors | Vivid colors
 All | None
 Top marks | Poor marks
 By the book | Makes own rules
 Pictured it | Lived it
-Micromanaged | Left alone
-One listener | Packed stadium
+Hovering | Hands-off
+Drip | Gush
 Frowned on | Strictly banned
 Original | Copy
 Literal reading | Wild reading
@@ -143,7 +143,7 @@ Wanted | Unwanted
 Loose thread | Tight knot
 Worth keeping | Worth tossing
 Expected | Surprise
-Low risk | High risk
+Decaf | Double espresso
 Eggshell | Cast iron
 Morning person | Night owl
 Fully remote | Always on site
@@ -159,7 +159,7 @@ Visible | Invisible
 Ordinary | Special
 Normal | Weird
 Sincere | Sarcastic
-Main road | Side street
+Interstate | Neighborhood lane
 Paved road | Dirt track
 Patched it up | Tore it down
 Remember | Forget
@@ -184,3 +184,81 @@ Round | Pointy
 Prepared | Caught short
 Polite clap | Standing ovation
 Urgent | Routine
+Sticky | Slippery
+Opaque | See-through
+Sleeps through storms | Wakes at noise
+Chatty | Tight-lipped
+Gullible | Skeptical
+Tender | Tough
+Unripe | Ripe
+Saltwater | Fresh water
+Still water | Choppy water
+Loyal | Fickle
+Hears new ideas | Won't budge
+Practical | Dreamy
+Concrete | Abstract
+Specific | Vague
+Direct | Roundabout
+Handwritten | Typed
+Full color | Black and white
+In focus | Blurry
+Tight frame | Wide view
+Acoustic | Electric
+One guitar | Full orchestra
+Homegrown | Store-bought
+Mild cheddar | Aged cheddar
+Drought | Flood
+Humid | Bone-dry
+Soft breeze | Gale
+Cloudy | Blue sky
+Foggy | Clear view
+Muffled room | Echoey room
+Flat voice | Singsong
+Mumbled | Clearly spoken
+Thick accent | Faint accent
+Textbook English | Street slang
+Epic tale | One-liner
+Cozy story | Scary story
+Brutal film | Gentle film
+Romantic | Platonic
+Competitive | Cooperative
+Early rehearsal | Opening night
+Live show | Studio recording
+Jam session | Scripted play
+Abstract painting | Photorealistic
+Toy car | Real car
+Sparse room | Ornate room
+Symmetrical | Lopsided
+Stable | Wobbly
+Mattress | Bare concrete
+Boomy bass | Tinny speaker
+Surround sound | One speaker
+Veteran | New arrival
+Neighborhood spot | Tourist trap
+Walkable | Drive only
+Flat fare | Running meter
+Nonstop | Three stops
+Repairable | Disposable
+Under warranty | Sold as is
+Treasured gift | Passed along
+Potluck | Catered
+Pale toast | Burnt toast
+Fizzy | Flat
+Silky sauce | Chunky sauce
+Filling | Still hungry
+Balanced plate | Only fries
+Smoky | Clean taste
+Floral | Earthy
+Greasy | Dry-cooked
+Pickled | Garden fresh
+Molten | Brittle
+Family style | Individual plates
+Expressive | Poker face
+Takes it hard | Shrugs it off
+Mesh shirt | Rubber raincoat
+Waterproof | Soaks through
+Hand-cranked | Fully automatic
+Lullaby | Marching band
+Dry humor | Slapstick
+Pampered pet | Working animal
+Limited edition | Paperback reprint
