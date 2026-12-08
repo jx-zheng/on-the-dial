@@ -1,83 +1,105 @@
-# On the Dial
+<p align="center">
+  <img src="docs/icon-candidates/paper/icon-256.png" width="128" alt="On the Dial">
+</p>
 
-A local pass-and-play spectrum game for one Mac. Two teams share the laptop.
+<h1 align="center">On the Dial</h1>
 
-There is no network. Accounts are not part of the app. Nothing is sent off the machine.
+<p align="center">Two teams share one Mac and place a clue on a hidden target.</p>
 
-The app targets macOS 14 and later on Apple Silicon. The rules engine is a plain Swift package, `OnTheDialCore`, and its tests run on Linux as well as on a Mac.
+<p align="center">
+  <img src="docs/screenshots/hero.png" width="720" alt="The dial after a score">
+</p>
 
-## Play
+## How to play
 
-1. Name the teams and choose who goes first. The team that goes second starts with 1 point.
-2. Everyone but the clue giver looks away. The clue giver peeks at the hidden fan, says one clue, and hides the target.
-3. The active team drags the needle. Let go and it coasts, then settles on a degree mark. Arrow keys nudge one degree; Shift-arrow jumps ten.
-4. The other team calls whether the center of the target is left or right of the needle.
-5. The shutter opens. The active team scores 4, 3, 2, or 0. A needle on the line between two bands scores the higher one. The other team scores 1 for a correct side call, unless the active team hit the 4.
-6. A 4 that still leaves that team strictly behind earns another turn immediately.
-7. First to the target (10 unless you change it) wins. If both teams land on the same score at or above the target, each team takes one sudden-death turn, side points included. The higher total wins. A remaining tie starts another pair of turns, and the team that did not open the previous pair opens the next one.
-8. Undo (⌘Z) steps back one moment. From the score it returns to the side call, then to the guess, with the needle restored and the target still hidden. Leaving the round spends that card.
+1. Everyone but the clue giver looks away. The clue giver peeks, says one everyday clue, and hides the target. Skip topic is on this screen only.
 
-The five-band fan sits inside the dial. Cards are original.
+<p align="center">
+  <img src="docs/screenshots/clue-light.png" width="360" alt="Clue, light">
+  <img src="docs/screenshots/clue-dark.png" width="360" alt="Clue, dark">
+</p>
 
-The Spicy pack is optional. It is edgier adult humor, and it stays non-explicit.
+2. The active team drags the needle. Let go and it coasts, then settles. Arrow keys nudge it.
 
-## Cards
+<p align="center">
+  <img src="docs/screenshots/guess-light.png" width="360" alt="Guess, light">
+  <img src="docs/screenshots/guess-dark.png" width="360" alt="Guess, dark">
+</p>
 
-| Pack | Count |
-| --- | ---: |
-| Family | 186 |
-| Spicy | 263 |
+3. The other team says whether the target is left or right of the needle. Left means toward the left word.
 
-Regenerate the bundled JSON with `python3 scripts/generate_cards.py`. Sounds are synthesized by `python3 scripts/generate_sounds.py`. The icon is drawn by `python3 scripts/generate_icon.py`. Nothing is downloaded.
+<p align="center">
+  <img src="docs/screenshots/call-light.png" width="360" alt="Side call, light">
+  <img src="docs/screenshots/call-dark.png" width="360" alt="Side call, dark">
+</p>
 
-The deck is shuffled once and then dealt without repeats. Order and position are stored in Application Support so the next launch continues the same deck. When the deck is spent it is shuffled again. Mute is stored in preferences.
+4. The target opens. The active team scores the band under the needle. The other team scores 1 for a correct side call, unless the guess hit the 4.
 
-## Build on a Mac
+<p align="center">
+  <img src="docs/screenshots/reveal-light.png" width="360" alt="Reveal, light">
+  <img src="docs/screenshots/reveal-dark.png" width="360" alt="Reveal, dark">
+</p>
+
+## Features
+
+- Pass-and-play for two named teams on one Mac.
+- 186 family pairs. The spicy pack adds 122 and stays off until you turn it on before the match.
+- The clue giver can skip a topic only while it is showing. Two skips each turn. A skipped card does not come back in this match.
+- The needle coasts after you let go, then settles on a degree.
+- A needle on the line between two bands scores the higher band. A miss scores 0.
+- Score a 4 and still trail, and you play again at once.
+- The second team starts at 1. First to the target wins. That target is 10 unless you change it before the first clue. A tie at the target is sudden death.
+- Undo steps back one moment, including from the score to the side call and from the side call to the guess.
+- Mute, a history of the rounds, and a how-to-play sheet.
+- Light and dark follow the Mac appearance.
+- The match is stored on this Mac and continues the next time you open the app.
+
+## Requirements
+
+macOS 14.0 or later.
+
+## Install
+
+From a fresh clone, on a Mac with Xcode and XcodeGen:
 
 ```bash
+brew install xcodegen
 scripts/build-release.sh dist
 open dist/OnTheDial.app
 ```
 
-The script generates the Xcode project with XcodeGen, builds Release, and ad-hoc signs the app. If the machine has exactly one Apple Development identity, the script re-signs with that identity's hash. No team id is written into the project.
+`scripts/build-release.sh` generates the Xcode project, builds Release, and ad-hoc signs the app. If the Mac has exactly one Apple Development identity, the script re-signs with that identity.
+
+Check the rules engine, then the app:
 
 ```bash
+swift test
 dist/OnTheDial.app/Contents/MacOS/OnTheDial --selftest
-dist/OnTheDial.app/Contents/MacOS/OnTheDial --snapshot /tmp/onthedial-snapshots
-swift test
 ```
 
-`--selftest` plays a scripted match through the rules engine and exits 0 or 1. `--snapshot` writes light and dark PNGs at 2x with ImageRenderer. The automated Mac run records real window screenshots and a gameplay video instead.
+`swift test` is what Linux CI runs. The Mac CI job runs `scripts/build-release.sh` and the self-test.
 
-Core tests on Linux:
+## Controls
 
-```bash
-swift test
-```
-
-## Shortcuts
-
-| Action | Shortcut |
+| Action | Keys |
 | --- | --- |
 | New game | ⌘N |
-| Show or hide the target | ⌘R |
-| Lock in | ⌘Return |
-| Nudge the needle | Left / Right arrow, Shift for a larger step |
-| Call left or right | Left / Right arrow, or L / R, during the side call |
 | Undo | ⌘Z |
+| Show or hide the target | ⌘R |
+| Skip topic | ⌘⇧S |
+| Lock in | ⌘Return |
+| Call left of the needle | ⌘⇧Left |
+| Call right of the needle | ⌘⇧Right |
 | Mute | ⌘M |
-| How to play | ⌘? |
-| Full screen | ⌃⌘F |
+| Enter full screen | ⌃⌘F |
+| How to play | ⌘⇧/ |
 
-## Performance
+During the guess, Left and Right arrow move the needle 1 degree. Shift-arrow moves it 10. During the side call, Left, Right, L, and R choose a side. Return and Space do the main action for the screen you are on: show or hide the target, lock in, or continue after the score.
 
-The needle's display link is created on release and invalidated when the needle settles. Nothing on screen uses a repeating timer or a timeline that stays active at rest. Sounds are short wav files, preloaded once. A normal match should stay well under 80 MB of resident memory, and an idle setup screen should sit near 0% CPU.
+## Privacy
 
-## Layout
+The app does not use the network and does not collect data. Release builds are sandboxed. Nothing about the match leaves the Mac.
 
-- `Sources/OnTheDialCore` — rules, scoring, deck, cards
-- `Tests/OnTheDialCoreTests` — rule and card tests
-- `App` — SwiftUI app
-- `UITests` — scripted match driven through the real window
-- `scripts/build-release.sh` — Release `.app`
-- `project.yml` — XcodeGen spec, bundle id `io.github.jx-zheng.onthedial`
+## License
+
+MIT. See [LICENSE](LICENSE).

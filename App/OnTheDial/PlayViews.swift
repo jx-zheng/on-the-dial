@@ -322,19 +322,26 @@ struct PlayView: View {
             }
         case .opponentCall:
             VStack(spacing: 10) {
-                Text("Is the center left or right?")
+                Text(SideCallCopy.headline)
                     .font(.system(.title2, design: .rounded).weight(.semibold))
-                Text("\(state.name(state.activeTeam.other)) decides. Left means toward \(round?.card.left ?? "the left").")
+                Text(SideCallCopy.subline(
+                    team: state.name(state.activeTeam.other),
+                    leftWord: round?.card.left ?? "the left"
+                ))
                     .foregroundStyle(.secondary)
                 HStack(spacing: 16) {
-                    Button("Left") { model.call(.left) }
+                    Button(SideCallCopy.leftButton) { model.call(.left) }
                         .buttonStyle(.bordered)
                         .controlSize(.large)
                         .accessibilityIdentifier("callLeft")
-                    Button("Right") { model.call(.right) }
+                        .accessibilityLabel(SideCallCopy.leftButton)
+                        .accessibilityHint(SideCallCopy.leftHint)
+                    Button(SideCallCopy.rightButton) { model.call(.right) }
                         .buttonStyle(.bordered)
                         .controlSize(.large)
                         .accessibilityIdentifier("callRight")
+                        .accessibilityLabel(SideCallCopy.rightButton)
+                        .accessibilityHint(SideCallCopy.rightHint)
                 }
             }
         case .reveal, .gameOver:

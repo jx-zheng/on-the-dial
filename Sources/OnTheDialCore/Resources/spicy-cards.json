@@ -3,1318 +3,613 @@
   "cards": [
     {
       "id": "s0001",
-      "left": "Left on read",
-      "right": "Double texted"
+      "left": "Oversharing",
+      "right": "Private"
     },
     {
       "id": "s0002",
-      "left": "Reply all",
-      "right": "Forgot to hit send"
+      "left": "Clingy",
+      "right": "Distant"
     },
     {
       "id": "s0003",
-      "left": "Group chat novel",
-      "right": "One emoji and out"
+      "left": "Petty",
+      "right": "Gracious"
     },
     {
       "id": "s0004",
-      "left": "Overshared at dinner",
-      "right": "Kept a little mystery"
+      "left": "Flirty",
+      "right": "Reserved"
     },
     {
       "id": "s0005",
-      "left": "Cried at the ad",
-      "right": "Didn't flinch at the finale"
+      "left": "Blunt",
+      "right": "Polite"
     },
     {
       "id": "s0006",
-      "left": "Passive-aggressive note",
-      "right": "Said the quiet part out loud"
+      "left": "Dramatic",
+      "right": "Understated"
     },
     {
       "id": "s0007",
-      "left": "Brought up an ex",
-      "right": "Asked a better question"
+      "left": "Jealous",
+      "right": "Supportive"
     },
     {
       "id": "s0008",
-      "left": "Phone on the table",
-      "right": "Phone in another room"
+      "left": "Grudge",
+      "right": "Forgiven"
     },
     {
       "id": "s0009",
-      "left": "Liked an old photo",
-      "right": "Didn't even view the story"
+      "left": "Nosy",
+      "right": "Discreet"
     },
     {
       "id": "s0010",
-      "left": "Unmuted by accident",
-      "right": "Camera off on purpose"
+      "left": "Showoff",
+      "right": "Modest"
     },
     {
       "id": "s0011",
-      "left": "Reply guy energy",
-      "right": "Left the chat"
+      "left": "Vague plans",
+      "right": "Firm plans"
     },
     {
       "id": "s0012",
-      "left": "Trauma dump",
-      "right": "Kept it light"
+      "left": "Secret dating",
+      "right": "Public dating"
     },
     {
       "id": "s0013",
-      "left": "We should hang sometime",
-      "right": "Put a date on the calendar"
+      "left": "Intense crush",
+      "right": "Steady pace"
     },
     {
       "id": "s0014",
-      "left": "Soft ghost",
-      "right": "Real goodbye"
+      "left": "Ghosted",
+      "right": "Answered"
     },
     {
       "id": "s0015",
-      "left": "Humblebrag",
-      "right": "Quiet win"
+      "left": "Group novel",
+      "right": "Short text"
     },
     {
       "id": "s0016",
-      "left": "Main character commute",
-      "right": "Blended into the crowd"
+      "left": "Awkward pause",
+      "right": "Easy talk"
     },
     {
       "id": "s0017",
-      "left": "Read receipts on",
-      "right": "Read receipts off"
+      "left": "Performative",
+      "right": "Sincere"
     },
     {
       "id": "s0018",
-      "left": "Voice note essay",
-      "right": "Three word text"
+      "left": "Messy exit",
+      "right": "Clean goodbye"
     },
     {
       "id": "s0019",
-      "left": "Mentally drafted the reply",
-      "right": "Actually replied"
+      "left": "Attention seeking",
+      "right": "Laid back"
     },
     {
       "id": "s0020",
-      "left": "Seen at 2 a.m.",
-      "right": "Asleep like a champion"
+      "left": "Drunk text",
+      "right": "Sober text"
     },
     {
       "id": "s0021",
-      "left": "Drafted and deleted",
-      "right": "Sent with confidence"
+      "left": "Held on",
+      "right": "Moved on"
     },
     {
       "id": "s0022",
-      "left": "Sorry for the delay",
-      "right": "Replied in four minutes"
+      "left": "Complained",
+      "right": "Dropped it"
     },
     {
       "id": "s0023",
-      "left": "Per my last email",
-      "right": "Human email"
+      "left": "Unfair split",
+      "right": "Fair split"
     },
     {
       "id": "s0024",
-      "left": "Circling back",
-      "right": "Letting it go"
+      "left": "Stiffed the tip",
+      "right": "Tipped well"
     },
     {
       "id": "s0025",
-      "left": "Bumping this again",
-      "right": "Taking the hint"
+      "left": "Screen at dinner",
+      "right": "Pocketed"
     },
     {
       "id": "s0026",
-      "left": "Out of office forever",
-      "right": "Actually on vacation"
+      "left": "Filtered shot",
+      "right": "Candid shot"
     },
     {
       "id": "s0027",
-      "left": "Meeting that should be an email",
-      "right": "Email that should be a meeting"
+      "left": "Endless scroll",
+      "right": "Put it down"
     },
     {
       "id": "s0028",
-      "left": "Camera on, soul off",
-      "right": "Lens off, fully present"
+      "left": "Another episode",
+      "right": "Fell asleep"
     },
     {
       "id": "s0029",
-      "left": "Can everyone see my screen",
-      "right": "Shared the wrong tab"
+      "left": "Snoozed",
+      "right": "Got up"
     },
     {
       "id": "s0030",
-      "left": "You are on mute",
-      "right": "You were not on mute"
+      "left": "Hungry shopping",
+      "right": "Planned shopping"
     },
     {
       "id": "s0031",
-      "left": "Awkward silence",
-      "right": "Comfortable silence"
+      "left": "Impulse buy",
+      "right": "Listed buy"
     },
     {
       "id": "s0032",
-      "left": "Laughed too long",
-      "right": "Missed the punchline"
+      "left": "Overpacked",
+      "right": "Packed light"
     },
     {
       "id": "s0033",
-      "left": "Explained the joke",
-      "right": "Let the joke live"
+      "left": "Middle seat",
+      "right": "Window seat"
     },
     {
       "id": "s0034",
-      "left": "Bit my tongue",
-      "right": "Said it kindly"
-    },
-    {
-      "id": "s0035",
-      "left": "Smiled through it",
-      "right": "Named it"
-    },
-    {
-      "id": "s0036",
-      "left": "People pleaser",
-      "right": "People boundaried"
-    },
-    {
-      "id": "s0037",
-      "left": "Agreed while dying",
-      "right": "Declined and meant it"
-    },
-    {
-      "id": "s0038",
-      "left": "Overcommitted",
-      "right": "Underpromised"
-    },
-    {
-      "id": "s0039",
-      "left": "Brought a plus one unannounced",
+      "left": "Reclined immediately",
       "right": "Asked first"
     },
     {
-      "id": "s0040",
-      "left": "Showed up empty handed",
-      "right": "Supplied the good snacks"
+      "id": "s0035",
+      "left": "Hogged the armrest",
+      "right": "Shared the armrest"
     },
     {
-      "id": "s0041",
-      "left": "Early in a weird way",
-      "right": "Fashionably on time"
-    },
-    {
-      "id": "s0042",
-      "left": "Vanished without saying bye",
-      "right": "Did a full goodbye tour"
-    },
-    {
-      "id": "s0043",
-      "left": "Hugged too long",
-      "right": "Perfect hug length"
-    },
-    {
-      "id": "s0044",
-      "left": "Air kiss",
-      "right": "Real hug"
-    },
-    {
-      "id": "s0045",
-      "left": "Small talk marathon",
-      "right": "Genuine conversation"
-    },
-    {
-      "id": "s0046",
-      "left": "Wondered what you do",
-      "right": "Inquired what you love"
-    },
-    {
-      "id": "s0047",
-      "left": "Name forgotten",
-      "right": "Name remembered"
-    },
-    {
-      "id": "s0048",
-      "left": "Reintroduced twice",
-      "right": "Introduced someone well"
-    },
-    {
-      "id": "s0049",
-      "left": "Talked over",
-      "right": "Made space"
-    },
-    {
-      "id": "s0050",
-      "left": "Center of the story",
-      "right": "Passed the story"
-    },
-    {
-      "id": "s0051",
-      "left": "One upped",
-      "right": "Cheered"
-    },
-    {
-      "id": "s0052",
-      "left": "Complained the whole dinner",
-      "right": "Made the dinner"
-    },
-    {
-      "id": "s0053",
-      "left": "Split the bill badly",
-      "right": "Split the bill fairly"
-    },
-    {
-      "id": "s0054",
-      "left": "Venmo request for three dollars",
-      "right": "Treated the table"
-    },
-    {
-      "id": "s0055",
-      "left": "Tipped nothing",
-      "right": "Tipped like a legend"
-    },
-    {
-      "id": "s0056",
-      "left": "Sent the food back",
-      "right": "Ate it anyway"
-    },
-    {
-      "id": "s0057",
-      "left": "Reviewed the restaurant in the bathroom",
-      "right": "Ate the meal"
-    },
-    {
-      "id": "s0058",
-      "left": "Posted the plate",
-      "right": "Put the phone away"
-    },
-    {
-      "id": "s0059",
-      "left": "Influencer angle",
-      "right": "Candid blur"
-    },
-    {
-      "id": "s0060",
-      "left": "Filtered to oblivion",
-      "right": "No filter needed"
-    },
-    {
-      "id": "s0061",
-      "left": "Caption that tries too hard",
-      "right": "Normal photo"
-    },
-    {
-      "id": "s0062",
-      "left": "Liked by accident",
-      "right": "Posted a thoughtful comment"
-    },
-    {
-      "id": "s0063",
-      "left": "Stalked the profile",
-      "right": "Closed the app"
-    },
-    {
-      "id": "s0064",
-      "left": "Story reply novel",
-      "right": "Story reply emoji"
-    },
-    {
-      "id": "s0065",
-      "left": "Muted their stories",
-      "right": "Still a friend"
-    },
-    {
-      "id": "s0066",
-      "left": "Unfollowed quietly",
-      "right": "Unfollowed loudly"
-    },
-    {
-      "id": "s0067",
-      "left": "Subtweet",
-      "right": "Direct message"
-    },
-    {
-      "id": "s0068",
-      "left": "Vague post",
-      "right": "Clear post"
-    },
-    {
-      "id": "s0069",
-      "left": "Soft launch",
-      "right": "Hard launch"
-    },
-    {
-      "id": "s0070",
-      "left": "It's complicated",
-      "right": "It's actually simple"
-    },
-    {
-      "id": "s0071",
-      "left": "Situationship",
-      "right": "Plan"
-    },
-    {
-      "id": "s0072",
-      "left": "Almost texted",
-      "right": "Texted something kind"
-    },
-    {
-      "id": "s0073",
-      "left": "Jealousy spiral",
-      "right": "Happy for them"
-    },
-    {
-      "id": "s0074",
-      "left": "Compared and despaired",
-      "right": "Stayed in your lane"
-    },
-    {
-      "id": "s0075",
-      "left": "Doomscroll",
-      "right": "Touch grass"
-    },
-    {
-      "id": "s0076",
-      "left": "Another episode",
-      "right": "Slept"
-    },
-    {
-      "id": "s0077",
-      "left": "Revenge bedtime",
-      "right": "Reasonable bedtime"
-    },
-    {
-      "id": "s0078",
-      "left": "Snoozed the alarm six times",
-      "right": "Got up on the first one"
-    },
-    {
-      "id": "s0079",
-      "left": "Hit snooze as a lifestyle",
-      "right": "Morning person by accident"
-    },
-    {
-      "id": "s0080",
-      "left": "Coffee before personality",
-      "right": "Personality before coffee"
-    },
-    {
-      "id": "s0081",
-      "left": "Replied hangry",
-      "right": "Grabbed a snack first"
-    },
-    {
-      "id": "s0082",
-      "left": "Grocery shopped hungry",
-      "right": "Grocery shopped with a list"
-    },
-    {
-      "id": "s0083",
-      "left": "Impulse aisle",
-      "right": "Stuck to the list"
-    },
-    {
-      "id": "s0084",
-      "left": "Self checkout shame beep",
-      "right": "Self checkout hero"
-    },
-    {
-      "id": "s0085",
-      "left": "Forgot the reusable bag",
-      "right": "Hauled all the bags"
-    },
-    {
-      "id": "s0086",
-      "left": "Online cart abandoned",
-      "right": "Online cart triumphant"
-    },
-    {
-      "id": "s0087",
-      "left": "Package a day",
-      "right": "Mailbox empty on purpose"
-    },
-    {
-      "id": "s0088",
-      "left": "Returned nothing",
-      "right": "Returned the regret"
-    },
-    {
-      "id": "s0089",
-      "left": "Closet full of tags",
-      "right": "Closet you actually wear"
-    },
-    {
-      "id": "s0090",
-      "left": "Outfit crisis",
-      "right": "First outfit wins"
-    },
-    {
-      "id": "s0091",
-      "left": "Matching set",
-      "right": "Whatever was clean"
-    },
-    {
-      "id": "s0092",
-      "left": "Athleisure forever",
-      "right": "Dressed up for no reason"
-    },
-    {
-      "id": "s0093",
-      "left": "Shoes that hurt",
-      "right": "Shoes that leave"
-    },
-    {
-      "id": "s0094",
-      "left": "Overpacked",
-      "right": "Underpacked"
-    },
-    {
-      "id": "s0095",
-      "left": "Airport sprint",
-      "right": "Airport stroll"
-    },
-    {
-      "id": "s0096",
-      "left": "Gate changed energy",
-      "right": "Already at the new gate"
-    },
-    {
-      "id": "s0097",
-      "left": "Middle seat fate",
-      "right": "Window seat luck"
-    },
-    {
-      "id": "s0098",
-      "left": "Reclined immediately",
-      "right": "Checked before reclining"
-    },
-    {
-      "id": "s0099",
-      "left": "Armrest war",
-      "right": "Armrest peace"
-    },
-    {
-      "id": "s0100",
-      "left": "Cried at the movie",
-      "right": "Pretended not to cry"
-    },
-    {
-      "id": "s0101",
+      "id": "s0036",
       "left": "Spoiled the ending",
-      "right": "Guarded the ending"
+      "right": "Kept the secret"
     },
     {
-      "id": "s0102",
-      "left": "Talked through the credits",
-      "right": "Stayed for the credits"
+      "id": "s0037",
+      "left": "Talked over it",
+      "right": "Stayed quiet"
     },
     {
-      "id": "s0103",
-      "left": "Explained the twist",
-      "right": "Sat with the twist"
+      "id": "s0038",
+      "left": "Binge night",
+      "right": "Weekly episode"
     },
     {
-      "id": "s0104",
-      "left": "Picked the scary one",
-      "right": "Picked the comfort one"
+      "id": "s0039",
+      "left": "Last word",
+      "right": "Let it drop"
     },
     {
-      "id": "s0105",
-      "left": "Paused to check a fact",
-      "right": "Let the story be"
-    },
-    {
-      "id": "s0106",
-      "left": "Binged in a weekend",
-      "right": "Savored weekly"
-    },
-    {
-      "id": "s0107",
-      "left": "Rewatched again",
-      "right": "Finally started something new"
-    },
-    {
-      "id": "s0108",
-      "left": "Quoted the whole scene",
-      "right": "Allowed the quote"
-    },
-    {
-      "id": "s0109",
-      "left": "Hot take",
-      "right": "Lukewarm take"
-    },
-    {
-      "id": "s0110",
-      "left": "Argued for sport",
-      "right": "Changed your mind"
-    },
-    {
-      "id": "s0111",
-      "left": "Needed the last word",
-      "right": "Released the last word"
-    },
-    {
-      "id": "s0112",
-      "left": "Corrected grammar in public",
-      "right": "Spared the typo"
-    },
-    {
-      "id": "s0113",
-      "left": "Well actually",
-      "right": "Tell me more"
-    },
-    {
-      "id": "s0114",
-      "left": "Devil's advocate",
-      "right": "Someone's friend"
-    },
-    {
-      "id": "s0115",
-      "left": "Won the argument",
-      "right": "Preserved the friend"
-    },
-    {
-      "id": "s0116",
-      "left": "Apologized with a but",
-      "right": "Apologized clean"
-    },
-    {
-      "id": "s0117",
-      "left": "Sorry you feel that way",
-      "right": "I was wrong"
-    },
-    {
-      "id": "s0118",
-      "left": "Raised it at the party",
-      "right": "Saved it for later"
-    },
-    {
-      "id": "s0119",
-      "left": "Group project hero",
-      "right": "Team project ghost"
-    },
-    {
-      "id": "s0120",
-      "left": "Took credit",
-      "right": "Shared credit"
-    },
-    {
-      "id": "s0121",
-      "left": "Public praise",
+      "id": "s0040",
+      "left": "Loud praise",
       "right": "Quiet thanks"
     },
     {
-      "id": "s0122",
-      "left": "Slack novel",
-      "right": "Slack period"
+      "id": "s0041",
+      "left": "Midnight email",
+      "right": "Signed off"
     },
     {
-      "id": "s0123",
-      "left": "Status green forever",
-      "right": "Status honest"
+      "id": "s0042",
+      "left": "Stacked meetings",
+      "right": "Real break"
     },
     {
-      "id": "s0124",
-      "left": "Working late as a personality",
-      "right": "Logged off"
+      "id": "s0043",
+      "left": "Overthought",
+      "right": "Sent it"
     },
     {
-      "id": "s0125",
-      "left": "Out of office guilt",
-      "right": "Vacation peace"
+      "id": "s0044",
+      "left": "Emoji sorry",
+      "right": "Spoken apology"
     },
     {
-      "id": "s0126",
-      "left": "Calendar tetris",
-      "right": "Empty afternoon"
+      "id": "s0045",
+      "left": "Fine by text",
+      "right": "Actually upset"
     },
     {
-      "id": "s0127",
-      "left": "Back to back",
-      "right": "Proper break"
-    },
-    {
-      "id": "s0128",
-      "left": "Off-camera lunch",
-      "right": "Lunch away from the desk"
-    },
-    {
-      "id": "s0129",
-      "left": "Another tab of email",
-      "right": "The tab is closed"
-    },
-    {
-      "id": "s0130",
-      "left": "Sunday scaries",
-      "right": "Sunday plan"
-    },
-    {
-      "id": "s0131",
-      "left": "Monday meltdown",
-      "right": "Monday momentum"
-    },
-    {
-      "id": "s0132",
-      "left": "Drafted the rant",
-      "right": "Deleted the rant"
-    },
-    {
-      "id": "s0133",
-      "left": "Petty and precise",
-      "right": "Generous and done"
-    },
-    {
-      "id": "s0134",
-      "left": "Held the grudge",
-      "right": "Dropped the grudge"
-    },
-    {
-      "id": "s0135",
-      "left": "Screenshot the chat",
-      "right": "Abandoned the chat"
-    },
-    {
-      "id": "s0136",
-      "left": "Showed the group",
-      "right": "Withheld the chat"
-    },
-    {
-      "id": "s0137",
-      "left": "Inflated the moment",
-      "right": "Shrunk the moment"
-    },
-    {
-      "id": "s0138",
-      "left": "Spiral at midnight",
-      "right": "Journal and sleep"
-    },
-    {
-      "id": "s0139",
-      "left": "Polled the group chat",
-      "right": "Trusted yourself"
-    },
-    {
-      "id": "s0140",
-      "left": "Polled the friends",
-      "right": "Placed the call"
-    },
-    {
-      "id": "s0141",
-      "left": "Overthought the text",
-      "right": "Fired the text"
-    },
-    {
-      "id": "s0142",
-      "left": "Edited for forty minutes",
-      "right": "Shipped the first draft"
-    },
-    {
-      "id": "s0143",
-      "left": "Emoji apology",
-      "right": "Actual apology"
-    },
-    {
-      "id": "s0144",
-      "left": "Haha as a shield",
-      "right": "Voiced the feeling"
-    },
-    {
-      "id": "s0145",
-      "left": "I'm fine",
-      "right": "I'm not fine, and that's okay"
-    },
-    {
-      "id": "s0146",
-      "left": "Main character breakdown",
-      "right": "Supporting character peace"
-    },
-    {
-      "id": "s0147",
-      "left": "Center of the meme",
-      "right": "Laughing at the meme"
-    },
-    {
-      "id": "s0148",
-      "left": "Roast battle",
-      "right": "Warm roast"
-    },
-    {
-      "id": "s0149",
-      "left": "Sarcasm as a love language",
-      "right": "Sincerity as a love language"
-    },
-    {
-      "id": "s0150",
-      "left": "Bit the sarcasm",
-      "right": "Named the kindness"
-    },
-    {
-      "id": "s0151",
-      "left": "Too online",
-      "right": "Touch grass champion"
-    },
-    {
-      "id": "s0152",
-      "left": "Knew the discourse",
-      "right": "Missed the discourse on purpose"
-    },
-    {
-      "id": "s0153",
-      "left": "Had the take ready",
-      "right": "Had no take"
-    },
-    {
-      "id": "s0154",
-      "left": "Quote tweeted",
-      "right": "Logged off"
-    },
-    {
-      "id": "s0155",
-      "left": "Ratio energy",
-      "right": "Answered with care"
-    },
-    {
-      "id": "s0156",
-      "left": "Won the internet",
+      "id": "s0046",
+      "left": "Online all day",
       "right": "Went outside"
     },
     {
-      "id": "s0157",
-      "left": "Notification badge",
-      "right": "Cleared badge"
+      "id": "s0047",
+      "left": "Posted a quote",
+      "right": "Closed the app"
     },
     {
-      "id": "s0158",
-      "left": "Do not disturb as a lifestyle",
-      "right": "Available and calm"
+      "id": "s0048",
+      "left": "Buzzing alerts",
+      "right": "Silenced"
     },
     {
-      "id": "s0159",
-      "left": "Last seen anxiety",
-      "right": "Last seen peace"
+      "id": "s0049",
+      "left": "Ignored the call",
+      "right": "Called back"
     },
     {
-      "id": "s0160",
-      "left": "Typing bubble terror",
-      "right": "Typing bubble joy"
+      "id": "s0050",
+      "left": "Muted family",
+      "right": "Replied at home"
     },
     {
-      "id": "s0161",
-      "left": "Three dots forever",
-      "right": "Message arrived"
+      "id": "s0051",
+      "left": "Thumbs up",
+      "right": "Written reply"
     },
     {
-      "id": "s0162",
-      "left": "Stuck on delivered",
-      "right": "Ended on a good note"
+      "id": "s0052",
+      "left": "Forgotten birthday",
+      "right": "Remembered"
     },
     {
-      "id": "s0163",
-      "left": "Opened and closed",
-      "right": "Opened and answered"
+      "id": "s0053",
+      "left": "Office voice",
+      "right": "Normal voice"
     },
     {
-      "id": "s0164",
-      "left": "Voice memo fear",
-      "right": "Audio memo fan"
-    },
-    {
-      "id": "s0165",
-      "left": "Unanswered call dread",
-      "right": "Called them back"
-    },
-    {
-      "id": "s0166",
-      "left": "Voicemail from a parent",
-      "right": "Voicemail you actually play"
-    },
-    {
-      "id": "s0167",
-      "left": "Family group chat mute",
-      "right": "Family group chat hero"
-    },
-    {
-      "id": "s0168",
-      "left": "Reacted with a thumbs up",
-      "right": "Wrote a real sentence"
-    },
-    {
-      "id": "s0169",
-      "left": "Birthday post novel",
-      "right": "Birthday text on the day"
-    },
-    {
-      "id": "s0170",
-      "left": "Overlooked the birthday",
-      "right": "Remembered the birthday"
-    },
-    {
-      "id": "s0171",
-      "left": "Gift receipt energy",
-      "right": "Gift they keep"
-    },
-    {
-      "id": "s0172",
-      "left": "Regift suspicion",
-      "right": "Regift with a story"
-    },
-    {
-      "id": "s0173",
-      "left": "White elephant chaos",
-      "right": "White elephant peace"
-    },
-    {
-      "id": "s0174",
-      "left": "Secret santa stress",
-      "right": "Secret santa joy"
-    },
-    {
-      "id": "s0175",
-      "left": "Plus one panic",
-      "right": "Plus one ease"
-    },
-    {
-      "id": "s0176",
-      "left": "Wedding table politics",
-      "right": "Wedding dance floor"
-    },
-    {
-      "id": "s0177",
-      "left": "Small talk with a stranger",
-      "right": "Stranger who became a story"
-    },
-    {
-      "id": "s0178",
-      "left": "Networking smile",
-      "right": "Party conversation"
-    },
-    {
-      "id": "s0179",
-      "left": "Business card",
-      "right": "Follow up that happened"
-    },
-    {
-      "id": "s0180",
-      "left": "LinkedIn voice",
-      "right": "Human voice"
-    },
-    {
-      "id": "s0181",
-      "left": "Humble founder energy",
-      "right": "Did the work"
-    },
-    {
-      "id": "s0182",
+      "id": "s0054",
       "left": "Personal brand",
-      "right": "Person"
+      "right": "Actual person"
     },
     {
-      "id": "s0183",
-      "left": "Thought leader",
-      "right": "Thoughtful friend"
+      "id": "s0055",
+      "left": "Fuzzy followup",
+      "right": "Clear next step"
     },
     {
-      "id": "s0184",
-      "left": "Circle back forever",
-      "right": "Closed the loop"
+      "id": "s0056",
+      "left": "Haggled",
+      "right": "Accepted the offer"
     },
     {
-      "id": "s0185",
-      "left": "Per my last",
-      "right": "Please and thank you"
+      "id": "s0057",
+      "left": "Guilty day off",
+      "right": "Resting day off"
     },
     {
-      "id": "s0186",
-      "left": "As an FYI",
-      "right": "Clear ask"
+      "id": "s0058",
+      "left": "Sick on camera",
+      "right": "Camera off"
     },
     {
-      "id": "s0187",
-      "left": "Looping you in",
-      "right": "Leaving you out on purpose, kindly"
+      "id": "s0059",
+      "left": "Obligatory drinks",
+      "right": "Wanted drinks"
     },
     {
-      "id": "s0188",
-      "left": "Quick question that is not quick",
-      "right": "Truly quick question"
+      "id": "s0060",
+      "left": "Single drink",
+      "right": "Far too many"
     },
     {
-      "id": "s0189",
-      "left": "Got a sec",
-      "right": "Booked the time"
+      "id": "s0061",
+      "left": "Texted home",
+      "right": "Forgot to text"
     },
     {
-      "id": "s0190",
-      "left": "Can I pick your brain",
-      "right": "Carried a specific question"
+      "id": "s0062",
+      "left": "Retold everything",
+      "right": "Said nothing"
     },
     {
-      "id": "s0191",
-      "left": "Coffee chat ambush",
-      "right": "Latte chat with a point"
+      "id": "s0063",
+      "left": "Swore it off",
+      "right": "Same plan again"
     },
     {
-      "id": "s0192",
-      "left": "Informational interview",
-      "right": "Actual interview"
+      "id": "s0064",
+      "left": "Predawn alarm",
+      "right": "Reasonable hour"
     },
     {
-      "id": "s0193",
-      "left": "We will keep your resume",
-      "right": "Concrete next step"
+      "id": "s0065",
+      "left": "Empty inbox",
+      "right": "Left the inbox"
     },
     {
-      "id": "s0194",
-      "left": "Ghosted by a company",
-      "right": "Shut the tab"
+      "id": "s0066",
+      "left": "Unused planner",
+      "right": "Used planner"
     },
     {
-      "id": "s0195",
-      "left": "Negotiated",
-      "right": "Accepted the first number"
-    },
-    {
-      "id": "s0196",
-      "left": "Broadcast the salary",
-      "right": "Guarded the secret"
-    },
-    {
-      "id": "s0197",
-      "left": "PTO flex",
-      "right": "PTO fact"
-    },
-    {
-      "id": "s0198",
-      "left": "Leave guilt",
-      "right": "Leave taken"
-    },
-    {
-      "id": "s0199",
-      "left": "Sick day apology",
-      "right": "Sick day rest"
-    },
-    {
-      "id": "s0200",
-      "left": "Webcam on while ill",
-      "right": "Webcam off, get well"
-    },
-    {
-      "id": "s0201",
-      "left": "Work bestie",
-      "right": "Work friend with boundaries"
-    },
-    {
-      "id": "s0202",
-      "left": "Happy hour obligation",
-      "right": "Chosen drinks"
-    },
-    {
-      "id": "s0203",
-      "left": "Single drink and done",
-      "right": "Lost the plot of the night"
-    },
-    {
-      "id": "s0204",
-      "left": "Hydrated",
-      "right": "Regret"
-    },
-    {
-      "id": "s0205",
-      "left": "Cab home plan",
-      "right": "Plan you used"
-    },
-    {
-      "id": "s0206",
-      "left": "Texted I am home",
-      "right": "Neglected the text"
-    },
-    {
-      "id": "s0207",
-      "left": "Next day debrief",
-      "right": "Next day amnesia"
-    },
-    {
-      "id": "s0208",
-      "left": "Never again",
-      "right": "See you next weekend"
-    },
-    {
-      "id": "s0209",
-      "left": "New year new me",
-      "right": "Same me, better snack"
-    },
-    {
-      "id": "s0210",
-      "left": "Resolution on day two",
-      "right": "Habit in March"
-    },
-    {
-      "id": "s0211",
-      "left": "Gym selfie",
-      "right": "Gym and leave"
-    },
-    {
-      "id": "s0212",
-      "left": "Rest day guilt",
-      "right": "Rest day pride"
-    },
-    {
-      "id": "s0213",
-      "left": "Steps competition",
-      "right": "Walk with no score"
-    },
-    {
-      "id": "s0214",
-      "left": "Protein everything",
-      "right": "Normal lunch"
-    },
-    {
-      "id": "s0215",
-      "left": "Cleanse",
-      "right": "Sandwich"
-    },
-    {
-      "id": "s0216",
-      "left": "Detox tea",
-      "right": "Plain water"
-    },
-    {
-      "id": "s0217",
-      "left": "Biohacked morning",
-      "right": "Ordinary morning"
-    },
-    {
-      "id": "s0218",
-      "left": "Five a.m. club",
-      "right": "Reasonable alarm"
-    },
-    {
-      "id": "s0219",
-      "left": "Inbox zero religion",
-      "right": "Inbox good enough"
-    },
-    {
-      "id": "s0220",
-      "left": "Notes app novel",
-      "right": "Short list"
-    },
-    {
-      "id": "s0221",
-      "left": "Color coded life",
-      "right": "Scribble that works"
-    },
-    {
-      "id": "s0222",
-      "left": "Planner aesthetic",
-      "right": "Planner used"
-    },
-    {
-      "id": "s0223",
-      "left": "Bullet journal abandoned",
-      "right": "Calendar you check"
-    },
-    {
-      "id": "s0224",
-      "left": "Extra app for that",
-      "right": "The app you already have"
-    },
-    {
-      "id": "s0225",
-      "left": "Subscription you forgot",
-      "right": "Subscription you cancelled"
-    },
-    {
-      "id": "s0226",
-      "left": "Free trial trap",
-      "right": "Free trial escaped"
-    },
-    {
-      "id": "s0227",
-      "left": "Password on a sticky",
+      "id": "s0067",
+      "left": "Sticky note password",
       "right": "Password manager"
     },
     {
-      "id": "s0228",
-      "left": "Same password energy",
-      "right": "Unique and long"
+      "id": "s0068",
+      "left": "Reused password",
+      "right": "Unique password"
     },
     {
-      "id": "s0229",
-      "left": "Two factor annoyance",
-      "right": "Two factor relief"
+      "id": "s0069",
+      "left": "Cropped out",
+      "right": "In the frame"
     },
     {
-      "id": "s0230",
-      "left": "Screenshot of a boarding pass",
-      "right": "Boarding pass in the app"
+      "id": "s0070",
+      "left": "Close friends post",
+      "right": "Everyone post"
     },
     {
-      "id": "s0231",
-      "left": "Lost in the group photo",
-      "right": "Cropped yourself in"
+      "id": "s0071",
+      "left": "Photo pile",
+      "right": "One good photo"
     },
     {
-      "id": "s0232",
-      "left": "Tagged late",
-      "right": "Tagged with consent"
-    },
-    {
-      "id": "s0233",
-      "left": "Untagged yourself",
-      "right": "Retained the photo"
-    },
-    {
-      "id": "s0234",
-      "left": "Archive the story",
-      "right": "Expired the story"
-    },
-    {
-      "id": "s0235",
-      "left": "Close friends list",
-      "right": "Everyone list"
-    },
-    {
-      "id": "s0236",
-      "left": "Gentle block",
-      "right": "Clean unfollow"
-    },
-    {
-      "id": "s0237",
-      "left": "Restricted",
-      "right": "Muted and moved on"
-    },
-    {
-      "id": "s0238",
-      "left": "Finsta energy",
-      "right": "Honest account"
-    },
-    {
-      "id": "s0239",
-      "left": "BeReal late",
-      "right": "BeReal on time"
-    },
-    {
-      "id": "s0240",
-      "left": "Photo dump",
-      "right": "Single good photo"
-    },
-    {
-      "id": "s0241",
-      "left": "Carousel novel",
-      "right": "Solo frame"
-    },
-    {
-      "id": "s0242",
-      "left": "Caption essay",
+      "id": "s0072",
+      "left": "Long caption",
       "right": "No caption"
     },
     {
-      "id": "s0243",
+      "id": "s0073",
       "left": "Hashtag pile",
-      "right": "Zero hashtags"
+      "right": "Bare post"
     },
     {
-      "id": "s0244",
-      "left": "Engagement bait",
-      "right": "Post for you"
+      "id": "s0074",
+      "left": "Comment fight",
+      "right": "Comments off"
     },
     {
-      "id": "s0245",
-      "left": "Algorithm anxiety",
-      "right": "Published and left"
+      "id": "s0075",
+      "left": "Rated the night",
+      "right": "Lived it"
     },
     {
-      "id": "s0246",
-      "left": "Viral by accident",
-      "right": "Glad it stayed small"
-    },
-    {
-      "id": "s0247",
-      "left": "Comment section",
-      "right": "Locked the comments"
-    },
-    {
-      "id": "s0248",
-      "left": "Quote tweet war",
-      "right": "Private joke"
-    },
-    {
-      "id": "s0249",
-      "left": "Nailed the bit",
-      "right": "Retired the bit"
-    },
-    {
-      "id": "s0250",
-      "left": "Inside joke gatekeeping",
-      "right": "Invited someone in"
-    },
-    {
-      "id": "s0251",
-      "left": "Joke that aged badly",
-      "right": "Retired that bit"
-    },
-    {
-      "id": "s0252",
-      "left": "Apology tour",
-      "right": "Private correction"
-    },
-    {
-      "id": "s0253",
-      "left": "Notes app apology",
-      "right": "Spoke it in person"
-    },
-    {
-      "id": "s0254",
-      "left": "Public apology",
-      "right": "Personal apology"
-    },
-    {
-      "id": "s0255",
-      "left": "Turned it toward you",
-      "right": "Shifted it toward them"
-    },
-    {
-      "id": "s0256",
-      "left": "Spotlight of the toast",
+      "id": "s0076",
+      "left": "Toast hog",
       "right": "Raised a glass"
     },
     {
-      "id": "s0257",
-      "left": "Speech too long",
-      "right": "Speech the right length"
+      "id": "s0077",
+      "left": "Borrowed forever",
+      "right": "Brought it back"
     },
     {
-      "id": "s0258",
-      "left": "Mic you did not drop",
-      "right": "Mic you handed back"
+      "id": "s0078",
+      "left": "On camera",
+      "right": "Off camera"
     },
     {
-      "id": "s0259",
-      "left": "Encore nobody asked for",
-      "right": "Clean ending"
+      "id": "s0079",
+      "left": "Stole the idea",
+      "right": "Named them"
     },
     {
-      "id": "s0260",
-      "left": "Final story",
-      "right": "Saved it for the car"
+      "id": "s0080",
+      "left": "Overpromised",
+      "right": "Delivered"
     },
     {
-      "id": "s0261",
-      "left": "Debrief in the group chat",
-      "right": "Debrief with yourself"
+      "id": "s0081",
+      "left": "Unanswered text",
+      "right": "Second text"
     },
     {
-      "id": "s0262",
-      "left": "Rated the night",
-      "right": "Lived the night"
+      "id": "s0082",
+      "left": "Voice note essay",
+      "right": "Tiny text"
     },
     {
-      "id": "s0263",
-      "left": "Stars out of ten",
-      "right": "Unscored good time"
+      "id": "s0083",
+      "left": "Typing forever",
+      "right": "Message sent"
+    },
+    {
+      "id": "s0084",
+      "left": "Wishful",
+      "right": "Realistic"
+    },
+    {
+      "id": "s0085",
+      "left": "Turned off",
+      "right": "Still interested"
+    },
+    {
+      "id": "s0086",
+      "left": "Warning sign",
+      "right": "Good sign"
+    },
+    {
+      "id": "s0087",
+      "left": "Showed up",
+      "right": "Disappeared"
+    },
+    {
+      "id": "s0088",
+      "left": "Self aware",
+      "right": "Clueless"
+    },
+    {
+      "id": "s0089",
+      "left": "Underdressed",
+      "right": "Overdressed"
+    },
+    {
+      "id": "s0090",
+      "left": "Forgettable night",
+      "right": "Memorable night"
+    },
+    {
+      "id": "s0091",
+      "left": "Please stop",
+      "right": "Keep going"
+    },
+    {
+      "id": "s0092",
+      "left": "Ordinary look",
+      "right": "Striking look"
+    },
+    {
+      "id": "s0093",
+      "left": "Offline",
+      "right": "Always posting"
+    },
+    {
+      "id": "s0094",
+      "left": "Plain look",
+      "right": "Styled look"
+    },
+    {
+      "id": "s0095",
+      "left": "Copycat",
+      "right": "The real thing"
+    },
+    {
+      "id": "s0096",
+      "left": "Checked who viewed",
+      "right": "Did not check"
+    },
+    {
+      "id": "s0097",
+      "left": "Seen",
+      "right": "Unopened"
+    },
+    {
+      "id": "s0098",
+      "left": "Appears offline",
+      "right": "Shows as online"
+    },
+    {
+      "id": "s0099",
+      "left": "Do not disturb",
+      "right": "Alerts wide open"
+    },
+    {
+      "id": "s0100",
+      "left": "Starred mail",
+      "right": "Buried mail"
+    },
+    {
+      "id": "s0101",
+      "left": "Blocked them",
+      "right": "Added them back"
+    },
+    {
+      "id": "s0102",
+      "left": "Restricted them",
+      "right": "Inner circle"
+    },
+    {
+      "id": "s0103",
+      "left": "Follow requests",
+      "right": "Open followers"
+    },
+    {
+      "id": "s0104",
+      "left": "Soft block",
+      "right": "Hard block"
+    },
+    {
+      "id": "s0105",
+      "left": "Grid post",
+      "right": "Story only"
+    },
+    {
+      "id": "s0106",
+      "left": "Third retake",
+      "right": "First shot"
+    },
+    {
+      "id": "s0107",
+      "left": "Golden hour",
+      "right": "Overhead light"
+    },
+    {
+      "id": "s0108",
+      "left": "Already dressed",
+      "right": "Filmed getting ready"
+    },
+    {
+      "id": "s0109",
+      "left": "Food photo",
+      "right": "Ate it"
+    },
+    {
+      "id": "s0110",
+      "left": "Latte photo",
+      "right": "Drank it"
+    },
+    {
+      "id": "s0111",
+      "left": "Menu photo",
+      "right": "Ordered it"
+    },
+    {
+      "id": "s0112",
+      "left": "Mild opinion",
+      "right": "Sharp opinion"
+    },
+    {
+      "id": "s0113",
+      "left": "Unhinged",
+      "right": "Composed"
+    },
+    {
+      "id": "s0114",
+      "left": "Chaotic night",
+      "right": "Orderly night"
+    },
+    {
+      "id": "s0115",
+      "left": "Bad news scroll",
+      "right": "Read a book"
+    },
+    {
+      "id": "s0116",
+      "left": "Exaggerating",
+      "right": "Honest"
+    },
+    {
+      "id": "s0117",
+      "left": "Lying",
+      "right": "Straight answer"
+    },
+    {
+      "id": "s0118",
+      "left": "Clearly bothered",
+      "right": "Unbothered"
+    },
+    {
+      "id": "s0119",
+      "left": "Nursing the grudge",
+      "right": "Letting it pass"
+    },
+    {
+      "id": "s0120",
+      "left": "Spiral week",
+      "right": "Steadier week"
+    },
+    {
+      "id": "s0121",
+      "left": "Doing the minimum",
+      "right": "Going all out"
+    },
+    {
+      "id": "s0122",
+      "left": "Denied the mistake",
+      "right": "Owned it"
     }
   ]
 }

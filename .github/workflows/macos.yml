@@ -106,6 +106,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          name: readme-screenshots
+          path: artifacts/readme-screenshots
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
           name: gameplay-video
           path: artifacts/video/
           if-no-files-found: warn

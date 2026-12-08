@@ -37,15 +37,18 @@ final class SoundPlayer {
         token += 1
         let mine = token
         play("whoosh")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.32) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + RevealCue.chime) { [weak self] in
             guard let self, self.token == mine else { return }
             self.play("chime")
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + RevealCue.result) { [weak self] in
+            guard let self, self.token == mine else { return }
             self.play(bullseye ? "bullseye" : "score")
-            guard win else { return }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in
-                guard let self, self.token == mine else { return }
-                self.play("win")
-            }
+        }
+        guard win else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + RevealCue.win) { [weak self] in
+            guard let self, self.token == mine else { return }
+            self.play("win")
         }
     }
 

@@ -17,10 +17,10 @@ Fresh | Stale
 Wet | Dry
 Clean | Dirty
 Safe | Dangerous
-Soft | Hard
+Plush | Scratchy
 Strong | Weak
 Full | Empty
-Open | Closed
+Tedious | Thrilling
 Public | Private
 Early | Late
 Fancy | Plain
@@ -31,17 +31,17 @@ Generous | Selfish
 Honest | Dishonest
 Fair | Unfair
 Legal | Illegal
-True | False
+Believable | Unbelievable
 Real | Fake
 Natural | Artificial
 Wild | Tame
-Rural | Urban
+Crowded | Deserted
 Indoor | Outdoor
-Morning | Evening
+School run | Night shift
 Summer | Winter
 Local | Foreign
 Famous | Unknown
-Popular | Unpopular
+Loved | Ignored
 Common | Rare
 Useful | Useless
 Important | Trivial
@@ -50,7 +50,7 @@ Permanent | Temporary
 Serious | Silly
 Funny | Boring
 Beautiful | Ugly
-Friendly | Hostile
+Welcoming | Unfriendly
 Calm | Angry
 Busy | Idle
 Rich | Poor
@@ -74,7 +74,7 @@ Always | Never
 Often | Rarely
 City | Country
 North | South
-Left | Right
+Mellow | Intense
 Up | Down
 Front | Back
 Start | Finish
@@ -86,11 +86,11 @@ Friend | Enemy
 Together | Alone
 Many | Few
 High | Low
-Long | Short
+Lengthy | Brief
 Deep | Shallow
 Thick | Thin
 Beginner | Expert
-Amateur | Professional
+Hobby | Career
 Child | Adult
 Student | Teacher
 Shy | Outgoing
@@ -101,7 +101,7 @@ Planned | Spontaneous
 Patient | Impatient
 Humble | Arrogant
 Optimistic | Pessimistic
-Relaxed | Tense
+Loose | Uptight
 Overrated | Underrated
 Best | Worst
 Bad movie | Good movie
@@ -110,9 +110,9 @@ Hard to find | Easy to find
 Quiet library | Loud concert
 Underdog | Favorite
 On purpose | By accident
-First try | Last try
+Rough draft | Final draft
 Day | Night
-In | Out
+Current | Dated
 Top | Bottom
 New | Used
 Crunchy | Soggy
@@ -121,38 +121,38 @@ Handmade | Factory made
 Free | Paid
 Luxury | Basic
 Traditional | Modern
-Classic | Trendy
-Casual | Dressy
-Question | Answer
-Problem | Solution
-Before | After
+Timeless | Flashy
+Sneakers | Dress shoes
+Curious | Confident
+Stuck | Sorted
+Unfinished | Finished
 Past | Future
 Everybody | Nobody
-More | Less
+Too much | Too little
 All | None
-Pass | Fail
+Top marks | Poor marks
 Hero | Villain
 Fantasy | Reality
 Boss | Worker
-Team | Solo
+Group effort | One person
 Allowed | Forbidden
 Original | Copy
 Fact | Opinion
 Proven | Rumored
 Wanted | Unwanted
-Helpful | Harmful
+Kind advice | Cruel advice
 Worth keeping | Worth tossing
 Expected | Surprise
-Sure thing | Coin flip
-Introvert | Extrovert
+Low risk | High risk
+Reserved | Bold
 Morning person | Night owl
 Home | Office
 Beach day | Snow day
-Guilty | Innocent
-Accepted | Rejected
-Success | Failure
-Arrive | Depart
-Buy | Sell
+Ashamed | Proud
+Welcomed | Shut out
+Triumph | Disaster
+Settled | Restless
+Browsing | Paying
 Give | Take
 Push | Pull
 Visible | Invisible
@@ -160,27 +160,27 @@ Ordinary | Special
 Normal | Weird
 Sincere | Sarcastic
 Major | Minor
-Positive | Negative
+Upbeat | Gloomy
 Build | Destroy
 Remember | Forget
 Agree | Disagree
 Believe | Doubt
 Peace | War
-Ally | Rival
-Guest | Host
-Buyer | Seller
+Teammate | Opponent
+Wallflower | Showman
+Window shopping | Checking out
 Attack | Defend
-Supply | Demand
-Cause | Effect
-Input | Output
-Yes | No
-Stop | Go
-Alive | Dead
-Salty | Sweet
+Abundant | Scarce
+Predictable | Unexpected
+Rough idea | Finished piece
+Eager | Reluctant
+Parked | Speeding
+Lively | Worn out
+Briny | Sugary
 Straight | Curved
 Flexible | Stiff
 Liquid | Solid
 Round | Pointy
 Risky | Cautious
-First | Last
+Opening act | Closing act
 Urgent | Routine

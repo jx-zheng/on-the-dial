@@ -330,3 +330,7 @@ for appearance in ("light", "dark"):
     ])
     print(f"{appearance} contact sheet {len(frames)} frames, setup luma {reference:.1f}")
 PY
+
+python3 scripts/style_readme_shots.py artifacts/screenshots docs/screenshots
+mkdir -p artifacts/readme-screenshots
+cp -f docs/screenshots/*.png artifacts/readme-screenshots/

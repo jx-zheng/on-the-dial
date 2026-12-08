@@ -1,4 +1,5 @@
 import XCTest
+@testable import OnTheDialCore
 
 final class SoundTests: XCTestCase {
     func testBundledSoundsStaySoftShortAndUnclipped() throws {
@@ -18,6 +19,52 @@ final class SoundTests: XCTestCase {
             XCTAssertLessThanOrEqual(peak, 0.07, name)
             XCTAssertFalse(sound.clipped, "\(name) has a full-scale sample")
         }
+    }
+
+    func testRevealCuesDoNotStackPastThePeak() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let folder = root.appendingPathComponent("App/Resources/Sounds")
+        func load(_ name: String) throws -> [Double] {
+            try WavFile(url: folder.appendingPathComponent("\(name).wav")).samples
+        }
+        let whoosh = try load("whoosh")
+        let chime = try load("chime")
+        let score = try load("score")
+        let bullseye = try load("bullseye")
+        let win = try load("win")
+
+        func offset(_ seconds: Double) -> Int { Int((seconds * 44100).rounded()) }
+        func peak(_ parts: [(Int, [Double])]) -> Double {
+            var length = 0
+            for (start, samples) in parts {
+                length = max(length, start + samples.count)
+            }
+            var sum = [Double](repeating: 0, count: length)
+            for (start, samples) in parts {
+                for (index, sample) in samples.enumerated() {
+                    sum[start + index] += sample
+                }
+            }
+            return sum.map { abs($0) }.max() ?? 0
+        }
+
+        let miss = peak([
+            (offset(RevealCue.whoosh), whoosh),
+            (offset(RevealCue.chime), chime),
+            (offset(RevealCue.result), score)
+        ])
+        let hit = peak([
+            (offset(RevealCue.whoosh), whoosh),
+            (offset(RevealCue.chime), chime),
+            (offset(RevealCue.result), bullseye),
+            (offset(RevealCue.win), win)
+        ])
+        print(String(format: "REVEAL miss=%.5f hit=%.5f", miss, hit))
+        XCTAssertLessThanOrEqual(miss, 0.07)
+        XCTAssertLessThanOrEqual(hit, 0.07)
     }
 }
 

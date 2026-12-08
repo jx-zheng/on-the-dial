@@ -1,3 +1,323 @@
+## This round
+
+Family stays at 186 pairs. Each cut below was replaced by one new pair, so the count did not drop.
+
+| Old | New | Reason |
+| --- | --- | --- |
+| Open / Closed | Tedious / Thrilling | Open and closed are a latch, not a scale. A dull chore, a mixed afternoon, and a thriller sit on the new line. |
+| True / False | Believable / Unbelievable | True and false are a verdict. A plain fact, a tall story, and a claim nobody buys sit on the new line. |
+| Yes / No | Eager / Reluctant | Yes and no are answers. A person who wants to go, a person who could go either way, and a person who drags their feet sit on the new line. |
+| Stop / Go | Parked / Speeding | Stop and go are signals. A parked car, a car in traffic, and a car well over the limit sit on the new line. |
+| Alive / Dead | Lively / Worn out | Alive and dead are a binary. A busy Saturday, an ordinary Tuesday, and a thing that is used up sit on the new line. |
+| Guilty / Innocent | Ashamed / Proud | Guilty and innocent need a case. A person who will not meet your eye, a person who is fine, and a person who is pleased with the work sit on the new line. |
+| Accepted / Rejected | Welcomed / Shut out | Accepted and rejected are outcomes. A warm hello, a polite nod, and a closed door sit on the new line. |
+| Arrive / Depart | Settled / Restless | Arrive and depart are events. A person unpacked, a person still deciding, and a person who cannot sit still sit on the new line. |
+| Buy / Sell | Browsing / Paying | Buy and sell are roles. Window shopping, comparing prices, and handing over a card sit on the new line. |
+| Question / Answer | Curious / Confident | Question and answer are turns in a conversation. Wondering, a decent guess, and being sure sit on the new line. |
+| Problem / Solution | Stuck / Sorted | Problem and solution are a pair of roles. Not knowing what to do, a partial fix, and the thing finished sit on the new line. |
+| Cause / Effect | Predictable / Unexpected | Cause and effect need a story. A commute, a small surprise, and a result nobody saw sit on the new line. |
+| Input / Output | Rough idea / Finished piece | Input and output are machine words. A sketch, a draft, and the thing you would hand over sit on the new line. |
+| Supply / Demand | Abundant / Scarce | Supply and demand are chart labels. A full shelf, a normal stock, and the last one left sit on the new line. |
+| Guest / Host | Wallflower / Showman | Guest and host are roles at a party. A person by the wall, a person in the conversation, and a person running the room sit on the new line. |
+| Buyer / Seller | Window shopping / Checking out | Buyer and seller are roles. Looking, deciding, and paying sit on the new line. |
+| Before / After | Unfinished / Finished | Before and after need a reference point. A half-done job, a job that needs one more pass, and a job that is done sit on the new line. |
+| More / Less | Too much / Too little | More and less need a reference point. A heaped plate, a normal serving, and a plate that is not enough sit on the new line. |
+| First / Last | Opening act / Closing act | First and last are positions in a list. The start of a show, the middle, and the last song sit on the new line. |
+| First try / Last try | Rough draft / Final draft | First try and last try are attempts. A messy draft, a revision, and the version you send sit on the new line. |
+| Left / Right | Mellow / Intense | Left and right clash with the side call. A quiet evening, a normal one, and a night that is a lot sit on the new line. |
+| In / Out | Current / Dated | In and out are a door. Something people wear now, something ordinary, and something from another decade sit on the new line. |
+| Sure thing / Coin flip | Low risk / High risk | A sure thing and a coin flip are two bets, not a line. A familiar choice, a modest gamble, and a long shot sit on the new line. |
+| Rural / Urban | Crowded / Deserted | City / Country already covers that map. A packed train, a normal street, and an empty lot sit on the new line. |
+| Success / Failure | Triumph / Disaster | Win / Lose already covers that result. A clear win, a mixed result, and a mess sit on the new line. |
+| Pass / Fail | Top marks / Poor marks | Win / Lose already covers that result. A high mark, a middle mark, and a poor one sit on the new line. |
+| Long / Short | Lengthy / Brief | Short was already the right side of Tall / Short. A long novel, a normal article, and a short note sit on the new line. |
+| Casual / Dressy | Sneakers / Dress shoes | Casual was already the right side of Formal / Casual. Sneakers, office shoes, and dress shoes sit on the new line. |
+| Soft / Hard | Plush / Scratchy | Hard was already the right side of Easy / Hard. A plush blanket, ordinary cotton, and a scratchy sweater sit on the new line. |
+| Salty / Sweet | Briny / Sugary | Sweet was already the right side of Sweet / Sour. Olives, plain crackers, and candy sit on the new line. |
+| Classic / Trendy | Timeless / Flashy | Traditional / Modern already covers that taste. A coat that never dates, a current cut, and something loud sit on the new line. |
+| Introvert / Extrovert | Reserved / Bold | Shy / Outgoing already covers that temperament. A quiet person, a person who talks when they want to, and a person who takes the room sit on the new line. |
+| Amateur / Professional | Hobby / Career | Beginner / Expert already covers skill. A weekend project, a serious hobby, and the work someone is paid for sit on the new line. |
+| Friendly / Hostile | Welcoming / Unfriendly | Kind / Mean already covers that manner. A warm hello, a neutral one, and a cold one sit on the new line. |
+| Positive / Negative | Upbeat / Gloomy | Good / Bad already covers that judgment. A bright mood, an even one, and a gloomy one sit on the new line. |
+| Popular / Unpopular | Loved / Ignored | Famous / Unknown already covers reputation. A thing people love, a thing people know, and a thing they skip sit on the new line. |
+| Team / Solo | Group effort / One person | Together / Alone already covers company. A group project, a pair, and one person sit on the new line. |
+| Ally / Rival | Teammate / Opponent | Friend / Enemy already covers that bond. A teammate, a rival you respect, and an opponent sit on the new line. |
+| Helpful / Harmful | Kind advice / Cruel advice | Kind / Mean already covers the manner. Advice that helps, advice that is mixed, and advice that hurts sit on the new line. |
+| Relaxed / Tense | Loose / Uptight | Calm / Angry already covers that mood. A loose afternoon, an ordinary one, and a person wound tight sit on the new line. |
+| Morning / Evening | School run / Night shift | Day / Night already covers that span. The school run, an afternoon errand, and a night shift sit on the new line. |
+
+A complete side is unique across the family deck. Good movie can sit next to Good. The whole side Good cannot sit on two cards.
+
+## Spicy pack
+
+Before: 263 pairs. After: 122 pairs. The shipped pack is off by default. Each original line is below.
+
+| Original | Verdict | Reason |
+| --- | --- | --- |
+| Left on read / Double texted | cut | Left on read is a status, and the pair has no middle a player can place. Original: Left on read / Double texted. |
+| Reply all / Forgot to hit send | rewrite | Reply all is one end and Forgot to hit send is the other. One normal reply belongs in the middle, so the line stayed and the wording got plainer. |
+| Group chat novel / One emoji and out | rewrite | Not a cut. Group chat novel and One emoji and out still have a middle, which is the ordinary version of the same situation. |
+| Overshared at dinner / Kept a little mystery | rewrite | Overshared at dinner is one end and Kept a little mystery is the other. A normal tip and a normal plate belongs in the middle, so the line stayed and the wording got plainer. |
+| Cried at the ad / Didn't flinch at the finale | rewrite | The old wording was a scene. The scale is the same: Cried at the ad at the left, the ordinary version of the same situation in the middle, Didn't flinch at the finale at the right. |
+| Passive-aggressive note / Said the quiet part out loud | rewrite | The pair is a real range. Left Passive-aggressive note, middle the ordinary version of the same situation, right Said the quiet part out loud. The shipped words are the plain version. |
+| Brought up an ex / Asked a better question | rewrite | Not a cut. Brought up an ex and Asked a better question still have a middle, which is the ordinary version of the same situation. |
+| Phone on the table / Phone in another room | cut | Both sides start with Phone, so they are not two ends. Original: Phone on the table / Phone in another room. |
+| Liked an old photo / Didn't even view the story | rewrite | Not a cut. Liked an old photo and Didn't even view the story still have a middle, which is one unedited photo and then the phone goes away. |
+| Unmuted by accident / Camera off on purpose | cut | The pair is a switch (Unmuted by accident / Camera off on purpose) and a switch has no middle. |
+| Reply guy energy / Left the chat | cut | Reply guy is a nickname for a kind of online reply, not an end of a scale. Original: Reply guy energy / Left the chat. |
+| Trauma dump / Kept it light | cut | Trauma dump is slang for unloading a story, not one end of a scale. Original: Trauma dump / Kept it light. |
+| We should hang sometime / Put a date on the calendar | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of We should hang sometime versus Put a date on the calendar. |
+| Soft ghost / Real goodbye | cut | Soft ghost is slang for fading out of a chat. Original: Soft ghost / Real goodbye. |
+| Humblebrag / Quiet win | cut | Humblebrag names a kind of boast, not a spot on a line. Original: Humblebrag / Quiet win. |
+| Main character commute / Blended into the crowd | cut | Main character is a meme about being the center of a scene. Original: Main character commute / Blended into the crowd. |
+| Read receipts on / Read receipts off | cut | On and off for a setting has no middle. Original: Read receipts on / Read receipts off. |
+| Voice note essay / Three word text | rewrite | Voice note essay is one end and Three word text is the other. One normal reply belongs in the middle, so the line stayed and the wording got plainer. |
+| Mentally drafted the reply / Actually replied | rewrite | Mentally drafted the reply is one end and Actually replied is the other. One normal reply belongs in the middle, so the line stayed and the wording got plainer. |
+| Seen at 2 a.m. / Asleep like a champion | rewrite | The shipped card keeps the scale and drops the flourish. Between Seen at 2 a.m. and Asleep like a champion sits a normal night and a normal morning. |
+| Drafted and deleted / Sent with confidence | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Drafted and deleted versus Sent with confidence. |
+| Sorry for the delay / Replied in four minutes | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Sorry for the delay versus Replied in four minutes. |
+| Per my last email / Human email | cut | Per my last email is a workplace catchphrase. Original: Per my last email / Human email. |
+| Circling back / Letting it go | cut | Circling back is office slang for writing again. Original: Circling back / Letting it go. |
+| Bumping this again / Taking the hint | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Bumping this again and Taking the hint. |
+| Out of office forever / Actually on vacation | cut | The pair is a joke about an autoresponder, not a scale with a middle. Original: Out of office forever / Actually on vacation. |
+| Meeting that should be an email / Email that should be a meeting | rewrite | The shipped card keeps the scale and drops the flourish. Between Meeting that should be an email and Email that should be a meeting sits a meeting that stays on the agenda. |
+| Camera on, soul off / Lens off, fully present | cut | The pair is a switch (Camera on, soul off / Lens off, fully present) and a switch has no middle. |
+| Can everyone see my screen / Shared the wrong tab | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Can everyone see my screen versus Shared the wrong tab. |
+| You are on mute / You were not on mute | cut | The two sides are one meeting mistake and the moment it is noticed. Original: You are on mute / You were not on mute. |
+| Awkward silence / Comfortable silence | rewrite | The shipped card keeps the scale and drops the flourish. Between Awkward silence and Comfortable silence sits the ordinary version of the same situation. |
+| Laughed too long / Missed the punchline | rewrite | Laughed too long is one end and Missed the punchline is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Explained the joke / Let the joke live | rewrite | The pair is a real range. Left Explained the joke, middle saying the thing once, in a plain voice, right Let the joke live. The shipped words are the plain version. |
+| Bit my tongue / Said it kindly | rewrite | This one survived as a scale. The left is Bit my tongue, the right is Said it kindly, and the middle is the ordinary version of the same situation. |
+| Smiled through it / Named it | rewrite | Smiled through it is one end and Named it is the other. A short hello and then the conversation belongs in the middle, so the line stayed and the wording got plainer. |
+| People pleaser / People boundaried | cut | People pleaser is a personality label, not a place a clue can sit. Original: People pleaser / People boundaried. |
+| Agreed while dying / Declined and meant it | rewrite | Agreed while dying is one end and Declined and meant it is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Overcommitted / Underpromised | rewrite | The old wording was a scene. The scale is the same: Overcommitted at the left, the ordinary version of the same situation in the middle, Underpromised at the right. |
+| Brought a plus one unannounced / Asked first | rewrite | The old wording was a scene. The scale is the same: Brought a plus one unannounced at the left, the ordinary version of the same situation in the middle, Asked first at the right. |
+| Showed up empty handed / Supplied the good snacks | rewrite | The old wording was a scene. The scale is the same: Showed up empty handed at the left, a normal tip and a normal plate in the middle, Supplied the good snacks at the right. |
+| Early in a weird way / Fashionably on time | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Early in a weird way and Fashionably on time. |
+| Vanished without saying bye / Did a full goodbye tour | rewrite | The old wording was a scene. The scale is the same: Vanished without saying bye at the left, the ordinary version of the same situation in the middle, Did a full goodbye tour at the right. |
+| Hugged too long / Perfect hug length | rewrite | Worth keeping. A short hello and then the conversation sits between the old sides Hugged too long and Perfect hug length. |
+| Air kiss / Real hug | rewrite | Worth keeping. A short hello and then the conversation sits between the old sides Air kiss and Real hug. |
+| Small talk marathon / Genuine conversation | rewrite | Players can place a real thing on this line. A short hello and then the conversation is the middle of Small talk marathon versus Genuine conversation. |
+| Wondered what you do / Inquired what you love | rewrite | The shipped card keeps the scale and drops the flourish. Between Wondered what you do and Inquired what you love sits the ordinary version of the same situation. |
+| Name forgotten / Name remembered | cut | Both sides start with Name, so they are not two ends. Original: Name forgotten / Name remembered. |
+| Reintroduced twice / Introduced someone well | rewrite | Not a cut. Reintroduced twice and Introduced someone well still have a middle, which is the ordinary version of the same situation. |
+| Talked over / Made space | rewrite | The pair is a real range. Left Talked over, middle a short hello and then the conversation, right Made space. The shipped words are the plain version. |
+| Center of the story / Passed the story | rewrite | Worth keeping. One unedited photo and then the phone goes away sits between the old sides Center of the story and Passed the story. |
+| One upped / Cheered | rewrite | Not a cut. One upped and Cheered still have a middle, which is the ordinary version of the same situation. |
+| Complained the whole dinner / Made the dinner | rewrite | This one survived as a scale. The left is Complained the whole dinner, the right is Made the dinner, and the middle is a normal tip and a normal plate. |
+| Split the bill badly / Split the bill fairly | cut | Both sides start with Split, so they are not two ends. Original: Split the bill badly / Split the bill fairly. |
+| Venmo request for three dollars / Treated the table | cut | The pair depends on the Venmo app. Original: Venmo request for three dollars / Treated the table. |
+| Tipped nothing / Tipped like a legend | cut | Both sides start with Tipped, so they are not two ends. Original: Tipped nothing / Tipped like a legend. |
+| Sent the food back / Ate it anyway | rewrite | This one survived as a scale. The left is Sent the food back, the right is Ate it anyway, and the middle is the ordinary version of the same situation. |
+| Reviewed the restaurant in the bathroom / Ate the meal | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Reviewed the restaurant in the bathroom and Ate the meal. |
+| Posted the plate / Put the phone away | rewrite | The old wording was a scene. The scale is the same: Posted the plate at the left, the phone in a pocket in the middle, Put the phone away at the right. |
+| Influencer angle / Candid blur | rewrite | The shipped card keeps the scale and drops the flourish. Between Influencer angle and Candid blur sits the ordinary version of the same situation. |
+| Filtered to oblivion / No filter needed | rewrite | The pair is a real range. Left Filtered to oblivion, middle one unedited photo and then the phone goes away, right No filter needed. The shipped words are the plain version. |
+| Caption that tries too hard / Normal photo | rewrite | Caption that tries too hard is one end and Normal photo is the other. One unedited photo and then the phone goes away belongs in the middle, so the line stayed and the wording got plainer. |
+| Liked by accident / Posted a thoughtful comment | rewrite | The shipped card keeps the scale and drops the flourish. Between Liked by accident and Posted a thoughtful comment sits one unedited photo and then the phone goes away. |
+| Stalked the profile / Closed the app | rewrite | Not a cut. Stalked the profile and Closed the app still have a middle, which is the phone in a pocket. |
+| Story reply novel / Story reply emoji | cut | Both sides start with Story, so they are not two ends. Original: Story reply novel / Story reply emoji. |
+| Muted their stories / Still a friend | rewrite | Muted their stories is one end and Still a friend is the other. A meeting that stays on the agenda belongs in the middle, so the line stayed and the wording got plainer. |
+| Unfollowed quietly / Unfollowed loudly | cut | Both sides start with Unfollowed, so they are not two ends. Original: Unfollowed quietly / Unfollowed loudly. |
+| Subtweet / Direct message | cut | Subtweet is platform slang for posting about someone instead of to them. Original: Subtweet / Direct message. |
+| Vague post / Clear post | rewrite | The shipped card keeps the scale and drops the flourish. Between Vague post and Clear post sits one unedited photo and then the phone goes away. |
+| Soft launch / Hard launch | cut | Soft launch and hard launch are slang for how a couple is announced. Original: Soft launch / Hard launch. |
+| It's complicated / It's actually simple | cut | The line is a relationship-status joke. Original: It's complicated / It's actually simple. |
+| Situationship / Plan | cut | Situationship is dating slang, not a plain end of a scale. Original: Situationship / Plan. |
+| Almost texted / Texted something kind | rewrite | The old wording was a scene. The scale is the same: Almost texted at the left, one normal reply in the middle, Texted something kind at the right. |
+| Jealousy spiral / Happy for them | rewrite | Jealousy spiral is one end and Happy for them is the other. The phone in a pocket belongs in the middle, so the line stayed and the wording got plainer. |
+| Compared and despaired / Stayed in your lane | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Compared and despaired and Stayed in your lane. |
+| Doomscroll / Touch grass | cut | Touch grass is a put-down, not the far end of scrolling. Original: Doomscroll / Touch grass. |
+| Another episode / Slept | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Another episode versus Slept. |
+| Revenge bedtime / Reasonable bedtime | cut | Revenge bedtime is a nickname for staying up late. Original: Revenge bedtime / Reasonable bedtime. |
+| Snoozed the alarm six times / Got up on the first one | rewrite | The pair is a real range. Left Snoozed the alarm six times, middle a normal night and a normal morning, right Got up on the first one. The shipped words are the plain version. |
+| Hit snooze as a lifestyle / Morning person by accident | rewrite | Not a cut. Hit snooze as a lifestyle and Morning person by accident still have a middle, which is the ordinary version of the same situation. |
+| Coffee before personality / Personality before coffee | rewrite | This one survived as a scale. The left is Coffee before personality, the right is Personality before coffee, and the middle is a normal night and a normal morning. |
+| Replied hangry / Grabbed a snack first | rewrite | Players can place a real thing on this line. A normal tip and a normal plate is the middle of Replied hangry versus Grabbed a snack first. |
+| Grocery shopped hungry / Grocery shopped with a list | cut | Both sides start with Grocery, so they are not two ends. Original: Grocery shopped hungry / Grocery shopped with a list. |
+| Impulse aisle / Stuck to the list | rewrite | The pair is a real range. Left Impulse aisle, middle the ordinary version of the same situation, right Stuck to the list. The shipped words are the plain version. |
+| Self checkout shame beep / Self checkout hero | cut | Both sides start with Self, so they are not two ends. Original: Self checkout shame beep / Self checkout hero. |
+| Forgot the reusable bag / Hauled all the bags | rewrite | Not a cut. Forgot the reusable bag and Hauled all the bags still have a middle, which is the ordinary version of the same situation. |
+| Online cart abandoned / Online cart triumphant | cut | Both sides start with Online, so they are not two ends. Original: Online cart abandoned / Online cart triumphant. |
+| Package a day / Mailbox empty on purpose | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Package a day and Mailbox empty on purpose. |
+| Returned nothing / Returned the regret | cut | Both sides start with Returned, so they are not two ends. Original: Returned nothing / Returned the regret. |
+| Closet full of tags / Closet you actually wear | cut | Both sides start with Closet, so they are not two ends. Original: Closet full of tags / Closet you actually wear. |
+| Outfit crisis / First outfit wins | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Outfit crisis and First outfit wins. |
+| Matching set / Whatever was clean | rewrite | The shipped card keeps the scale and drops the flourish. Between Matching set and Whatever was clean sits the ordinary version of the same situation. |
+| Athleisure forever / Dressed up for no reason | rewrite | The pair is a real range. Left Athleisure forever, middle the ordinary version of the same situation, right Dressed up for no reason. The shipped words are the plain version. |
+| Shoes that hurt / Shoes that leave | cut | Both sides start with Shoes, so they are not two ends. Original: Shoes that hurt / Shoes that leave. |
+| Overpacked / Underpacked | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Overpacked and Underpacked. |
+| Airport sprint / Airport stroll | cut | Both sides start with Airport, so they are not two ends. Original: Airport sprint / Airport stroll. |
+| Gate changed energy / Already at the new gate | rewrite | The shipped card keeps the scale and drops the flourish. Between Gate changed energy and Already at the new gate sits the ordinary version of the same situation. |
+| Middle seat fate / Window seat luck | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Middle seat fate versus Window seat luck. |
+| Reclined immediately / Checked before reclining | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Reclined immediately and Checked before reclining. |
+| Armrest war / Armrest peace | cut | Both sides start with Armrest, so they are not two ends. Original: Armrest war / Armrest peace. |
+| Cried at the movie / Pretended not to cry | rewrite | Not a cut. Cried at the movie and Pretended not to cry still have a middle, which is the ordinary version of the same situation. |
+| Spoiled the ending / Guarded the ending | rewrite | The shipped card keeps the scale and drops the flourish. Between Spoiled the ending and Guarded the ending sits the ordinary version of the same situation. |
+| Talked through the credits / Stayed for the credits | rewrite | Not a cut. Talked through the credits and Stayed for the credits still have a middle, which is a short hello and then the conversation. |
+| Explained the twist / Sat with the twist | rewrite | Not a cut. Explained the twist and Sat with the twist still have a middle, which is the ordinary version of the same situation. |
+| Picked the scary one / Picked the comfort one | cut | Both sides start with Picked, so they are not two ends. Original: Picked the scary one / Picked the comfort one. |
+| Paused to check a fact / Let the story be | rewrite | The pair is a real range. Left Paused to check a fact, middle one unedited photo and then the phone goes away, right Let the story be. The shipped words are the plain version. |
+| Binged in a weekend / Savored weekly | rewrite | Binged in a weekend is one end and Savored weekly is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Rewatched again / Finally started something new | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Rewatched again versus Finally started something new. |
+| Quoted the whole scene / Allowed the quote | rewrite | Quoted the whole scene is one end and Allowed the quote is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Hot take / Lukewarm take | rewrite | This one survived as a scale. The left is Hot take, the right is Lukewarm take, and the middle is the ordinary version of the same situation. |
+| Argued for sport / Changed your mind | rewrite | The shipped card keeps the scale and drops the flourish. Between Argued for sport and Changed your mind sits the ordinary version of the same situation. |
+| Needed the last word / Released the last word | rewrite | This one survived as a scale. The left is Needed the last word, the right is Released the last word, and the middle is the ordinary version of the same situation. |
+| Corrected grammar in public / Spared the typo | rewrite | The pair is a real range. Left Corrected grammar in public, middle the ordinary version of the same situation, right Spared the typo. The shipped words are the plain version. |
+| Well actually / Tell me more | rewrite | Well actually is one end and Tell me more is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Devil's advocate / Someone's friend | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Devil's advocate versus Someone's friend. |
+| Won the argument / Preserved the friend | rewrite | Not a cut. Won the argument and Preserved the friend still have a middle, which is saying the thing once, in a plain voice. |
+| Apologized with a but / Apologized clean | cut | Both sides start with Apologized, so they are not two ends. Original: Apologized with a but / Apologized clean. |
+| Sorry you feel that way / I was wrong | rewrite | The shipped card keeps the scale and drops the flourish. Between Sorry you feel that way and I was wrong sits the ordinary version of the same situation. |
+| Raised it at the party / Saved it for later | rewrite | The pair is a real range. Left Raised it at the party, middle the ordinary version of the same situation, right Saved it for later. The shipped words are the plain version. |
+| Group project hero / Team project ghost | cut | Ghosting names disappearing, and the pair does not give a middle. Original: Group project hero / Team project ghost. |
+| Took credit / Shared credit | rewrite | Players can place a real thing on this line. Saying the thing once, in a plain voice is the middle of Took credit versus Shared credit. |
+| Public praise / Quiet thanks | rewrite | The shipped card keeps the scale and drops the flourish. Between Public praise and Quiet thanks sits the ordinary version of the same situation. |
+| Slack novel / Slack period | cut | Both sides start with Slack, so they are not two ends. Original: Slack novel / Slack period. |
+| Status green forever / Status honest | cut | Both sides start with Status, so they are not two ends. Original: Status green forever / Status honest. |
+| Working late as a personality / Logged off | rewrite | The pair is a real range. Left Working late as a personality, middle the ordinary version of the same situation, right Logged off. The shipped words are the plain version. |
+| Out of office guilt / Vacation peace | cut | The pair is a joke about an autoresponder, not a scale with a middle. Original: Out of office guilt / Vacation peace. |
+| Calendar tetris / Empty afternoon | rewrite | The old wording was a scene. The scale is the same: Calendar tetris at the left, the ordinary version of the same situation in the middle, Empty afternoon at the right. |
+| Back to back / Proper break | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Back to back versus Proper break. |
+| Off-camera lunch / Lunch away from the desk | rewrite | The pair is a real range. Left Off-camera lunch, middle a meeting that stays on the agenda, right Lunch away from the desk. The shipped words are the plain version. |
+| Another tab of email / The tab is closed | rewrite | Another tab of email is one end and The tab is closed is the other. A meeting that stays on the agenda belongs in the middle, so the line stayed and the wording got plainer. |
+| Sunday scaries / Sunday plan | cut | Both sides start with Sunday, so they are not two ends. Original: Sunday scaries / Sunday plan. |
+| Monday meltdown / Monday momentum | cut | Both sides start with Monday, so they are not two ends. Original: Monday meltdown / Monday momentum. |
+| Drafted the rant / Deleted the rant | rewrite | Drafted the rant is one end and Deleted the rant is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Petty and precise / Generous and done | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Petty and precise versus Generous and done. |
+| Held the grudge / Dropped the grudge | rewrite | The pair is a real range. Left Held the grudge, middle the ordinary version of the same situation, right Dropped the grudge. The shipped words are the plain version. |
+| Screenshot the chat / Abandoned the chat | rewrite | Screenshot the chat is one end and Abandoned the chat is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Showed the group / Withheld the chat | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Showed the group and Withheld the chat. |
+| Inflated the moment / Shrunk the moment | rewrite | Not a cut. Inflated the moment and Shrunk the moment still have a middle, which is the ordinary version of the same situation. |
+| Spiral at midnight / Journal and sleep | rewrite | The pair is a real range. Left Spiral at midnight, middle a normal night and a normal morning, right Journal and sleep. The shipped words are the plain version. |
+| Polled the group chat / Trusted yourself | rewrite | This one survived as a scale. The left is Polled the group chat, the right is Trusted yourself, and the middle is the ordinary version of the same situation. |
+| Polled the friends / Placed the call | rewrite | Not a cut. Polled the friends and Placed the call still have a middle, which is the ordinary version of the same situation. |
+| Overthought the text / Fired the text | rewrite | Not a cut. Overthought the text and Fired the text still have a middle, which is one normal reply. |
+| Edited for forty minutes / Shipped the first draft | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Edited for forty minutes versus Shipped the first draft. |
+| Emoji apology / Actual apology | rewrite | Emoji apology is one end and Actual apology is the other. Saying the thing once, in a plain voice belongs in the middle, so the line stayed and the wording got plainer. |
+| Haha as a shield / Voiced the feeling | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Haha as a shield versus Voiced the feeling. |
+| I'm fine / I'm not fine, and that's okay | cut | Both sides start with I'm, so they are not two ends. Original: I'm fine / I'm not fine, and that's okay. |
+| Main character breakdown / Supporting character peace | cut | Main character is a meme about being the center of a scene. Original: Main character breakdown / Supporting character peace. |
+| Center of the meme / Laughing at the meme | rewrite | Center of the meme is one end and Laughing at the meme is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Roast battle / Warm roast | rewrite | The old wording was a scene. The scale is the same: Roast battle at the left, the ordinary version of the same situation in the middle, Warm roast at the right. |
+| Sarcasm as a love language / Sincerity as a love language | rewrite | The old wording was a scene. The scale is the same: Sarcasm as a love language at the left, the ordinary version of the same situation in the middle, Sincerity as a love language at the right. |
+| Bit the sarcasm / Named the kindness | rewrite | The old wording was a scene. The scale is the same: Bit the sarcasm at the left, a short hello and then the conversation in the middle, Named the kindness at the right. |
+| Too online / Touch grass champion | cut | Touch grass is a put-down, not the far end of scrolling. Original: Too online / Touch grass champion. |
+| Knew the discourse / Missed the discourse on purpose | rewrite | This one survived as a scale. The left is Knew the discourse, the right is Missed the discourse on purpose, and the middle is the ordinary version of the same situation. |
+| Had the take ready / Had no take | cut | Both sides start with Had, so they are not two ends. Original: Had the take ready / Had no take. |
+| Quote tweeted / Logged off | rewrite | Quote tweeted is one end and Logged off is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Ratio energy / Answered with care | rewrite | The pair is a real range. Left Ratio energy, middle the ordinary version of the same situation, right Answered with care. The shipped words are the plain version. |
+| Won the internet / Went outside | rewrite | The shipped card keeps the scale and drops the flourish. Between Won the internet and Went outside sits the ordinary version of the same situation. |
+| Notification badge / Cleared badge | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Notification badge and Cleared badge. |
+| Do not disturb as a lifestyle / Available and calm | rewrite | The old wording was a scene. The scale is the same: Do not disturb as a lifestyle at the left, the ordinary version of the same situation in the middle, Available and calm at the right. |
+| Last seen anxiety / Last seen peace | cut | Both sides start with Last, so they are not two ends. Original: Last seen anxiety / Last seen peace. |
+| Typing bubble terror / Typing bubble joy | cut | Both sides start with Typing, so they are not two ends. Original: Typing bubble terror / Typing bubble joy. |
+| Three dots forever / Message arrived | rewrite | Three dots forever is one end and Message arrived is the other. One normal reply belongs in the middle, so the line stayed and the wording got plainer. |
+| Stuck on delivered / Ended on a good note | rewrite | This one survived as a scale. The left is Stuck on delivered, the right is Ended on a good note, and the middle is the ordinary version of the same situation. |
+| Opened and closed / Opened and answered | cut | Both sides start with Opened, so they are not two ends. Original: Opened and closed / Opened and answered. |
+| Voice memo fear / Audio memo fan | rewrite | This one survived as a scale. The left is Voice memo fear, the right is Audio memo fan, and the middle is the ordinary version of the same situation. |
+| Unanswered call dread / Called them back | rewrite | Not a cut. Unanswered call dread and Called them back still have a middle, which is the ordinary version of the same situation. |
+| Voicemail from a parent / Voicemail you actually play | cut | Both sides start with Voicemail, so they are not two ends. Original: Voicemail from a parent / Voicemail you actually play. |
+| Family group chat mute / Family group chat hero | cut | Both sides start with Family, so they are not two ends. Original: Family group chat mute / Family group chat hero. |
+| Reacted with a thumbs up / Wrote a real sentence | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Reacted with a thumbs up versus Wrote a real sentence. |
+| Birthday post novel / Birthday text on the day | cut | Both sides start with Birthday, so they are not two ends. Original: Birthday post novel / Birthday text on the day. |
+| Overlooked the birthday / Remembered the birthday | rewrite | The shipped card keeps the scale and drops the flourish. Between Overlooked the birthday and Remembered the birthday sits the ordinary version of the same situation. |
+| Gift receipt energy / Gift they keep | cut | Both sides start with Gift, so they are not two ends. Original: Gift receipt energy / Gift they keep. |
+| Regift suspicion / Regift with a story | cut | Both sides start with Regift, so they are not two ends. Original: Regift suspicion / Regift with a story. |
+| White elephant chaos / White elephant peace | cut | Both sides start with White, so they are not two ends. Original: White elephant chaos / White elephant peace. |
+| Secret santa stress / Secret santa joy | cut | Both sides start with Secret, so they are not two ends. Original: Secret santa stress / Secret santa joy. |
+| Plus one panic / Plus one ease | cut | Both sides start with Plus, so they are not two ends. Original: Plus one panic / Plus one ease. |
+| Wedding table politics / Wedding dance floor | cut | Both sides start with Wedding, so they are not two ends. Original: Wedding table politics / Wedding dance floor. |
+| Small talk with a stranger / Stranger who became a story | rewrite | The old wording was a scene. The scale is the same: Small talk with a stranger at the left, a short hello and then the conversation in the middle, Stranger who became a story at the right. |
+| Networking smile / Party conversation | rewrite | Not a cut. Networking smile and Party conversation still have a middle, which is the ordinary version of the same situation. |
+| Business card / Follow up that happened | rewrite | This one survived as a scale. The left is Business card, the right is Follow up that happened, and the middle is the phone in a pocket. |
+| LinkedIn voice / Human voice | rewrite | The pair is a real range. Left LinkedIn voice, middle the ordinary version of the same situation, right Human voice. The shipped words are the plain version. |
+| Humble founder energy / Did the work | rewrite | Not a cut. Humble founder energy and Did the work still have a middle, which is the ordinary version of the same situation. |
+| Personal brand / Person | rewrite | The pair is a real range. Left Personal brand, middle the ordinary version of the same situation, right Person. The shipped words are the plain version. |
+| Thought leader / Thoughtful friend | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Thought leader and Thoughtful friend. |
+| Circle back forever / Closed the loop | rewrite | The pair is a real range. Left Circle back forever, middle the ordinary version of the same situation, right Closed the loop. The shipped words are the plain version. |
+| Per my last / Please and thank you | cut | Per my last email is a workplace catchphrase. Original: Per my last / Please and thank you. |
+| As an FYI / Clear ask | rewrite | This one survived as a scale. The left is As an FYI, the right is Clear ask, and the middle is the ordinary version of the same situation. |
+| Looping you in / Leaving you out on purpose, kindly | rewrite | Not a cut. Looping you in and Leaving you out on purpose, kindly still have a middle, which is the ordinary version of the same situation. |
+| Quick question that is not quick / Truly quick question | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Quick question that is not quick and Truly quick question. |
+| Got a sec / Booked the time | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Got a sec and Booked the time. |
+| Can I pick your brain / Carried a specific question | rewrite | Can I pick your brain is one end and Carried a specific question is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Coffee chat ambush / Latte chat with a point | rewrite | Worth keeping. A normal night and a normal morning sits between the old sides Coffee chat ambush and Latte chat with a point. |
+| Informational interview / Actual interview | rewrite | Informational interview is one end and Actual interview is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| We will keep your resume / Concrete next step | rewrite | This one survived as a scale. The left is We will keep your resume, the right is Concrete next step, and the middle is the ordinary version of the same situation. |
+| Ghosted by a company / Shut the tab | cut | Ghosting names disappearing, and the pair does not give a middle. Original: Ghosted by a company / Shut the tab. |
+| Negotiated / Accepted the first number | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Negotiated and Accepted the first number. |
+| Broadcast the salary / Guarded the secret | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Broadcast the salary versus Guarded the secret. |
+| PTO flex / PTO fact | cut | Both sides start with PTO, so they are not two ends. Original: PTO flex / PTO fact. |
+| Leave guilt / Leave taken | cut | Both sides start with Leave, so they are not two ends. Original: Leave guilt / Leave taken. |
+| Sick day apology / Sick day rest | cut | Both sides start with Sick, so they are not two ends. Original: Sick day apology / Sick day rest. |
+| Webcam on while ill / Webcam off, get well | cut | Both sides start with Webcam, so they are not two ends. Original: Webcam on while ill / Webcam off, get well. |
+| Work bestie / Work friend with boundaries | cut | Both sides start with Work, so they are not two ends. Original: Work bestie / Work friend with boundaries. |
+| Happy hour obligation / Chosen drinks | rewrite | The old wording was a scene. The scale is the same: Happy hour obligation at the left, the phone in a pocket in the middle, Chosen drinks at the right. |
+| Single drink and done / Lost the plot of the night | rewrite | The pair is a real range. Left Single drink and done, middle a normal tip and a normal plate, right Lost the plot of the night. The shipped words are the plain version. |
+| Hydrated / Regret | rewrite | Not a cut. Hydrated and Regret still have a middle, which is the ordinary version of the same situation. |
+| Cab home plan / Plan you used | rewrite | The pair is a real range. Left Cab home plan, middle the ordinary version of the same situation, right Plan you used. The shipped words are the plain version. |
+| Texted I am home / Neglected the text | rewrite | Texted I am home is one end and Neglected the text is the other. One normal reply belongs in the middle, so the line stayed and the wording got plainer. |
+| Next day debrief / Next day amnesia | cut | Both sides start with Next, so they are not two ends. Original: Next day debrief / Next day amnesia. |
+| Never again / See you next weekend | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Never again and See you next weekend. |
+| New year new me / Same me, better snack | rewrite | Not a cut. New year new me and Same me, better snack still have a middle, which is a normal tip and a normal plate. |
+| Resolution on day two / Habit in March | rewrite | Not a cut. Resolution on day two and Habit in March still have a middle, which is the ordinary version of the same situation. |
+| Gym selfie / Gym and leave | cut | Both sides start with Gym, so they are not two ends. Original: Gym selfie / Gym and leave. |
+| Rest day guilt / Rest day pride | cut | Both sides start with Rest, so they are not two ends. Original: Rest day guilt / Rest day pride. |
+| Steps competition / Walk with no score | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Steps competition versus Walk with no score. |
+| Protein everything / Normal lunch | rewrite | Protein everything is one end and Normal lunch is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Cleanse / Sandwich | rewrite | Cleanse is one end and Sandwich is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Detox tea / Plain water | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Detox tea and Plain water. |
+| Biohacked morning / Ordinary morning | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Biohacked morning versus Ordinary morning. |
+| Five a.m. club / Reasonable alarm | rewrite | Worth keeping. A normal night and a normal morning sits between the old sides Five a.m. club and Reasonable alarm. |
+| Inbox zero religion / Inbox good enough | cut | Both sides start with Inbox, so they are not two ends. Original: Inbox zero religion / Inbox good enough. |
+| Notes app novel / Short list | rewrite | Not a cut. Notes app novel and Short list still have a middle, which is the phone in a pocket. |
+| Color coded life / Scribble that works | rewrite | The pair is a real range. Left Color coded life, middle the ordinary version of the same situation, right Scribble that works. The shipped words are the plain version. |
+| Planner aesthetic / Planner used | cut | Both sides start with Planner, so they are not two ends. Original: Planner aesthetic / Planner used. |
+| Bullet journal abandoned / Calendar you check | rewrite | The old wording was a scene. The scale is the same: Bullet journal abandoned at the left, the ordinary version of the same situation in the middle, Calendar you check at the right. |
+| Extra app for that / The app you already have | rewrite | The pair is a real range. Left Extra app for that, middle the phone in a pocket, right The app you already have. The shipped words are the plain version. |
+| Subscription you forgot / Subscription you cancelled | cut | Both sides start with Subscription, so they are not two ends. Original: Subscription you forgot / Subscription you cancelled. |
+| Free trial trap / Free trial escaped | cut | Both sides start with Free, so they are not two ends. Original: Free trial trap / Free trial escaped. |
+| Password on a sticky / Password manager | cut | Both sides start with Password, so they are not two ends. Original: Password on a sticky / Password manager. |
+| Same password energy / Unique and long | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Same password energy and Unique and long. |
+| Two factor annoyance / Two factor relief | cut | Both sides start with Two, so they are not two ends. Original: Two factor annoyance / Two factor relief. |
+| Screenshot of a boarding pass / Boarding pass in the app | rewrite | Screenshot of a boarding pass is one end and Boarding pass in the app is the other. The phone in a pocket belongs in the middle, so the line stayed and the wording got plainer. |
+| Lost in the group photo / Cropped yourself in | rewrite | Not a cut. Lost in the group photo and Cropped yourself in still have a middle, which is one unedited photo and then the phone goes away. |
+| Tagged late / Tagged with consent | cut | Both sides start with Tagged, so they are not two ends. Original: Tagged late / Tagged with consent. |
+| Untagged yourself / Retained the photo | rewrite | Players can place a real thing on this line. One unedited photo and then the phone goes away is the middle of Untagged yourself versus Retained the photo. |
+| Archive the story / Expired the story | rewrite | Worth keeping. One unedited photo and then the phone goes away sits between the old sides Archive the story and Expired the story. |
+| Close friends list / Everyone list | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Close friends list and Everyone list. |
+| Gentle block / Clean unfollow | rewrite | The old wording was a scene. The scale is the same: Gentle block at the left, the ordinary version of the same situation in the middle, Clean unfollow at the right. |
+| Restricted / Muted and moved on | rewrite | Not a cut. Restricted and Muted and moved on still have a middle, which is a meeting that stays on the agenda. |
+| Finsta energy / Honest account | rewrite | Finsta energy is one end and Honest account is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| BeReal late / BeReal on time | cut | Both sides start with BeReal, so they are not two ends. Original: BeReal late / BeReal on time. |
+| Photo dump / Single good photo | rewrite | Not a cut. Photo dump and Single good photo still have a middle, which is one unedited photo and then the phone goes away. |
+| Carousel novel / Solo frame | rewrite | Not a cut. Carousel novel and Solo frame still have a middle, which is the ordinary version of the same situation. |
+| Caption essay / No caption | rewrite | This one survived as a scale. The left is Caption essay, the right is No caption, and the middle is the ordinary version of the same situation. |
+| Hashtag pile / Zero hashtags | rewrite | The shipped card keeps the scale and drops the flourish. Between Hashtag pile and Zero hashtags sits the ordinary version of the same situation. |
+| Engagement bait / Post for you | rewrite | Not a cut. Engagement bait and Post for you still have a middle, which is one unedited photo and then the phone goes away. |
+| Algorithm anxiety / Published and left | rewrite | The pair is a real range. Left Algorithm anxiety, middle the ordinary version of the same situation, right Published and left. The shipped words are the plain version. |
+| Viral by accident / Glad it stayed small | rewrite | The old wording was a scene. The scale is the same: Viral by accident at the left, the ordinary version of the same situation in the middle, Glad it stayed small at the right. |
+| Comment section / Locked the comments | rewrite | The shipped card keeps the scale and drops the flourish. Between Comment section and Locked the comments sits the ordinary version of the same situation. |
+| Quote tweet war / Private joke | rewrite | The old wording was a scene. The scale is the same: Quote tweet war at the left, saying the thing once, in a plain voice in the middle, Private joke at the right. |
+| Nailed the bit / Retired the bit | rewrite | The old wording was a scene. The scale is the same: Nailed the bit at the left, the ordinary version of the same situation in the middle, Retired the bit at the right. |
+| Inside joke gatekeeping / Invited someone in | rewrite | This one survived as a scale. The left is Inside joke gatekeeping, the right is Invited someone in, and the middle is saying the thing once, in a plain voice. |
+| Joke that aged badly / Retired that bit | rewrite | This one survived as a scale. The left is Joke that aged badly, the right is Retired that bit, and the middle is saying the thing once, in a plain voice. |
+| Apology tour / Private correction | rewrite | Not a cut. Apology tour and Private correction still have a middle, which is saying the thing once, in a plain voice. |
+| Notes app apology / Spoke it in person | rewrite | The pair is a real range. Left Notes app apology, middle the phone in a pocket, right Spoke it in person. The shipped words are the plain version. |
+| Public apology / Personal apology | rewrite | Worth keeping. Saying the thing once, in a plain voice sits between the old sides Public apology and Personal apology. |
+| Turned it toward you / Shifted it toward them | rewrite | Turned it toward you is one end and Shifted it toward them is the other. The ordinary version of the same situation belongs in the middle, so the line stayed and the wording got plainer. |
+| Spotlight of the toast / Raised a glass | rewrite | This one survived as a scale. The left is Spotlight of the toast, the right is Raised a glass, and the middle is the ordinary version of the same situation. |
+| Speech too long / Speech the right length | cut | Both sides start with Speech, so they are not two ends. Original: Speech too long / Speech the right length. |
+| Mic you did not drop / Mic you handed back | cut | Both sides start with Mic, so they are not two ends. Original: Mic you did not drop / Mic you handed back. |
+| Encore nobody asked for / Clean ending | rewrite | The shipped card keeps the scale and drops the flourish. Between Encore nobody asked for and Clean ending sits the ordinary version of the same situation. |
+| Final story / Saved it for the car | rewrite | The shipped card keeps the scale and drops the flourish. Between Final story and Saved it for the car sits one unedited photo and then the phone goes away. |
+| Debrief in the group chat / Debrief with yourself | cut | Both sides start with Debrief, so they are not two ends. Original: Debrief in the group chat / Debrief with yourself. |
+| Rated the night / Lived the night | rewrite | Worth keeping. The ordinary version of the same situation sits between the old sides Rated the night and Lived the night. |
+| Stars out of ten / Unscored good time | rewrite | Players can place a real thing on this line. The ordinary version of the same situation is the middle of Stars out of ten versus Unscored good time. |
+
 # Topic audit
 
 Before: 2644 pairs. After: 186 pairs. Kept: 7. Rewritten: 8. Cut: 2629.
