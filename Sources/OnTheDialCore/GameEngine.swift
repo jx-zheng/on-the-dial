@@ -209,6 +209,9 @@ public struct GameEngine: Equatable, Sendable {
     public private(set) var state: GameState
     public private(set) var undoStack: [UndoMark]
     public let seed: UInt64
+    /// When set, the next dealt target uses this centre and the pin is cleared.
+    /// Nil keeps the uniform draw. Not part of the saved match.
+    public var pinnedCenter: Double? = nil
 
     public static let undoCap = 40
 
@@ -418,7 +421,7 @@ public struct GameEngine: Equatable, Sendable {
         if !state.seenCardIDs.contains(card.id) {
             state.seenCardIDs.append(card.id)
         }
-        let center = DialProportions.randomCenter(using: &state.rng)
+        let center = nextCenter()
         round.card = card
         round.layout = DialProportions.layout(center: center)
         round.needle = 0.5
@@ -572,6 +575,14 @@ public struct GameEngine: Equatable, Sendable {
         state.winner = mark.winner
     }
 
+    private mutating func nextCenter() -> Double {
+        if let pinned = pinnedCenter {
+            pinnedCenter = nil
+            return DialProportions.randomCenter(unit: pinned)
+        }
+        return DialProportions.randomCenter(using: &state.rng)
+    }
+
     private mutating func beginRound() throws {
         guard state.phase == .setup || state.phase == .reveal else {
             throw GameError.wrongPhase(state.phase)
@@ -589,7 +600,7 @@ public struct GameEngine: Equatable, Sendable {
             state.seenCardIDs.append(card.id)
         }
         state.skipsLeft = GameEngine.skipsPerTurn
-        let center = DialProportions.randomCenter(using: &state.rng)
+        let center = nextCenter()
         let layout = DialProportions.layout(center: center)
         state.round = RoundSnapshot(
             card: card,

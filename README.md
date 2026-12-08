@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon-candidates/paper/icon-256.png" width="128" alt="On the Dial">
+  <img src="App/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" alt="On the Dial">
 </p>
 
 <h1 align="center">On the Dial</h1>
@@ -7,7 +7,7 @@
 <p align="center">Two teams share one Mac and place a clue on a hidden target.</p>
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" width="720" alt="The dial after a score">
+  <img src="docs/screenshots/hero.png" width="720" alt="The guess, with the needle mid-dial">
 </p>
 
 ## How to play

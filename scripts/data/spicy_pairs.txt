@@ -16,26 +16,26 @@ Group novel | Short text
 Awkward pause | Easy talk
 Performative | Sincere
 Messy exit | Clean goodbye
-Attention seeking | Laid back
+Attention seeking | Low profile
 Drunk text | Sober text
 Replayed it | Slept it off
 Complained | Dropped it
 Unfair split | Fair split
 Stiffed the tip | Tipped well
-Screen at dinner | Pocketed
-Filtered shot | Candid shot
+Scrolling at dinner | Pocketed
+Heavy filter | Candid shot
 Lost an hour | Set a timer
 Another episode | Fell asleep
-Snoozed | Got up
+Snoozed | Rose late
 Hungry shopping | Planned shopping
 Grabbed it | Waited a week
 Overpacked | Packed light
-Middle seat | Window seat
+Cramped row | Room to stretch
 Reclined immediately | Asked first
 Hogged the armrest | Shared the armrest
 Spoiled the ending | Kept the secret
 Talked over it | Stayed quiet
-Marathon viewing | Lights out
+Marathon viewing | Stopped early
 Last word | Let it drop
 Loud praise | Quiet thanks
 Midnight email | Signed off
@@ -43,12 +43,12 @@ Stacked meetings | Real break
 Overthought | Sent it
 Emoji sorry | Spoken apology
 Fine by text | Actually upset
-Online all day | Went outside
-Posted a quote | Closed the app
+Scrolled all day | Stepped away
+Essay post | Nothing posted
 Buzzing alerts | Silenced
-Ignored the call | Called back
+Ignored the call | Rang them
 Muted family | Replied at home
-Thumbs up | Written reply
+Sticker reply | Written reply
 Forgotten birthday | Remembered
 Office voice | Normal voice
 Personal brand | Actual person
@@ -62,19 +62,19 @@ Texted home | Forgot to text
 Spilled it all | Brief version
 Swore it off | Same plan again
 Predawn alarm | Reasonable hour
-Empty inbox | Left the inbox
+Empty inbox | Inbox untouched
 Unused planner | Used planner
-Sticky note password | Password manager
-Library computer | Your own laptop
+Guessable | Vaulted
+Watched over | Unseen screen
 Cropped out | In the frame
 Close friends post | Everyone post
 Photo pile | One good photo
 Long caption | No caption
 Hashtag pile | Bare post
-Comment fight | Comments off
+Heated thread | Kind thread
 Rated the night | Lived it
-Toast hog | Raised a glass
-Borrowed forever | Brought it back
+Monologue toast | Quick toast
+Borrowed forever | Returned it
 Sought the spotlight | Avoided the lens
 Stole the idea | Named them
 Overpromised | Delivered
@@ -92,11 +92,11 @@ Gentle tease | Cutting joke
 Ordinary look | Striking look
 Offline | Always posting
 Fresh face | Full glam
-Copycat | The real thing
+Trend follower | Own look
 Skipped the views | Refreshed the count
-Opened it | Notification still there
+Skimmed it | Reread it
 Simple to reach | Hard to reach
-Face up | Tucked away
+Glowing screen | Tucked away
 Starred mail | Buried mail
 Saved the number | Deleted the number
 Restricted them | Inner circle
@@ -104,16 +104,16 @@ Tight circle | Anyone can join
 Dimmed them | Cut them off
 Permanent post | Vanishes tonight
 Third retake | First shot
-Golden hour | Overhead light
-Already dressed | Filmed getting ready
-Food photo | Ate it
-Boasted | Played it down
+Flattering light | Harsh light
+Ready early | Rushed the prep
+Styled the plate | Ate it
+Boasted | Underplayed it
 Studied the menu | Ordered at once
 Mild opinion | Sharp opinion
 Unhinged | Composed
 Chaotic night | Orderly night
 Bad news scroll | Read a book
-Small flex | Over the top
+Small flex | Wildly extra
 Tall tale | Exact account
 Clearly bothered | Unbothered
 Reopened the fight | Changed the subject

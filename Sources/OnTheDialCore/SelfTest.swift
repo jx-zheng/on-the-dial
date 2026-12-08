@@ -68,13 +68,14 @@ public enum BuiltInSelfTest {
         let needle: Double
         switch kind {
         case .bullseye:
-            needle = layout.center
+            needle = min(1, max(0, layout.center))
         case .miss:
-            let outside = layout.edges[5] + 0.08
-            if outside <= 1 {
-                needle = outside
+            if layout.points(at: 1) == 0 {
+                needle = 1
+            } else if layout.points(at: 0) == 0 {
+                needle = 0
             } else {
-                needle = max(0, layout.edges[0] - 0.08)
+                needle = 0
             }
         }
         try engine.setNeedle(needle)
@@ -121,22 +122,33 @@ public enum BuiltInSelfTest {
         return nil
     }
 
+    /// An on-dial needle for `band`. Outer bands clipped off a rim are skipped.
+    private static func needle(on layout: TargetLayout, band: Int) -> Double {
+        if band == 4 {
+            let onDial = min(1, max(0, layout.center))
+            if layout.points(at: onDial) == 4 { return onDial }
+        }
+        if band == 0 {
+            if layout.points(at: 0) == 0 { return 0 }
+            if layout.points(at: 1) == 0 { return 1 }
+        }
+        for slice in layout.bands where slice.points == band {
+            let lower = max(0, slice.lower)
+            let upper = min(1, slice.upper)
+            if upper - lower > 1e-6 {
+                let mid = (lower + upper) / 2
+                if layout.points(at: mid) == band { return mid }
+            }
+        }
+        return min(1, max(0, layout.center))
+    }
+
     private static func scriptBand(_ engine: inout GameEngine, band: Int, opponentCorrect: Bool) throws {
         if engine.state.phase == .setup { try engine.startGame() }
         try engine.showTarget()
         try engine.hideTarget()
         guard let layout = engine.state.round?.layout else { throw GameError.noRound }
-        let needle: Double
-        if band == 0 {
-            let outside = layout.edges[5] + 0.05
-            needle = outside <= 1 ? outside : max(0, layout.edges[0] - 0.05)
-        } else if band == 4 {
-            needle = layout.center
-        } else if band == 3 {
-            needle = (layout.edges[1] + layout.edges[2]) / 2
-        } else {
-            needle = (layout.edges[0] + layout.edges[1]) / 2
-        }
+        let needle = needle(on: layout, band: band)
         try engine.setNeedle(needle)
         try engine.lockIn()
         let side = Scoring.correctSide(needle: needle, center: layout.center) ?? .left

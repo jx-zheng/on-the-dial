@@ -116,19 +116,33 @@ def scale_to(pixels: bytearray, width: int, height: int, target: int) -> tuple[i
     return target, new_h, out
 
 
-def frame(pixels: bytearray, width: int, height: int, pad: int = 56) -> tuple[int, int, bytes]:
+def frame(pixels: bytearray, width: int, height: int, pad: int = 72) -> tuple[int, int, bytes]:
+    """Neutral ground that reads in light mode, with one soft window shadow."""
     out_w = width + pad * 2
     out_h = height + pad * 2
     canvas = bytearray(out_w * out_h * 4)
-    # Soft shadow under the window, same offset on every shot.
+    # Warm grey, dark enough that a white window still has an edge.
+    bg = (214, 211, 206, 255)
+    for i in range(0, len(canvas), 4):
+        canvas[i : i + 4] = bytes(bg)
+    shadow = bytearray(out_w * out_h)
+    ox, oy = 0, 14
     for y in range(height):
+        row = (y + pad + oy) * out_w
         for x in range(width):
-            for oy, ox, alpha in ((10, 0, 28), (6, 0, 22), (3, 0, 18)):
-                sy = y + pad + oy
-                sx = x + pad + ox
-                if 0 <= sy < out_h and 0 <= sx < out_w:
-                    i = (sy * out_w + sx) * 4
-                    canvas[i + 3] = min(255, canvas[i + 3] + alpha)
+            sx = x + pad + ox
+            sy = y + pad + oy
+            if 0 <= sx < out_w and 0 <= sy < out_h:
+                shadow[row + sx] = 180
+    blur(shadow, out_w, out_h, radius=18)
+    for y in range(out_h):
+        for x in range(out_w):
+            alpha = shadow[y * out_w + x] / 255
+            if alpha <= 0:
+                continue
+            i = (y * out_w + x) * 4
+            for c in range(3):
+                canvas[i + c] = int(canvas[i + c] * (1 - alpha * 0.45))
     for y in range(height):
         for x in range(width):
             src = (y * width + x) * 4
@@ -137,8 +151,37 @@ def frame(pixels: bytearray, width: int, height: int, pad: int = 56) -> tuple[in
     return out_w, out_h, bytes(canvas)
 
 
+def blur(alpha: bytearray, width: int, height: int, radius: int) -> None:
+    if radius <= 0:
+        return
+    tmp = bytearray(width * height)
+    span = radius * 2 + 1
+    for y in range(height):
+        run = 0
+        for x in range(-radius, width):
+            add = x + radius
+            sub = x - radius - 1
+            if add < width:
+                run += alpha[y * width + add]
+            if sub >= 0:
+                run -= alpha[y * width + sub]
+            if x >= 0:
+                tmp[y * width + x] = run // span
+    for x in range(width):
+        run = 0
+        for y in range(-radius, height):
+            add = y + radius
+            sub = y - radius - 1
+            if add < height:
+                run += tmp[add * width + x]
+            if sub >= 0:
+                run -= tmp[sub * width + x]
+            if y >= 0:
+                alpha[y * width + x] = run // span
+
+
 SHOTS = {
-    "hero": ("light", "reveal-score"),
+    "hero": ("light", "team-guessing"),
     "clue-light": ("light", "psychic-reveal"),
     "clue-dark": ("dark", "psychic-reveal"),
     "guess-light": ("light", "team-guessing"),
@@ -147,6 +190,8 @@ SHOTS = {
     "call-dark": ("dark", "opponent-call"),
     "reveal-light": ("light", "reveal-score"),
     "reveal-dark": ("dark", "reveal-score"),
+    "edge-light": ("light", "edge-reveal"),
+    "edge-dark": ("dark", "edge-reveal"),
 }
 
 
@@ -158,12 +203,16 @@ def main() -> None:
     for _name, (appearance, shot) in SHOTS.items():
         path = source / f"{appearance}-{shot}.png"
         if not path.is_file():
+            if shot == "edge-reveal":
+                continue
             raise SystemExit(f"missing {path}")
         width, height, pixels = read_png(path)
         loaded[(appearance, shot)] = (width, height, pixels)
         widths.append(width)
     target = max(widths)
     for name, key in SHOTS.items():
+        if key not in loaded:
+            continue
         width, height, pixels = loaded[key]
         width, height, pixels = scale_to(pixels, width, height, target)
         out_w, out_h, framed = frame(pixels, width, height)

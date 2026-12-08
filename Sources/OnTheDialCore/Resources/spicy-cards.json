@@ -94,7 +94,7 @@
     {
       "id": "s0019",
       "left": "Attention seeking",
-      "right": "Laid back"
+      "right": "Low profile"
     },
     {
       "id": "s0020",
@@ -123,12 +123,12 @@
     },
     {
       "id": "s0025",
-      "left": "Screen at dinner",
+      "left": "Scrolling at dinner",
       "right": "Pocketed"
     },
     {
       "id": "s0026",
-      "left": "Filtered shot",
+      "left": "Heavy filter",
       "right": "Candid shot"
     },
     {
@@ -144,7 +144,7 @@
     {
       "id": "s0029",
       "left": "Snoozed",
-      "right": "Got up"
+      "right": "Rose late"
     },
     {
       "id": "s0030",
@@ -163,8 +163,8 @@
     },
     {
       "id": "s0033",
-      "left": "Middle seat",
-      "right": "Window seat"
+      "left": "Cramped row",
+      "right": "Room to stretch"
     },
     {
       "id": "s0034",
@@ -189,7 +189,7 @@
     {
       "id": "s0038",
       "left": "Marathon viewing",
-      "right": "Lights out"
+      "right": "Stopped early"
     },
     {
       "id": "s0039",
@@ -228,13 +228,13 @@
     },
     {
       "id": "s0046",
-      "left": "Online all day",
-      "right": "Went outside"
+      "left": "Scrolled all day",
+      "right": "Stepped away"
     },
     {
       "id": "s0047",
-      "left": "Posted a quote",
-      "right": "Closed the app"
+      "left": "Essay post",
+      "right": "Nothing posted"
     },
     {
       "id": "s0048",
@@ -244,7 +244,7 @@
     {
       "id": "s0049",
       "left": "Ignored the call",
-      "right": "Called back"
+      "right": "Rang them"
     },
     {
       "id": "s0050",
@@ -253,7 +253,7 @@
     },
     {
       "id": "s0051",
-      "left": "Thumbs up",
+      "left": "Sticker reply",
       "right": "Written reply"
     },
     {
@@ -324,7 +324,7 @@
     {
       "id": "s0065",
       "left": "Empty inbox",
-      "right": "Left the inbox"
+      "right": "Inbox untouched"
     },
     {
       "id": "s0066",
@@ -333,13 +333,13 @@
     },
     {
       "id": "s0067",
-      "left": "Sticky note password",
-      "right": "Password manager"
+      "left": "Guessable",
+      "right": "Vaulted"
     },
     {
       "id": "s0068",
-      "left": "Library computer",
-      "right": "Your own laptop"
+      "left": "Watched over",
+      "right": "Unseen screen"
     },
     {
       "id": "s0069",
@@ -368,8 +368,8 @@
     },
     {
       "id": "s0074",
-      "left": "Comment fight",
-      "right": "Comments off"
+      "left": "Heated thread",
+      "right": "Kind thread"
     },
     {
       "id": "s0075",
@@ -378,13 +378,13 @@
     },
     {
       "id": "s0076",
-      "left": "Toast hog",
-      "right": "Raised a glass"
+      "left": "Monologue toast",
+      "right": "Quick toast"
     },
     {
       "id": "s0077",
       "left": "Borrowed forever",
-      "right": "Brought it back"
+      "right": "Returned it"
     },
     {
       "id": "s0078",
@@ -473,8 +473,8 @@
     },
     {
       "id": "s0095",
-      "left": "Copycat",
-      "right": "The real thing"
+      "left": "Trend follower",
+      "right": "Own look"
     },
     {
       "id": "s0096",
@@ -483,8 +483,8 @@
     },
     {
       "id": "s0097",
-      "left": "Opened it",
-      "right": "Notification still there"
+      "left": "Skimmed it",
+      "right": "Reread it"
     },
     {
       "id": "s0098",
@@ -493,7 +493,7 @@
     },
     {
       "id": "s0099",
-      "left": "Face up",
+      "left": "Glowing screen",
       "right": "Tucked away"
     },
     {
@@ -533,23 +533,23 @@
     },
     {
       "id": "s0107",
-      "left": "Golden hour",
-      "right": "Overhead light"
+      "left": "Flattering light",
+      "right": "Harsh light"
     },
     {
       "id": "s0108",
-      "left": "Already dressed",
-      "right": "Filmed getting ready"
+      "left": "Ready early",
+      "right": "Rushed the prep"
     },
     {
       "id": "s0109",
-      "left": "Food photo",
+      "left": "Styled the plate",
       "right": "Ate it"
     },
     {
       "id": "s0110",
       "left": "Boasted",
-      "right": "Played it down"
+      "right": "Underplayed it"
     },
     {
       "id": "s0111",
@@ -579,7 +579,7 @@
     {
       "id": "s0116",
       "left": "Small flex",
-      "right": "Over the top"
+      "right": "Wildly extra"
     },
     {
       "id": "s0117",

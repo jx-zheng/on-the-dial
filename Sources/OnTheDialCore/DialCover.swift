@@ -37,8 +37,8 @@ public enum DialCover {
     ) -> [BandInk.RGB] {
         let cover = color(dark: dark)
         let hidden = hidesTarget(in: phase)
-        let start = layout.edges[0]
-        let end = layout.edges[layout.edges.count - 1]
+        let start = min(1, max(0, layout.edges[0]))
+        let end = min(1, max(0, layout.edges[layout.edges.count - 1]))
         let count = max(1, samples)
         return (0..<count).map { index in
             let t = start + (end - start) * (Double(index) + 0.5) / Double(count)

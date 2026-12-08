@@ -16,21 +16,32 @@ final class RulesTests: XCTestCase {
     }
 
     private func needle(_ layout: TargetLayout, _ kind: String) -> Double {
-        switch kind {
-        case "4":
-            return layout.center
-        case "3":
-            return (layout.edges[1] + layout.edges[2]) / 2
-        case "2":
-            return (layout.edges[0] + layout.edges[1]) / 2
-        case "0":
-            let right = layout.edges[5] + 0.04
-            if right <= 1 { return right }
-            return max(0, layout.edges[0] - 0.04)
-        default:
-            XCTFail("unknown kind \(kind)")
-            return layout.center
+        let band = Int(kind) ?? -1
+        if let spot = visibleScore(layout, band) {
+            return spot
         }
+        XCTFail("no on-dial point scores \(kind)")
+        return min(1, max(0, layout.center))
+    }
+
+    /// A point on the dial that scores `band`, including when outer bands are clipped off a rim.
+    private func visibleScore(_ layout: TargetLayout, _ band: Int) -> Double? {
+        if band == 4 {
+            let onDial = min(1, max(0, layout.center))
+            if layout.points(at: onDial) == 4 { return onDial }
+        }
+        if band == 0 {
+            if layout.points(at: 0) == 0 { return 0 }
+            if layout.points(at: 1) == 0 { return 1 }
+        }
+        for slice in layout.bands where slice.points == band {
+            let lower = max(0, slice.lower)
+            let upper = min(1, slice.upper)
+            guard upper - lower > 1e-6 else { continue }
+            let mid = (lower + upper) / 2
+            if layout.points(at: mid) == band { return mid }
+        }
+        return nil
     }
 
     @discardableResult
@@ -90,13 +101,82 @@ final class RulesTests: XCTestCase {
 
     func testRandomCentersAlwaysFit() {
         var rng = SeededRNG(seed: 99)
-        for _ in 0..<200 {
+        var lowest = 1.0
+        var highest = 0.0
+        for _ in 0..<4000 {
             let center = DialProportions.randomCenter(using: &rng)
+            lowest = min(lowest, center)
+            highest = max(highest, center)
             let layout = DialProportions.layout(center: center)
-            XCTAssertGreaterThanOrEqual(layout.edges[0], -1e-9)
-            XCTAssertLessThanOrEqual(layout.edges[5], 1 + 1e-9)
-            XCTAssertEqual(layout.points(at: layout.center), 4)
+            XCTAssertGreaterThanOrEqual(center, 0)
+            XCTAssertLessThanOrEqual(center, 1)
+            XCTAssertEqual(layout.points(at: min(1, max(0, layout.center))), 4)
+            for band in layout.visibleBands {
+                XCTAssertGreaterThanOrEqual(band.lower, 0)
+                XCTAssertLessThanOrEqual(band.upper, 1)
+                XCTAssertGreaterThan(band.upper, band.lower)
+            }
         }
+        XCTAssertLessThan(lowest, 0.01)
+        XCTAssertGreaterThan(highest, 0.99)
+    }
+
+    func testEdgeTargetsScoreFourAndDoNotWrap() {
+        struct FixedUnit: DialRandomSource {
+            var value: Double
+            mutating func nextUnit() -> Double { value }
+        }
+        var zero = FixedUnit(value: 0)
+        var top = FixedUnit(value: (9007199254740992 - 1) / 9007199254740992)
+        XCTAssertEqual(DialProportions.randomCenter(using: &zero), 0, accuracy: 1e-12)
+        XCTAssertEqual(DialProportions.randomCenter(using: &top), 1, accuracy: 1e-9)
+        XCTAssertEqual(DialProportions.randomCenter(unit: 0), 0)
+        XCTAssertEqual(DialProportions.randomCenter(unit: 1), 1)
+        XCTAssertEqual(DialProportions.randomCenter(unit: .nan), 0)
+
+        let left = DialProportions.layout(center: 0)
+        XCTAssertEqual(left.center, 0, accuracy: 1e-12)
+        XCTAssertLessThan(left.edges[0], 0)
+        XCTAssertEqual(left.points(at: 0), 4)
+        XCTAssertEqual(left.points(at: left.edges[3]), 4)
+        XCTAssertEqual(left.points(at: (left.edges[3] + left.edges[4]) / 2), 3)
+        XCTAssertEqual(left.points(at: (left.edges[4] + left.edges[5]) / 2), 2)
+        XCTAssertEqual(left.points(at: left.edges[5]), 2)
+        XCTAssertEqual(left.points(at: left.edges[5] + 0.01), 0)
+        XCTAssertEqual(left.points(at: 1), 0)
+        XCTAssertEqual(left.points(at: .nan), 0)
+        let leftVisible = left.visibleBands
+        XCTAssertEqual(leftVisible.first?.points, 4)
+        XCTAssertEqual(leftVisible.first?.lower ?? -1, 0, accuracy: 1e-12)
+        XCTAssertTrue(leftVisible.allSatisfy { $0.lower >= 0 && $0.upper <= 1 })
+        XCTAssertFalse(leftVisible.contains { $0.points == 2 && $0.lower < 0.01 && $0.upper < left.edges[3] })
+        let leftScore = Scoring.evaluate(needle: 0, layout: left, call: .right)
+        XCTAssertEqual(leftScore.active, 4)
+        XCTAssertEqual(leftScore.opponent, 0)
+        let leftThree = Scoring.evaluate(
+            needle: (left.edges[3] + left.edges[4]) / 2,
+            layout: left,
+            call: .left
+        )
+        XCTAssertEqual(leftThree.active, 3)
+        XCTAssertEqual(leftThree.opponent, 1)
+        XCTAssertEqual(leftThree.correctSide, .left)
+
+        let right = DialProportions.layout(center: 1)
+        XCTAssertEqual(right.center, 1, accuracy: 1e-12)
+        XCTAssertGreaterThan(right.edges[5], 1)
+        XCTAssertEqual(right.points(at: 1), 4)
+        XCTAssertEqual(right.points(at: right.edges[2]), 4)
+        XCTAssertEqual(right.points(at: (right.edges[1] + right.edges[2]) / 2), 3)
+        XCTAssertEqual(right.points(at: (right.edges[0] + right.edges[1]) / 2), 2)
+        XCTAssertEqual(right.points(at: 0), 0)
+        XCTAssertEqual(right.points(at: right.edges[0] - 0.01), 0)
+        let rightVisible = right.visibleBands
+        XCTAssertEqual(rightVisible.last?.points, 4)
+        XCTAssertEqual(rightVisible.last?.upper ?? -1, 1, accuracy: 1e-12)
+        let rightScore = Scoring.evaluate(needle: 1, layout: right, call: .left)
+        XCTAssertEqual(rightScore.active, 4)
+        XCTAssertEqual(rightScore.opponent, 0)
     }
 
     func testBoundariesAwardTheBetterScore() {

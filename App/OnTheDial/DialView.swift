@@ -105,7 +105,7 @@ struct DialView: View {
         }
         context.stroke(ticks, with: .color(Color.primary), lineWidth: 1.2)
         if showsTarget, let layout {
-            for band in layout.bands {
+            for band in layout.visibleBands {
                 let path = arc(from: band.lower, to: band.upper, size: size)
                 context.stroke(
                     path,
@@ -164,7 +164,7 @@ struct DialView: View {
 
     private func bandLabels(layout: TargetLayout, size: CGSize) -> some View {
         ZStack {
-            ForEach(Array(layout.bands.enumerated()), id: \.offset) { _, band in
+            ForEach(Array(layout.visibleBands.enumerated()), id: \.offset) { _, band in
                 let mid = (band.lower + band.upper) / 2
                 let spot = point(mid, size: size, scale: 1.0)
                 Text("\(band.points)")

@@ -103,8 +103,8 @@
     },
     {
       "id": "f0021",
-      "left": "Strong",
-      "right": "Weak"
+      "left": "Firm grip",
+      "right": "Limp grip"
     },
     {
       "id": "f0022",
@@ -173,8 +173,8 @@
     },
     {
       "id": "f0035",
-      "left": "Real",
-      "right": "Fake"
+      "left": "Belly laugh",
+      "right": "Polite chuckle"
     },
     {
       "id": "f0036",
@@ -193,13 +193,13 @@
     },
     {
       "id": "f0039",
-      "left": "Indoor",
-      "right": "Outdoor"
+      "left": "Street level",
+      "right": "Penthouse"
     },
     {
       "id": "f0040",
       "left": "Hallway rumor",
-      "right": "Front page news"
+      "right": "Headline news"
     },
     {
       "id": "f0041",
@@ -208,8 +208,8 @@
     },
     {
       "id": "f0042",
-      "left": "Local",
-      "right": "Foreign"
+      "left": "Comfort food",
+      "right": "Adventurous bite"
     },
     {
       "id": "f0043",
@@ -218,8 +218,8 @@
     },
     {
       "id": "f0044",
-      "left": "Loved",
-      "right": "Ignored"
+      "left": "Singled out",
+      "right": "Overlooked"
     },
     {
       "id": "f0045",
@@ -253,8 +253,8 @@
     },
     {
       "id": "f0051",
-      "left": "Funny",
-      "right": "Boring"
+      "left": "Playful tone",
+      "right": "Stern tone"
     },
     {
       "id": "f0052",
@@ -278,8 +278,8 @@
     },
     {
       "id": "f0056",
-      "left": "Rich",
-      "right": "Poor"
+      "left": "Well rested",
+      "right": "Sleep deprived"
     },
     {
       "id": "f0057",
@@ -323,8 +323,8 @@
     },
     {
       "id": "f0065",
-      "left": "Homemade",
-      "right": "Takeout"
+      "left": "Eaten standing",
+      "right": "Eaten seated"
     },
     {
       "id": "f0066",
@@ -333,8 +333,8 @@
     },
     {
       "id": "f0067",
-      "left": "Breakfast",
-      "right": "Dinner"
+      "left": "Tasted it",
+      "right": "Could not finish"
     },
     {
       "id": "f0068",
@@ -343,8 +343,8 @@
     },
     {
       "id": "f0069",
-      "left": "Simple",
-      "right": "Complicated"
+      "left": "Firm deadline",
+      "right": "Loose deadline"
     },
     {
       "id": "f0070",
@@ -378,8 +378,8 @@
     },
     {
       "id": "f0076",
-      "left": "North",
-      "right": "South"
+      "left": "Coastal",
+      "right": "Inland"
     },
     {
       "id": "f0077",
@@ -388,18 +388,18 @@
     },
     {
       "id": "f0078",
-      "left": "Up",
-      "right": "Down"
+      "left": "Spry",
+      "right": "Stiff-jointed"
     },
     {
       "id": "f0079",
-      "left": "Front",
-      "right": "Back"
+      "left": "Ahead of schedule",
+      "right": "Behind schedule"
     },
     {
       "id": "f0080",
-      "left": "Start",
-      "right": "Finish"
+      "left": "Rusty",
+      "right": "In practice"
     },
     {
       "id": "f0081",
@@ -413,8 +413,8 @@
     },
     {
       "id": "f0083",
-      "left": "Fiction",
-      "right": "Nonfiction"
+      "left": "Secondhand",
+      "right": "Firsthand"
     },
     {
       "id": "f0084",
@@ -423,8 +423,8 @@
     },
     {
       "id": "f0085",
-      "left": "Best friend",
-      "right": "Worst enemy"
+      "left": "Trusted",
+      "right": "Distrusted"
     },
     {
       "id": "f0086",
@@ -473,8 +473,8 @@
     },
     {
       "id": "f0095",
-      "left": "Followed the recipe",
-      "right": "Improvised dinner"
+      "left": "Bitter",
+      "right": "Honeyed"
     },
     {
       "id": "f0096",
@@ -484,7 +484,7 @@
     {
       "id": "f0097",
       "left": "Takes charge",
-      "right": "Hangs back"
+      "right": "Waits their turn"
     },
     {
       "id": "f0098",
@@ -493,8 +493,8 @@
     },
     {
       "id": "f0099",
-      "left": "Weekday",
-      "right": "Weekend"
+      "left": "Nothing booked",
+      "right": "Booked solid"
     },
     {
       "id": "f0100",
@@ -573,18 +573,18 @@
     },
     {
       "id": "f0115",
-      "left": "Current",
-      "right": "Dated"
+      "left": "Mass appeal",
+      "right": "Niche taste"
     },
     {
       "id": "f0116",
-      "left": "Top",
-      "right": "Bottom"
+      "left": "Peak season",
+      "right": "Off season"
     },
     {
       "id": "f0117",
-      "left": "New",
-      "right": "Used"
+      "left": "Pristine",
+      "right": "Battered"
     },
     {
       "id": "f0118",
@@ -603,13 +603,13 @@
     },
     {
       "id": "f0121",
-      "left": "Free",
-      "right": "Paid"
+      "left": "No tip",
+      "right": "Lavish tip"
     },
     {
       "id": "f0122",
-      "left": "Luxury",
-      "right": "Basic"
+      "left": "Spacious seat",
+      "right": "Cramped seat"
     },
     {
       "id": "f0123",
@@ -658,18 +658,18 @@
     },
     {
       "id": "f0132",
-      "left": "All",
-      "right": "None"
+      "left": "Matched set",
+      "right": "Mismatched"
     },
     {
       "id": "f0133",
-      "left": "Top marks",
+      "left": "High marks",
       "right": "Poor marks"
     },
     {
       "id": "f0134",
-      "left": "By the book",
-      "right": "Makes own rules"
+      "left": "Holds their tongue",
+      "right": "Voices it"
     },
     {
       "id": "f0135",
@@ -683,18 +683,18 @@
     },
     {
       "id": "f0137",
-      "left": "Drip",
-      "right": "Gush"
+      "left": "Faint pulse",
+      "right": "Pounding pulse"
     },
     {
       "id": "f0138",
-      "left": "Frowned on",
-      "right": "Strictly banned"
+      "left": "Encouraged",
+      "right": "Forbidden"
     },
     {
       "id": "f0139",
-      "left": "Original",
-      "right": "Copy"
+      "left": "Hand signed",
+      "right": "Printed name"
     },
     {
       "id": "f0140",
@@ -708,13 +708,13 @@
     },
     {
       "id": "f0142",
-      "left": "Wanted",
-      "right": "Unwanted"
+      "left": "Hoped for",
+      "right": "Dreaded"
     },
     {
       "id": "f0143",
-      "left": "Loose thread",
-      "right": "Tight knot"
+      "left": "Frayed hem",
+      "right": "Intact seam"
     },
     {
       "id": "f0144",
@@ -749,7 +749,7 @@
     {
       "id": "f0150",
       "left": "Barefoot",
-      "right": "Bundled up"
+      "right": "Bundled warm"
     },
     {
       "id": "f0151",
@@ -778,8 +778,8 @@
     },
     {
       "id": "f0156",
-      "left": "Tight budget",
-      "right": "Money to burn"
+      "left": "Uses leftovers",
+      "right": "Throws them out"
     },
     {
       "id": "f0157",
@@ -788,8 +788,8 @@
     },
     {
       "id": "f0158",
-      "left": "Visible",
-      "right": "Invisible"
+      "left": "Camouflaged",
+      "right": "Stands out"
     },
     {
       "id": "f0159",
@@ -818,8 +818,8 @@
     },
     {
       "id": "f0164",
-      "left": "Patched it up",
-      "right": "Tore it down"
+      "left": "Patched it",
+      "right": "Demolished it"
     },
     {
       "id": "f0165",
@@ -833,8 +833,8 @@
     },
     {
       "id": "f0167",
-      "left": "Believe",
-      "right": "Doubt"
+      "left": "Still backing it",
+      "right": "Walked away"
     },
     {
       "id": "f0168",
@@ -853,8 +853,8 @@
     },
     {
       "id": "f0171",
-      "left": "Kiddie pool",
-      "right": "Open ocean"
+      "left": "Low tide",
+      "right": "High tide"
     },
     {
       "id": "f0172",
@@ -863,8 +863,8 @@
     },
     {
       "id": "f0173",
-      "left": "Abundant",
-      "right": "Scarce"
+      "left": "Ample time",
+      "right": "No time remaining"
     },
     {
       "id": "f0174",
@@ -873,8 +873,8 @@
     },
     {
       "id": "f0175",
-      "left": "Background extra",
-      "right": "Lead role"
+      "left": "Background hum",
+      "right": "Dominant sound"
     },
     {
       "id": "f0176",
@@ -908,8 +908,8 @@
     },
     {
       "id": "f0182",
-      "left": "Liquid",
-      "right": "Solid"
+      "left": "Runny",
+      "right": "Firmly set"
     },
     {
       "id": "f0183",
@@ -968,8 +968,8 @@
     },
     {
       "id": "f0194",
-      "left": "Saltwater",
-      "right": "Fresh water"
+      "left": "Hard water",
+      "right": "Soft water"
     },
     {
       "id": "f0195",
@@ -993,8 +993,8 @@
     },
     {
       "id": "f0199",
-      "left": "Concrete",
-      "right": "Abstract"
+      "left": "Numbered",
+      "right": "Hand-wavy"
     },
     {
       "id": "f0200",
@@ -1008,13 +1008,13 @@
     },
     {
       "id": "f0202",
-      "left": "Handwritten",
-      "right": "Typed"
+      "left": "Cursive",
+      "right": "Block print"
     },
     {
       "id": "f0203",
-      "left": "Full color",
-      "right": "Black and white"
+      "left": "Sun-bleached",
+      "right": "Deep dyed"
     },
     {
       "id": "f0204",
@@ -1028,8 +1028,8 @@
     },
     {
       "id": "f0206",
-      "left": "Acoustic",
-      "right": "Electric"
+      "left": "Dry signal",
+      "right": "Heavy effects"
     },
     {
       "id": "f0207",
@@ -1038,13 +1038,13 @@
     },
     {
       "id": "f0208",
-      "left": "Homegrown",
-      "right": "Store-bought"
+      "left": "Picked today",
+      "right": "Long-hauled"
     },
     {
       "id": "f0209",
-      "left": "Mild cheddar",
-      "right": "Aged cheddar"
+      "left": "Creamy cheese",
+      "right": "Crumbly cheese"
     },
     {
       "id": "f0210",
@@ -1108,13 +1108,13 @@
     },
     {
       "id": "f0222",
-      "left": "Brutal film",
-      "right": "Gentle film"
+      "left": "Shown on screen",
+      "right": "Only implied"
     },
     {
       "id": "f0223",
-      "left": "Romantic",
-      "right": "Platonic"
+      "left": "Charged",
+      "right": "Easygoing"
     },
     {
       "id": "f0224",
@@ -1123,18 +1123,18 @@
     },
     {
       "id": "f0225",
-      "left": "Early rehearsal",
-      "right": "Opening night"
+      "left": "Stage fright",
+      "right": "At home onstage"
     },
     {
       "id": "f0226",
-      "left": "Live show",
-      "right": "Studio recording"
+      "left": "One take",
+      "right": "Dozens of takes"
     },
     {
       "id": "f0227",
-      "left": "Jam session",
-      "right": "Scripted play"
+      "left": "Sing-along",
+      "right": "Band only"
     },
     {
       "id": "f0228",
@@ -1143,18 +1143,18 @@
     },
     {
       "id": "f0229",
-      "left": "Toy car",
-      "right": "Real car"
+      "left": "Pocketable",
+      "right": "Too bulky"
     },
     {
       "id": "f0230",
-      "left": "Sparse room",
-      "right": "Ornate room"
+      "left": "Bare walls",
+      "right": "Gallery walls"
     },
     {
       "id": "f0231",
-      "left": "Symmetrical",
-      "right": "Lopsided"
+      "left": "Hung level",
+      "right": "Hung crooked"
     },
     {
       "id": "f0232",
@@ -1178,8 +1178,8 @@
     },
     {
       "id": "f0236",
-      "left": "Veteran",
-      "right": "New arrival"
+      "left": "Has the keys",
+      "right": "Waiting on access"
     },
     {
       "id": "f0237",
@@ -1193,8 +1193,8 @@
     },
     {
       "id": "f0239",
-      "left": "Flat fare",
-      "right": "Running meter"
+      "left": "Menu price",
+      "right": "Surprise fees"
     },
     {
       "id": "f0240",
@@ -1213,8 +1213,8 @@
     },
     {
       "id": "f0243",
-      "left": "Treasured gift",
-      "right": "Passed along"
+      "left": "Kept on display",
+      "right": "Given away"
     },
     {
       "id": "f0244",
@@ -1238,13 +1238,13 @@
     },
     {
       "id": "f0248",
-      "left": "Filling",
-      "right": "Still hungry"
+      "left": "Satisfied",
+      "right": "Peckish"
     },
     {
       "id": "f0249",
-      "left": "Balanced plate",
-      "right": "Only fries"
+      "left": "Colorful plate",
+      "right": "Beige plate"
     },
     {
       "id": "f0250",
@@ -1253,8 +1253,8 @@
     },
     {
       "id": "f0251",
-      "left": "Floral",
-      "right": "Earthy"
+      "left": "Cooling",
+      "right": "Warming"
     },
     {
       "id": "f0252",
@@ -1263,8 +1263,8 @@
     },
     {
       "id": "f0253",
-      "left": "Pickled",
-      "right": "Garden fresh"
+      "left": "Long fermented",
+      "right": "Newly made"
     },
     {
       "id": "f0254",
@@ -1273,8 +1273,8 @@
     },
     {
       "id": "f0255",
-      "left": "Family style",
-      "right": "Individual plates"
+      "left": "Passed around",
+      "right": "Plated for you"
     },
     {
       "id": "f0256",
@@ -1313,13 +1313,13 @@
     },
     {
       "id": "f0263",
-      "left": "Pampered pet",
-      "right": "Working animal"
+      "left": "Velcro pet",
+      "right": "Independent pet"
     },
     {
       "id": "f0264",
-      "left": "Limited edition",
-      "right": "Paperback reprint"
+      "left": "Display copy",
+      "right": "Daily reader"
     }
   ]
 }

@@ -48,8 +48,57 @@ final class TopicTests: XCTestCase {
         let needleWord = [SpectrumCard(id: "n", left: "Main road", right: "Side street")]
         XCTAssertFalse(TopicLint.problems(in: needleWord, enforceNeedleWords: true).isEmpty)
 
+        let directionWord = [SpectrumCard(id: "o", left: "Up", right: "Down")]
+        XCTAssertFalse(TopicLint.problems(in: directionWord, enforceNeedleWords: true).isEmpty)
+        let frontWord = [SpectrumCard(id: "p", left: "Hallway rumor", right: "Front page news")]
+        XCTAssertFalse(TopicLint.problems(in: frontWord, enforceNeedleWords: true).isEmpty)
+
+        let openDoor = [SpectrumCard(id: "q", left: "Open door", right: "Shut door")]
+        XCTAssertEqual(TopicLint.problems(in: openDoor, enforceNeedleWords: true), [])
+
+        let quantity = [
+            SpectrumCard(id: "r", left: "Many", right: "Few"),
+            SpectrumCard(id: "s", left: "Abundant", right: "Scarce")
+        ]
+        XCTAssertFalse(TopicLint.problems(in: quantity).isEmpty)
+
         let spicy = try BundledCards.spicy()
-        XCTAssertEqual(TopicLint.problems(in: spicy), [])
+        XCTAssertEqual(TopicLint.problems(in: spicy, enforceNeedleWords: true), [])
+    }
+
+    func testAuditGivesEveryPairThreeExamplesInOrder() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let text = try String(contentsOf: root.appendingPathComponent("docs/topic-audit.md"), encoding: .utf8)
+        XCTAssertFalse(text.contains("| Rough draft / Final draft | cut |"))
+        XCTAssertFalse(text.contains("| Acoustic / Electric | cut |"))
+        var examples: [String: (String, String, String)] = [:]
+        for raw in text.split(separator: "\n") {
+            let line = String(raw)
+            guard line.hasPrefix("|") else { continue }
+            let cells = line.split(separator: "|", omittingEmptySubsequences: false).map {
+                $0.trimmingCharacters(in: .whitespaces)
+            }
+            guard cells.count >= 8 else { continue }
+            let pair = cells[1]
+            let rating = cells[2]
+            guard rating == "clear", pair.contains(" / ") else { continue }
+            let leftExample = cells[4]
+            let middle = cells[5]
+            let rightExample = cells[6]
+            XCTAssertFalse(leftExample.isEmpty, pair)
+            XCTAssertFalse(middle.isEmpty, pair)
+            XCTAssertFalse(rightExample.isEmpty, pair)
+            examples[pair.lowercased()] = (leftExample, middle, rightExample)
+        }
+        let family = try BundledCards.family()
+        let spicy = try BundledCards.spicy()
+        for card in family + spicy {
+            let key = "\(card.left) / \(card.right)".lowercased()
+            XCTAssertNotNil(examples[key], key)
+        }
     }
 
     func testSideCallCopyNamesTheNeedle() {
@@ -95,6 +144,9 @@ enum TopicLint {
                 if enforceNeedleWords {
                     for word in CardValidation.words(side) where needleClashWords.contains(word) {
                         found.append("needle word \(word) in \(side)")
+                    }
+                    for word in CardValidation.words(side) where directionWords.contains(word) {
+                        found.append("direction word \(word) in \(side)")
                     }
                 }
                 if let previous = completeSides[normalized] {
@@ -147,6 +199,11 @@ enum TopicLint {
         "side", "sides", "target", "aside", "sideways"
     ]
 
+    /// Direction words that sit awkwardly beside the left/right needle.
+    static let directionWords: Set<String> = [
+        "up", "down", "front", "back", "top", "bottom", "north", "south", "east", "west"
+    ]
+
     /// Synonym clusters. A deck may use each cluster once.
     static let synonymClusters: [[String]] = [
         ["win", "lose", "triumph", "disaster", "success", "failure", "victory", "defeat"],
@@ -155,8 +212,7 @@ enum TopicLint {
         ["together", "alone", "group", "solo", "crowd"],
         ["friend", "enemy", "teammate", "opponent", "ally", "rival"],
         ["tall", "short"],
-        ["abundant", "scarce", "plenty"],
-        ["rough", "draft", "final", "finished", "unfinished"],
+        ["rough", "draft", "final", "finished", "unfinished", "start", "finish", "rehearsal", "opening"],
         ["browsing", "paying", "shopping"],
         ["happy", "sad", "upbeat", "gloomy"],
         ["always", "never", "often", "rarely"],
@@ -170,6 +226,16 @@ enum TopicLint {
         ["formal", "casual", "sneakers", "dressy"],
         ["loud", "quiet"],
         ["bright", "dark"],
-        ["big", "small"]
+        ["big", "small"],
+        ["many", "few", "abundant", "scarce", "plenty", "all", "none"],
+        ["love", "hate", "loved", "ignored", "romantic", "platonic"],
+        ["rich", "poor", "cheap", "expensive", "budget", "luxury", "basic", "free", "paid", "fare", "money", "meter"],
+        ["handmade", "factory", "homemade", "takeout", "homegrown", "store-bought"],
+        ["planned", "spontaneous", "recipe", "improvised", "book", "rules", "jam", "scripted"],
+        ["obvious", "subtle", "visible", "invisible"],
+        ["fancy", "plain", "sparse", "ornate"],
+        ["healthy", "junk", "balanced", "fries"],
+        ["still", "choppy", "kiddie", "pool", "ocean"],
+        ["drizzle", "downpour", "drip", "gush"]
     ]
 }

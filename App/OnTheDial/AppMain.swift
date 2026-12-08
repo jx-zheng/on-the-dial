@@ -121,6 +121,12 @@ enum WindowShot {
         let wantsSheet = trimmed.contains("history") || trimmed.contains("how-to")
         let sheet = wantsSheet ? sheetWindow(besides: window) : nil
         let target = sheet ?? window
+        if !wantsSheet, let png = renderRetina(window), png.count > 1000 {
+            try? png.write(to: url)
+            fputs("DEMO capture \(url.lastPathComponent) \(png.count) retina\n", stdout)
+            fflush(stdout)
+            return
+        }
         let primary = NSScreen.screens.first { $0.frame.origin == .zero } ?? window.screen ?? NSScreen.main
         let rect = target.frame
         let originY = (primary?.frame.height ?? rect.maxY) - rect.origin.y - rect.height
@@ -153,6 +159,55 @@ enum WindowShot {
     }
 
     #if DEBUG || DEMO
+    /// Draws the real window at 2x into a bitmap. This is the view, not a scaled-up screenshot.
+    /// A blank or chrome-only result returns nil so the external capture is used instead.
+    private static func renderRetina(_ window: NSWindow) -> Data? {
+        guard let frameView = window.contentView?.superview else { return nil }
+        window.layoutIfNeeded()
+        frameView.layoutSubtreeIfNeeded()
+        let bounds = frameView.bounds
+        let scale: CGFloat = 2
+        let wide = Int((bounds.width * scale).rounded())
+        let high = Int((bounds.height * scale).rounded())
+        guard wide >= 1600, high >= 900 else { return nil }
+        guard let rep = NSBitmapImageRep(
+            bitmapDataPlanes: nil,
+            pixelsWide: wide,
+            pixelsHigh: high,
+            bitsPerSample: 8,
+            samplesPerPixel: 4,
+            hasAlpha: true,
+            isPlanar: false,
+            colorSpaceName: .deviceRGB,
+            bytesPerRow: wide * 4,
+            bitsPerPixel: 32
+        ) else { return nil }
+        rep.size = bounds.size
+        frameView.cacheDisplay(in: bounds, to: rep)
+        guard let raw = rep.bitmapData else { return nil }
+        let count = rep.bytesPerRow * high
+        var reds = 0
+        var spread = 0
+        var minL = 255
+        var maxL = 0
+        var index = 0
+        while index + 3 < count {
+            let c0 = Int(raw[index])
+            let c1 = Int(raw[index + 1])
+            let c2 = Int(raw[index + 2])
+            let luma = (c0 * 3 + c1 * 6 + c2) / 10
+            minL = min(minL, luma)
+            maxL = max(maxL, luma)
+            let redFirst = c0 > 140 && c0 > c1 + 40 && c0 > c2 + 40
+            let redLast = c2 > 140 && c2 > c0 + 40 && c2 > c1 + 40
+            if redFirst || redLast { reds += 1 }
+            index += 16 * 4
+        }
+        spread = maxL - minL
+        guard reds > 8, spread > 40 else { return nil }
+        return rep.representation(using: .png, properties: [:])
+    }
+
     private static func sheetWindow(besides window: NSWindow) -> NSWindow? {
         if let sheet = window.attachedSheet, sheet.isVisible, sheet.frame.width > 80 {
             return sheet

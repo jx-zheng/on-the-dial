@@ -29,8 +29,11 @@ enum StageFrame {
     /// One size for both appearances, so light and dark captures match.
     static func rect(on screen: NSScreen) -> NSRect {
         let visible = screen.visibleFrame
-        let width = min(1280, floor(visible.width) - 8)
-        let height = min(800, floor(visible.height) - 8)
+        let scale = max(screen.backingScaleFactor, 1)
+        // About 2200 device pixels wide when the display is retina. On a 1x
+        // display the window stays inside the visible frame.
+        let width = min(floor(visible.width) - 8, floor(2200 / scale))
+        let height = min(floor(visible.height) - 8, floor(1400 / scale))
         return NSRect(
             x: floor(visible.midX - width / 2),
             y: floor(visible.midY - height / 2),

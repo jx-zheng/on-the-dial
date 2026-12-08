@@ -19,8 +19,9 @@ public struct Band: Equatable, Codable, Sendable {
 
 /// Five scoring bands, left to right: 2, 3, 4, 3, 2.
 /// Widths are fractions of the semicircle (1.0 is the full dial). The centre
-/// band is the narrowest, then the 3s, then the outer 2s. The whole fan is
-/// placed so it sits fully inside the dial.
+/// band is the narrowest, then the 3s, then the outer 2s. The centre may sit
+/// on either rim. Bands that fall off the dial stay in `edges` for scoring
+/// and are clipped only when drawn.
 public struct TargetLayout: Equatable, Codable, Sendable {
     public let center: Double
     /// Six edges from the left rim of the fan to the right rim.
@@ -38,9 +39,21 @@ public struct TargetLayout: Equatable, Codable, Sendable {
         }
     }
 
+    /// The part of each band that lies on the dial. A band that falls entirely
+    /// past a rim is omitted. Scoring still uses the unclipped edges.
+    public var visibleBands: [Band] {
+        bands.compactMap { band in
+            let lower = min(1, max(0, band.lower))
+            let upper = min(1, max(0, band.upper))
+            guard upper - lower > 1e-8 else { return nil }
+            return Band(points: band.points, lower: lower, upper: upper)
+        }
+    }
+
     /// A needle on a shared edge scores the better of the two bands.
-    /// Outer edges score 2 rather than a miss.
+    /// Outer edges score 2 rather than a miss. There is no wrap past either rim.
     public func points(at needle: Double) -> Int {
+        if !needle.isFinite { return 0 }
         let e0 = edges[0]
         let e1 = edges[1]
         let e2 = edges[2]
@@ -64,28 +77,50 @@ public enum DialProportions {
     public static var totalWidth: Double { width2 * 2 + width3 * 2 + width4 }
     public static var halfWidth: Double { width2 + width3 + width4 / 2 }
 
+    /// Places the fan on `requested` without pulling it back inside the dial.
+    /// A centre of 0 or 1 sits on a rim: the 4 band reaches that rim, and the
+    /// outer bands hang off it. Values outside 0...1 clamp to the rims.
+    /// A non-finite request becomes the middle of the dial.
     public static func layout(center requested: Double) -> TargetLayout {
+        let requestedFinite = requested.isFinite ? requested : 0.5
+        let center = min(1, max(0, requestedFinite))
         let half = halfWidth
-        let clamped = min(max(requested, half), 1 - half)
-        var e0 = clamped - half
-        if abs(e0) < 1e-9 { e0 = 0 }
-        if e0 < 0 { e0 = 0 }
+        var e0 = center - half
         let e1 = e0 + width2
         let e2 = e1 + width3
         let e3 = e2 + width4
         let e4 = e3 + width3
         var e5 = e4 + width2
-        if abs(e5 - 1) < 1e-9 { e5 = 1 }
-        if e5 > 1 { e5 = 1 }
-        let center = (e2 + e3) / 2
-        return TargetLayout(center: center, edges: [e0, e1, e2, e3, e4, e5])
+        if abs(e0) < 1e-12 { e0 = 0 }
+        if abs(e5 - 1) < 1e-12 { e5 = 1 }
+        let resolved = (e2 + e3) / 2
+        return TargetLayout(center: resolved, edges: [e0, e1, e2, e3, e4, e5])
     }
 
-    public static func randomCenter(using rng: inout SeededRNG) -> Double {
-        let half = halfWidth
-        return half + rng.nextUnit() * (1 - 2 * half)
+    /// Maps a unit draw onto the closed dial. 0 and 1 are the two rims.
+    public static func randomCenter(unit: Double) -> Double {
+        if !unit.isFinite || unit <= 0 { return 0 }
+        if unit >= 1 { return 1 }
+        return unit
+    }
+
+    /// Uniform on the closed dial, including both rims.
+    /// `SeededRNG.nextUnit()` is half-open `[0, 1)`. Scaling by
+    /// `2^53 / (2^53 - 1)` sends that generator's maximum onto 1, so a draw
+    /// of 0 and a draw of the maximum are the two extremes.
+    public static func randomCenter(using rng: inout some DialRandomSource) -> Double {
+        let steps = 9007199254740992.0
+        let unit = rng.nextUnit() * steps / (steps - 1)
+        return randomCenter(unit: unit)
     }
 }
+
+/// Anything that can draw the unit value used to place a target.
+public protocol DialRandomSource {
+    mutating func nextUnit() -> Double
+}
+
+extension SeededRNG: DialRandomSource {}
 
 public enum Side: String, Codable, Equatable, Sendable, CaseIterable {
     case left

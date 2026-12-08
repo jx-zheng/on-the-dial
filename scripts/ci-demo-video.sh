@@ -189,7 +189,7 @@ video = art / "video"
 shots = art / "screenshots"
 names = [
     "setup", "setup-focused", "look-away", "psychic-reveal", "team-guessing", "opponent-call",
-    "reveal-score", "history", "how-to", "catch-up", "win",
+    "reveal-score", "history", "how-to", "catch-up", "win", "edge-reveal",
 ]
 
 def png_size(path):

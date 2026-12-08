@@ -78,6 +78,7 @@ final class DemoDriver {
         model.continueRound()
 
         await round(clue: "Hot granite", aim: .bullseye, shots: [.win])
+        await edgeReveal()
         await dwell(6.5)
         log("finished scores \(model.engine.score(.amber))-\(model.engine.score(.violet))")
         VideoMark.write("finished")
@@ -124,6 +125,27 @@ final class DemoDriver {
             shot("win")
         }
         await dwell(1.2)
+    }
+
+    /// One extra reveal with the 4 band on the left rim. It does not change the match above.
+    private func edgeReveal() async {
+        model.newGame()
+        await dwell(0.35)
+        model.engine.pinnedCenter = 0
+        model.startGame()
+        await dwell(0.45)
+        model.showTarget()
+        model.setClue("On the rim")
+        await dwell(0.7)
+        model.hideTarget()
+        model.dial.setImmediate(0)
+        await dwell(0.35)
+        model.lockIn()
+        await dwell(0.45)
+        model.call(.right)
+        await dwell(0.9)
+        shot("edge-reveal")
+        await dwell(0.5)
     }
 
     private func outside(_ center: Double) -> Double {
