@@ -48,6 +48,7 @@ final class DemoDriver {
         shot("setup")
         await dwell(1.2)
 
+        model.engine.moveToFront(left: "Hot")
         model.startGame()
         await dwell(2.2)
         shot("look-away")

@@ -73,8 +73,8 @@
     },
     {
       "id": "f0015",
-      "left": "Spicy",
-      "right": "Mild"
+      "left": "Held-in laugh",
+      "right": "Open laugh"
     },
     {
       "id": "f0016",
@@ -253,8 +253,8 @@
     },
     {
       "id": "f0051",
-      "left": "Playful tone",
-      "right": "Stern tone"
+      "left": "Open palms",
+      "right": "Crossed arms"
     },
     {
       "id": "f0052",
@@ -278,8 +278,8 @@
     },
     {
       "id": "f0056",
-      "left": "Well rested",
-      "right": "Sleep deprived"
+      "left": "Short nap",
+      "right": "Long nap"
     },
     {
       "id": "f0057",
@@ -323,8 +323,8 @@
     },
     {
       "id": "f0065",
-      "left": "Eaten standing",
-      "right": "Eaten seated"
+      "left": "Fingers only",
+      "right": "Knife and fork"
     },
     {
       "id": "f0066",
@@ -333,8 +333,8 @@
     },
     {
       "id": "f0067",
-      "left": "Tasted it",
-      "right": "Could not finish"
+      "left": "One bite",
+      "right": "Clean plate"
     },
     {
       "id": "f0068",
@@ -388,18 +388,18 @@
     },
     {
       "id": "f0078",
-      "left": "Spry",
-      "right": "Stiff-jointed"
+      "left": "Sure-footed",
+      "right": "Unsteady"
     },
     {
       "id": "f0079",
-      "left": "Ahead of schedule",
-      "right": "Behind schedule"
+      "left": "Short line",
+      "right": "Long line"
     },
     {
       "id": "f0080",
-      "left": "Rusty",
-      "right": "In practice"
+      "left": "Clumsy try",
+      "right": "Smooth try"
     },
     {
       "id": "f0081",
@@ -473,8 +473,8 @@
     },
     {
       "id": "f0095",
-      "left": "Bitter",
-      "right": "Honeyed"
+      "left": "Juicy",
+      "right": "Mealy"
     },
     {
       "id": "f0096",
@@ -493,8 +493,8 @@
     },
     {
       "id": "f0099",
-      "left": "Nothing booked",
-      "right": "Booked solid"
+      "left": "Stayed home",
+      "right": "Out for hours"
     },
     {
       "id": "f0100",
@@ -573,8 +573,8 @@
     },
     {
       "id": "f0115",
-      "left": "Mass appeal",
-      "right": "Niche taste"
+      "left": "Personal tip",
+      "right": "Paid ad"
     },
     {
       "id": "f0116",
@@ -693,8 +693,8 @@
     },
     {
       "id": "f0139",
-      "left": "Hand signed",
-      "right": "Printed name"
+      "left": "Traced line",
+      "right": "Freehand line"
     },
     {
       "id": "f0140",
@@ -713,8 +713,8 @@
     },
     {
       "id": "f0143",
-      "left": "Frayed hem",
-      "right": "Intact seam"
+      "left": "Loose weave",
+      "right": "Tight weave"
     },
     {
       "id": "f0144",
@@ -748,8 +748,8 @@
     },
     {
       "id": "f0150",
-      "left": "Barefoot",
-      "right": "Bundled warm"
+      "left": "Smooth sole",
+      "right": "Deep tread"
     },
     {
       "id": "f0151",
@@ -778,8 +778,8 @@
     },
     {
       "id": "f0156",
-      "left": "Uses leftovers",
-      "right": "Throws them out"
+      "left": "Peeled it",
+      "right": "Ate the peel"
     },
     {
       "id": "f0157",
@@ -788,8 +788,8 @@
     },
     {
       "id": "f0158",
-      "left": "Camouflaged",
-      "right": "Stands out"
+      "left": "Stickered",
+      "right": "Unmarked"
     },
     {
       "id": "f0159",
@@ -818,8 +818,8 @@
     },
     {
       "id": "f0164",
-      "left": "Patched it",
-      "right": "Demolished it"
+      "left": "Assembled",
+      "right": "In pieces"
     },
     {
       "id": "f0165",
@@ -873,8 +873,8 @@
     },
     {
       "id": "f0175",
-      "left": "Background hum",
-      "right": "Dominant sound"
+      "left": "Steady note",
+      "right": "Wavering note"
     },
     {
       "id": "f0176",
@@ -908,8 +908,8 @@
     },
     {
       "id": "f0182",
-      "left": "Runny",
-      "right": "Firmly set"
+      "left": "Layered",
+      "right": "Stirred together"
     },
     {
       "id": "f0183",
@@ -968,8 +968,8 @@
     },
     {
       "id": "f0194",
-      "left": "Hard water",
-      "right": "Soft water"
+      "left": "Light roast",
+      "right": "Dark roast"
     },
     {
       "id": "f0195",
@@ -993,8 +993,8 @@
     },
     {
       "id": "f0199",
-      "left": "Numbered",
-      "right": "Hand-wavy"
+      "left": "Timed it",
+      "right": "Guessed the time"
     },
     {
       "id": "f0200",
@@ -1008,13 +1008,13 @@
     },
     {
       "id": "f0202",
-      "left": "Cursive",
-      "right": "Block print"
+      "left": "Loose spacing",
+      "right": "Tight spacing"
     },
     {
       "id": "f0203",
-      "left": "Sun-bleached",
-      "right": "Deep dyed"
+      "left": "Warm cast",
+      "right": "Cool cast"
     },
     {
       "id": "f0204",
@@ -1028,8 +1028,8 @@
     },
     {
       "id": "f0206",
-      "left": "Dry signal",
-      "right": "Heavy effects"
+      "left": "Humming",
+      "right": "Full performance"
     },
     {
       "id": "f0207",
@@ -1038,8 +1038,8 @@
     },
     {
       "id": "f0208",
-      "left": "Picked today",
-      "right": "Long-hauled"
+      "left": "Seedling",
+      "right": "Mature plant"
     },
     {
       "id": "f0209",
@@ -1108,13 +1108,13 @@
     },
     {
       "id": "f0222",
-      "left": "Shown on screen",
-      "right": "Only implied"
+      "left": "Constant talk",
+      "right": "Long silence"
     },
     {
       "id": "f0223",
-      "left": "Charged",
-      "right": "Easygoing"
+      "left": "Brief hello",
+      "right": "Long hello"
     },
     {
       "id": "f0224",
@@ -1143,8 +1143,8 @@
     },
     {
       "id": "f0229",
-      "left": "Pocketable",
-      "right": "Too bulky"
+      "left": "Floats",
+      "right": "Sinks"
     },
     {
       "id": "f0230",
@@ -1178,8 +1178,8 @@
     },
     {
       "id": "f0236",
-      "left": "Has the keys",
-      "right": "Waiting on access"
+      "left": "Widely shared",
+      "right": "Yours alone"
     },
     {
       "id": "f0237",
@@ -1213,8 +1213,8 @@
     },
     {
       "id": "f0243",
-      "left": "Kept on display",
-      "right": "Given away"
+      "left": "On a shelf",
+      "right": "Packed away"
     },
     {
       "id": "f0244",
@@ -1238,13 +1238,13 @@
     },
     {
       "id": "f0248",
-      "left": "Satisfied",
-      "right": "Peckish"
+      "left": "Parched",
+      "right": "Quenched"
     },
     {
       "id": "f0249",
-      "left": "Colorful plate",
-      "right": "Beige plate"
+      "left": "Soft crumb",
+      "right": "Thick crust"
     },
     {
       "id": "f0250",
@@ -1253,8 +1253,8 @@
     },
     {
       "id": "f0251",
-      "left": "Cooling",
-      "right": "Warming"
+      "left": "Silent cloth",
+      "right": "Rustling cloth"
     },
     {
       "id": "f0252",
@@ -1263,8 +1263,8 @@
     },
     {
       "id": "f0253",
-      "left": "Long fermented",
-      "right": "Newly made"
+      "left": "Whole spice",
+      "right": "Ground spice"
     },
     {
       "id": "f0254",
@@ -1273,8 +1273,8 @@
     },
     {
       "id": "f0255",
-      "left": "Passed around",
-      "right": "Plated for you"
+      "left": "Bare table",
+      "right": "Fully set"
     },
     {
       "id": "f0256",
@@ -1318,8 +1318,8 @@
     },
     {
       "id": "f0264",
-      "left": "Display copy",
-      "right": "Daily reader"
+      "left": "Borrowed copy",
+      "right": "Your copy"
     }
   ]
 }

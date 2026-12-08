@@ -64,6 +64,7 @@ jobs:
             exit 1
           fi
           echo "Release string check: no demo, uitest, or screen-capture markers"
+          scripts/check-icns.sh "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app"
 
       - name: Release window check
         run: |

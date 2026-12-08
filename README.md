@@ -40,6 +40,13 @@
   <img src="docs/screenshots/reveal-dark.png" width="360" alt="Reveal, dark">
 </p>
 
+The 4 band can sit on the rim. The outer bands are clipped at the edge of the dial.
+
+<p align="center">
+  <img src="docs/screenshots/edge-light.png" width="360" alt="A bullseye on the left rim, light">
+  <img src="docs/screenshots/edge-dark.png" width="360" alt="A bullseye on the left rim, dark">
+</p>
+
 ## Features
 
 - Pass-and-play for two named teams on one Mac.

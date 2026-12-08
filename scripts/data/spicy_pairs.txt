@@ -11,23 +11,23 @@ Name dropped | Downplayed it
 Vague plans | Firm plans
 Secret dating | Public dating
 Intense crush | Steady pace
-Off your mind | Daily reminder
+Faded fast | Dwelt on it
 Group novel | Short text
 Awkward pause | Easy talk
 Performative | Sincere
 Messy exit | Clean goodbye
 Attention seeking | Low profile
-Drunk text | Sober text
-Replayed it | Slept it off
+Hasty text | Edited text
+Rewatched it | Moved on
 Complained | Dropped it
 Unfair split | Fair split
 Stiffed the tip | Tipped well
-Scrolling at dinner | Pocketed
+Held through dinner | Bagged early
 Heavy filter | Candid shot
 Lost an hour | Set a timer
 Another episode | Fell asleep
-Snoozed | Rose late
-Hungry shopping | Planned shopping
+Sprang out | Snoozed on
+Impulse cart | List only
 Grabbed it | Waited a week
 Overpacked | Packed light
 Cramped row | Room to stretch
@@ -44,10 +44,10 @@ Overthought | Sent it
 Emoji sorry | Spoken apology
 Fine by text | Actually upset
 Scrolled all day | Stepped away
-Essay post | Nothing posted
+Sloppy post | Proofed post
 Buzzing alerts | Silenced
-Ignored the call | Rang them
-Muted family | Replied at home
+Missed the call | Answered live
+Muted chat | Lively chat
 Sticker reply | Written reply
 Forgotten birthday | Remembered
 Office voice | Normal voice
@@ -62,17 +62,17 @@ Texted home | Forgot to text
 Spilled it all | Brief version
 Swore it off | Same plan again
 Predawn alarm | Reasonable hour
-Empty inbox | Inbox untouched
+Zero inbox | Overflowing inbox
 Unused planner | Used planner
 Guessable | Vaulted
-Watched over | Unseen screen
-Cropped out | In the frame
+Peered over | Angled away
+Zoomed in | Whole scene
 Close friends post | Everyone post
 Photo pile | One good photo
 Long caption | No caption
 Hashtag pile | Bare post
 Heated thread | Kind thread
-Rated the night | Lived it
+Reviewed it | Sank into it
 Monologue toast | Quick toast
 Borrowed forever | Returned it
 Sought the spotlight | Avoided the lens
@@ -106,7 +106,7 @@ Permanent post | Vanishes tonight
 Third retake | First shot
 Flattering light | Harsh light
 Ready early | Rushed the prep
-Styled the plate | Ate it
+Salted it | Plain serving
 Boasted | Underplayed it
 Studied the menu | Ordered at once
 Mild opinion | Sharp opinion
@@ -116,7 +116,7 @@ Bad news scroll | Read a book
 Small flex | Wildly extra
 Tall tale | Exact account
 Clearly bothered | Unbothered
-Reopened the fight | Changed the subject
+Raised it again | Parked the topic
 Spiral week | Steadier week
 Doing the minimum | Going all out
 Denied the mistake | Owned it

@@ -68,8 +68,8 @@
     },
     {
       "id": "s0014",
-      "left": "Off your mind",
-      "right": "Daily reminder"
+      "left": "Faded fast",
+      "right": "Dwelt on it"
     },
     {
       "id": "s0015",
@@ -98,13 +98,13 @@
     },
     {
       "id": "s0020",
-      "left": "Drunk text",
-      "right": "Sober text"
+      "left": "Hasty text",
+      "right": "Edited text"
     },
     {
       "id": "s0021",
-      "left": "Replayed it",
-      "right": "Slept it off"
+      "left": "Rewatched it",
+      "right": "Moved on"
     },
     {
       "id": "s0022",
@@ -123,8 +123,8 @@
     },
     {
       "id": "s0025",
-      "left": "Scrolling at dinner",
-      "right": "Pocketed"
+      "left": "Held through dinner",
+      "right": "Bagged early"
     },
     {
       "id": "s0026",
@@ -143,13 +143,13 @@
     },
     {
       "id": "s0029",
-      "left": "Snoozed",
-      "right": "Rose late"
+      "left": "Sprang out",
+      "right": "Snoozed on"
     },
     {
       "id": "s0030",
-      "left": "Hungry shopping",
-      "right": "Planned shopping"
+      "left": "Impulse cart",
+      "right": "List only"
     },
     {
       "id": "s0031",
@@ -233,8 +233,8 @@
     },
     {
       "id": "s0047",
-      "left": "Essay post",
-      "right": "Nothing posted"
+      "left": "Sloppy post",
+      "right": "Proofed post"
     },
     {
       "id": "s0048",
@@ -243,13 +243,13 @@
     },
     {
       "id": "s0049",
-      "left": "Ignored the call",
-      "right": "Rang them"
+      "left": "Missed the call",
+      "right": "Answered live"
     },
     {
       "id": "s0050",
-      "left": "Muted family",
-      "right": "Replied at home"
+      "left": "Muted chat",
+      "right": "Lively chat"
     },
     {
       "id": "s0051",
@@ -323,8 +323,8 @@
     },
     {
       "id": "s0065",
-      "left": "Empty inbox",
-      "right": "Inbox untouched"
+      "left": "Zero inbox",
+      "right": "Overflowing inbox"
     },
     {
       "id": "s0066",
@@ -338,13 +338,13 @@
     },
     {
       "id": "s0068",
-      "left": "Watched over",
-      "right": "Unseen screen"
+      "left": "Peered over",
+      "right": "Angled away"
     },
     {
       "id": "s0069",
-      "left": "Cropped out",
-      "right": "In the frame"
+      "left": "Zoomed in",
+      "right": "Whole scene"
     },
     {
       "id": "s0070",
@@ -373,8 +373,8 @@
     },
     {
       "id": "s0075",
-      "left": "Rated the night",
-      "right": "Lived it"
+      "left": "Reviewed it",
+      "right": "Sank into it"
     },
     {
       "id": "s0076",
@@ -543,8 +543,8 @@
     },
     {
       "id": "s0109",
-      "left": "Styled the plate",
-      "right": "Ate it"
+      "left": "Salted it",
+      "right": "Plain serving"
     },
     {
       "id": "s0110",
@@ -593,8 +593,8 @@
     },
     {
       "id": "s0119",
-      "left": "Reopened the fight",
-      "right": "Changed the subject"
+      "left": "Raised it again",
+      "right": "Parked the topic"
     },
     {
       "id": "s0120",

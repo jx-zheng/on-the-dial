@@ -62,6 +62,12 @@ final class TopicTests: XCTestCase {
         ]
         XCTAssertFalse(TopicLint.problems(in: quantity).isEmpty)
 
+        let schedule = [
+            SpectrumCard(id: "t1", left: "Early", right: "Late"),
+            SpectrumCard(id: "t2", left: "Ahead of schedule", right: "Behind schedule")
+        ]
+        XCTAssertFalse(TopicLint.problems(in: schedule).isEmpty)
+
         let spicy = try BundledCards.spicy()
         XCTAssertEqual(TopicLint.problems(in: spicy, enforceNeedleWords: true), [])
     }
@@ -236,6 +242,24 @@ enum TopicLint {
         ["fancy", "plain", "sparse", "ornate"],
         ["healthy", "junk", "balanced", "fries"],
         ["still", "choppy", "kiddie", "pool", "ocean"],
-        ["drizzle", "downpour", "drip", "gush"]
+        ["drizzle", "downpour", "drip", "gush"],
+        ["early", "late", "ahead", "behind", "schedule"],
+        ["busy", "idle", "booked", "solid"],
+        ["famous", "unknown", "appeal", "niche", "mass"],
+        ["serious", "silly", "playful", "stern"],
+        ["lively", "worn", "rested", "deprived", "spry", "stiff-jointed"],
+        ["sweet", "sour", "bitter", "honeyed"],
+        ["full", "empty", "satisfied", "peckish"],
+        ["fresh", "stale", "picked", "long-hauled", "fermented", "newly"],
+        ["pristine", "battered", "frayed", "intact", "display", "reader"],
+        ["keeping", "tossing", "leftovers", "throws", "away"],
+        ["hot", "cold", "barefoot", "bundled", "cooling", "warming"],
+        ["camouflaged", "stands"],
+        ["specific", "vague", "numbered", "hand-wavy"],
+        ["hum", "dominant"],
+        ["pocketable", "bulky"],
+        ["thick", "thin", "runny", "firmly"],
+        ["signed", "printed", "cursive", "block"],
+        ["spicy", "mild"]
     ]
 }

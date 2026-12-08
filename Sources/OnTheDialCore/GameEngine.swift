@@ -323,6 +323,17 @@ public struct GameEngine: Equatable, Sendable {
         state.scores = GameEngine.openingScores(first: team)
     }
 
+    /// Puts the card with this left word at the front of an unstarted deck.
+    /// The scripted demo uses it so the photographed round is a stable pair.
+    public mutating func moveToFront(left: String) {
+        guard state.phase == .setup, state.round == nil, state.history.isEmpty else { return }
+        guard let index = state.deck.cards.firstIndex(where: { $0.left == left }) else { return }
+        if index != 0 {
+            state.deck.cards.swapAt(0, index)
+        }
+        state.deck.index = 0
+    }
+
     /// Starts a fresh match. The deck order and draw index stay put so a new
     /// match does not repeat cards the table already saw.
     public mutating func newMatch(firstTeam: TeamID, winTarget: Int, names: [TeamID: String]) {

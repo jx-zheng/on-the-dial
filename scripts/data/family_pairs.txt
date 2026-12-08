@@ -12,7 +12,7 @@ Easy | Hard
 Loud | Quiet
 Bright | Dark
 Sweet | Sour
-Spicy | Mild
+Held-in laugh | Open laugh
 Fresh | Stale
 Wet | Dry
 Clean | Dirty
@@ -48,12 +48,12 @@ Important | Trivial
 Optional | Required
 Permanent | Temporary
 Serious | Silly
-Playful tone | Stern tone
+Open palms | Crossed arms
 Beautiful | Ugly
 Know the way | Hopelessly lost
 Calm | Angry
 Busy | Idle
-Well rested | Sleep deprived
+Short nap | Long nap
 Healthy | Sick
 Awake | Asleep
 Brave | Scared
@@ -62,9 +62,9 @@ Smooth | Rough
 Sharp | Dull
 Cooked | Raw
 Healthy meal | Junk food
-Eaten standing | Eaten seated
+Fingers only | Knife and fork
 Snack | Meal
-Tasted it | Could not finish
+One bite | Clean plate
 Messy | Neat
 Firm deadline | Loose deadline
 Obvious | Subtle
@@ -75,9 +75,9 @@ Often | Rarely
 City | Country
 Coastal | Inland
 Soft light | Harsh glare
-Spry | Stiff-jointed
-Ahead of schedule | Behind schedule
-Rusty | In practice
+Sure-footed | Unsteady
+Short line | Long line
+Clumsy try | Smooth try
 Drizzle | Downpour
 Comedy | Tragedy
 Secondhand | Firsthand
@@ -92,11 +92,11 @@ Thick | Thin
 Beginner | Expert
 Dabbled | Obsessed
 Quick glance | Long stare
-Bitter | Honeyed
+Juicy | Mealy
 Shy | Outgoing
 Takes charge | Waits their turn
 Work | Play
-Nothing booked | Booked solid
+Stayed home | Out for hours
 Planned | Spontaneous
 Patient | Impatient
 Humble | Arrogant
@@ -112,7 +112,7 @@ Underdog | Favorite
 On purpose | By accident
 Rough draft | Final draft
 Day | Night
-Mass appeal | Niche taste
+Personal tip | Paid ad
 Peak season | Off season
 Pristine | Battered
 Crunchy | Soggy
@@ -136,32 +136,32 @@ Pictured it | Lived it
 Hovering | Hands-off
 Faint pulse | Pounding pulse
 Encouraged | Forbidden
-Hand signed | Printed name
+Traced line | Freehand line
 Literal reading | Wild reading
 Proven | Rumored
 Hoped for | Dreaded
-Frayed hem | Intact seam
+Loose weave | Tight weave
 Worth keeping | Worth tossing
 Expected | Surprise
 Decaf | Double espresso
 Eggshell | Cast iron
 Morning person | Night owl
 Fully remote | Always on site
-Barefoot | Bundled warm
+Smooth sole | Deep tread
 Ashamed | Proud
 Welcomed | Shut out
 Tiny scratch | Deep wound
 Settled | Restless
 Gentle slope | Steep hill
-Uses leftovers | Throws them out
+Peeled it | Ate the peel
 Headwind | Tailwind
-Camouflaged | Stands out
+Stickered | Unmarked
 Ordinary | Special
 Normal | Weird
 Sincere | Sarcastic
 Interstate | Neighborhood lane
 Paved road | Dirt track
-Patched it | Demolished it
+Assembled | In pieces
 Remember | Forget
 Agree | Disagree
 Still backing it | Walked away
@@ -172,14 +172,14 @@ Low tide | High tide
 Narrow lead | Comfortable lead
 Ample time | No time remaining
 Routine meal | Different every day
-Background hum | Dominant sound
+Steady note | Wavering note
 Eager | Reluctant
 Tickle | Throbbing pain
 Lively | Worn out
 Briny | Sugary
 Straight | Curved
 Flexible | Stiff
-Runny | Firmly set
+Layered | Stirred together
 Round | Pointy
 Prepared | Caught short
 Polite clap | Standing ovation
@@ -191,21 +191,21 @@ Chatty | Tight-lipped
 Gullible | Skeptical
 Tender | Tough
 Unripe | Ripe
-Hard water | Soft water
+Light roast | Dark roast
 Still water | Choppy water
 Loyal | Fickle
 Hears new ideas | Won't budge
 Practical | Dreamy
-Numbered | Hand-wavy
+Timed it | Guessed the time
 Specific | Vague
 Direct | Roundabout
-Cursive | Block print
-Sun-bleached | Deep dyed
+Loose spacing | Tight spacing
+Warm cast | Cool cast
 In focus | Blurry
 Tight frame | Wide view
-Dry signal | Heavy effects
+Humming | Full performance
 One guitar | Full orchestra
-Picked today | Long-hauled
+Seedling | Mature plant
 Creamy cheese | Crumbly cheese
 Drought | Flood
 Humid | Bone-dry
@@ -219,40 +219,40 @@ Thick accent | Faint accent
 Textbook English | Street slang
 Epic tale | One-liner
 Cozy story | Scary story
-Shown on screen | Only implied
-Charged | Easygoing
+Constant talk | Long silence
+Brief hello | Long hello
 Competitive | Cooperative
 Stage fright | At home onstage
 One take | Dozens of takes
 Sing-along | Band only
 Abstract painting | Photorealistic
-Pocketable | Too bulky
+Floats | Sinks
 Bare walls | Gallery walls
 Hung level | Hung crooked
 Stable | Wobbly
 Mattress | Bare concrete
 Boomy bass | Tinny speaker
 Surround sound | One speaker
-Has the keys | Waiting on access
+Widely shared | Yours alone
 Neighborhood spot | Tourist trap
 Walkable | Drive only
 Menu price | Surprise fees
 Nonstop | Three stops
 Repairable | Disposable
 Under warranty | Sold as is
-Kept on display | Given away
+On a shelf | Packed away
 Potluck | Catered
 Pale toast | Burnt toast
 Fizzy | Flat
 Silky sauce | Chunky sauce
-Satisfied | Peckish
-Colorful plate | Beige plate
+Parched | Quenched
+Soft crumb | Thick crust
 Smoky | Clean taste
-Cooling | Warming
+Silent cloth | Rustling cloth
 Greasy | Dry-cooked
-Long fermented | Newly made
+Whole spice | Ground spice
 Molten | Brittle
-Passed around | Plated for you
+Bare table | Fully set
 Expressive | Poker face
 Takes it hard | Shrugs it off
 Mesh shirt | Rubber raincoat
@@ -261,4 +261,4 @@ Hand-cranked | Fully automatic
 Lullaby | Marching band
 Dry humor | Slapstick
 Velcro pet | Independent pet
-Display copy | Daily reader
+Borrowed copy | Your copy
