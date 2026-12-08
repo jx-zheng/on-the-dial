@@ -8,7 +8,7 @@ final class TopicTests: XCTestCase {
         XCTAssertEqual(TopicLint.problems(in: cards), [])
     }
 
-    func testTopicLintCatchesBadPairs() {
+    func testTopicLintCatchesBadPairs() throws {
         let duplicate = [
             SpectrumCard(id: "a", left: "Hot", right: "Cold"),
             SpectrumCard(id: "b", left: "Cold", right: "Hot")
@@ -35,6 +35,18 @@ final class TopicTests: XCTestCase {
             SpectrumCard(id: "i", left: "Long", right: "Short")
         ]
         XCTAssertFalse(TopicLint.problems(in: repeatedSide).isEmpty)
+
+        let binaryWord = [SpectrumCard(id: "j", left: "Win", right: "Lose")]
+        XCTAssertFalse(TopicLint.problems(in: binaryWord).isEmpty)
+
+        let sameCluster = [
+            SpectrumCard(id: "k", left: "Kind", right: "Mean"),
+            SpectrumCard(id: "l", left: "Friendly", right: "Hostile")
+        ]
+        XCTAssertFalse(TopicLint.problems(in: sameCluster).isEmpty)
+
+        let spicy = try BundledCards.spicy()
+        XCTAssertEqual(TopicLint.problems(in: spicy), [])
     }
 
     func testSideCallCopyNamesTheNeedle() {
@@ -84,6 +96,29 @@ enum TopicLint {
                 }
             }
         }
+        found.append(contentsOf: clusterProblems(in: cards))
+        return found
+    }
+
+    /// A pair belongs to a cluster when each side uses a word from that cluster.
+    /// Two pairs in one cluster are the same scale.
+    static func clusterProblems(in cards: [SpectrumCard]) -> [String] {
+        var owners: [Int: String] = [:]
+        var found: [String] = []
+        for card in cards {
+            let left = Set(CardValidation.words(card.left))
+            let right = Set(CardValidation.words(card.right))
+            let label = "\(card.left) / \(card.right)"
+            for (index, cluster) in synonymClusters.enumerated() {
+                let words = Set(cluster)
+                guard !left.isDisjoint(with: words), !right.isDisjoint(with: words) else { continue }
+                if let previous = owners[index] {
+                    found.append("same scale as \(previous): \(label)")
+                } else {
+                    owners[index] = label
+                }
+            }
+        }
         return found
     }
 
@@ -94,6 +129,33 @@ enum TopicLint {
         "before", "after", "buy", "sell", "stop", "go", "alive", "dead", "guilty", "innocent",
         "accepted", "rejected", "arrive", "depart", "question", "answer", "problem", "solution",
         "cause", "effect", "input", "output", "supply", "demand", "guest", "host", "buyer", "seller",
-        "more", "less", "first", "last", "first try", "last try", "sure thing", "coin flip"
+        "more", "less", "first", "last", "first try", "last try", "sure thing", "coin flip",
+        "win", "lose", "finished", "unfinished"
+    ]
+
+    /// Synonym clusters. A deck may use each cluster once.
+    static let synonymClusters: [[String]] = [
+        ["win", "lose", "triumph", "disaster", "success", "failure", "victory", "defeat"],
+        ["kind", "mean", "cruel", "welcoming", "unfriendly", "friendly", "hostile"],
+        ["shy", "outgoing", "reserved", "bold", "wallflower", "showman", "introvert", "extrovert"],
+        ["together", "alone", "group", "solo", "crowd"],
+        ["friend", "enemy", "teammate", "opponent", "ally", "rival"],
+        ["tall", "short"],
+        ["abundant", "scarce", "plenty"],
+        ["rough", "draft", "final", "finished", "unfinished"],
+        ["browsing", "paying", "shopping"],
+        ["happy", "sad", "upbeat", "gloomy"],
+        ["always", "never", "often", "rarely"],
+        ["certain", "unsure", "likely", "unlikely"],
+        ["good", "bad"],
+        ["fast", "slow", "parked", "speeding"],
+        ["old", "young", "child", "adult"],
+        ["proven", "rumored", "fact", "opinion"],
+        ["expected", "surprise", "predictable", "unexpected"],
+        ["risky", "cautious", "risk"],
+        ["formal", "casual", "sneakers", "dressy"],
+        ["loud", "quiet"],
+        ["bright", "dark"],
+        ["big", "small"]
     ]
 }

@@ -163,8 +163,8 @@
     },
     {
       "id": "f0033",
-      "left": "Legal",
-      "right": "Illegal"
+      "left": "Small fine",
+      "right": "Long sentence"
     },
     {
       "id": "f0034",
@@ -198,8 +198,8 @@
     },
     {
       "id": "f0040",
-      "left": "School run",
-      "right": "Night shift"
+      "left": "Hallway rumor",
+      "right": "Front page news"
     },
     {
       "id": "f0041",
@@ -263,8 +263,8 @@
     },
     {
       "id": "f0053",
-      "left": "Welcoming",
-      "right": "Unfriendly"
+      "left": "Know the way",
+      "right": "Hopelessly lost"
     },
     {
       "id": "f0054",
@@ -353,8 +353,8 @@
     },
     {
       "id": "f0071",
-      "left": "Certain",
-      "right": "Unsure"
+      "left": "Shaky hands",
+      "right": "Steady hands"
     },
     {
       "id": "f0072",
@@ -363,8 +363,8 @@
     },
     {
       "id": "f0073",
-      "left": "Always",
-      "right": "Never"
+      "left": "Crisp shirt",
+      "right": "Threadbare shirt"
     },
     {
       "id": "f0074",
@@ -383,8 +383,8 @@
     },
     {
       "id": "f0077",
-      "left": "Mellow",
-      "right": "Intense"
+      "left": "Soft light",
+      "right": "Harsh glare"
     },
     {
       "id": "f0078",
@@ -403,8 +403,8 @@
     },
     {
       "id": "f0081",
-      "left": "Win",
-      "right": "Lose"
+      "left": "Drizzle",
+      "right": "Downpour"
     },
     {
       "id": "f0082",
@@ -423,8 +423,8 @@
     },
     {
       "id": "f0085",
-      "left": "Friend",
-      "right": "Enemy"
+      "left": "Best friend",
+      "right": "Worst enemy"
     },
     {
       "id": "f0086",
@@ -438,13 +438,13 @@
     },
     {
       "id": "f0088",
-      "left": "High",
-      "right": "Low"
+      "left": "High pitch",
+      "right": "Low pitch"
     },
     {
       "id": "f0089",
-      "left": "Lengthy",
-      "right": "Brief"
+      "left": "Quick errand",
+      "right": "All-day chore"
     },
     {
       "id": "f0090",
@@ -463,18 +463,18 @@
     },
     {
       "id": "f0093",
-      "left": "Hobby",
-      "right": "Career"
+      "left": "Dabbled",
+      "right": "Obsessed"
     },
     {
       "id": "f0094",
-      "left": "Child",
-      "right": "Adult"
+      "left": "Quick glance",
+      "right": "Long stare"
     },
     {
       "id": "f0095",
-      "left": "Student",
-      "right": "Teacher"
+      "left": "Followed the recipe",
+      "right": "Improvised dinner"
     },
     {
       "id": "f0096",
@@ -483,8 +483,8 @@
     },
     {
       "id": "f0097",
-      "left": "Leader",
-      "right": "Follower"
+      "left": "Takes charge",
+      "right": "Hangs back"
     },
     {
       "id": "f0098",
@@ -518,8 +518,8 @@
     },
     {
       "id": "f0104",
-      "left": "Loose",
-      "right": "Uptight"
+      "left": "Baggy clothes",
+      "right": "Skinny fit"
     },
     {
       "id": "f0105",
@@ -528,13 +528,13 @@
     },
     {
       "id": "f0106",
-      "left": "Best",
-      "right": "Worst"
+      "left": "Underpaid",
+      "right": "Overpaid"
     },
     {
       "id": "f0107",
-      "left": "Bad movie",
-      "right": "Good movie"
+      "left": "Artsy film",
+      "right": "Crowd pleaser"
     },
     {
       "id": "f0108",
@@ -548,8 +548,8 @@
     },
     {
       "id": "f0110",
-      "left": "Quiet library",
-      "right": "Loud concert"
+      "left": "Blank page",
+      "right": "Covered in notes"
     },
     {
       "id": "f0111",
@@ -623,13 +623,13 @@
     },
     {
       "id": "f0125",
-      "left": "Sneakers",
-      "right": "Dress shoes"
+      "left": "Matte finish",
+      "right": "High gloss"
     },
     {
       "id": "f0126",
-      "left": "Curious",
-      "right": "Confident"
+      "left": "Idle curiosity",
+      "right": "Burning question"
     },
     {
       "id": "f0127",
@@ -638,8 +638,8 @@
     },
     {
       "id": "f0128",
-      "left": "Unfinished",
-      "right": "Finished"
+      "left": "Faint scent",
+      "right": "Strong smell"
     },
     {
       "id": "f0129",
@@ -648,13 +648,13 @@
     },
     {
       "id": "f0130",
-      "left": "Everybody",
-      "right": "Nobody"
+      "left": "Block party",
+      "right": "Worldwide broadcast"
     },
     {
       "id": "f0131",
-      "left": "Too much",
-      "right": "Too little"
+      "left": "Underseasoned",
+      "right": "Oversalted"
     },
     {
       "id": "f0132",
@@ -668,28 +668,28 @@
     },
     {
       "id": "f0134",
-      "left": "Hero",
-      "right": "Villain"
+      "left": "By the book",
+      "right": "Makes own rules"
     },
     {
       "id": "f0135",
-      "left": "Fantasy",
-      "right": "Reality"
+      "left": "Pictured it",
+      "right": "Lived it"
     },
     {
       "id": "f0136",
-      "left": "Boss",
-      "right": "Worker"
+      "left": "Micromanaged",
+      "right": "Left alone"
     },
     {
       "id": "f0137",
-      "left": "Group effort",
-      "right": "One person"
+      "left": "One listener",
+      "right": "Packed stadium"
     },
     {
       "id": "f0138",
-      "left": "Allowed",
-      "right": "Forbidden"
+      "left": "Frowned on",
+      "right": "Strictly banned"
     },
     {
       "id": "f0139",
@@ -698,8 +698,8 @@
     },
     {
       "id": "f0140",
-      "left": "Fact",
-      "right": "Opinion"
+      "left": "Literal reading",
+      "right": "Wild reading"
     },
     {
       "id": "f0141",
@@ -713,8 +713,8 @@
     },
     {
       "id": "f0143",
-      "left": "Kind advice",
-      "right": "Cruel advice"
+      "left": "Loose thread",
+      "right": "Tight knot"
     },
     {
       "id": "f0144",
@@ -733,8 +733,8 @@
     },
     {
       "id": "f0147",
-      "left": "Reserved",
-      "right": "Bold"
+      "left": "Eggshell",
+      "right": "Cast iron"
     },
     {
       "id": "f0148",
@@ -743,13 +743,13 @@
     },
     {
       "id": "f0149",
-      "left": "Home",
-      "right": "Office"
+      "left": "Fully remote",
+      "right": "Always on site"
     },
     {
       "id": "f0150",
-      "left": "Beach day",
-      "right": "Snow day"
+      "left": "Barefoot",
+      "right": "Bundled up"
     },
     {
       "id": "f0151",
@@ -763,8 +763,8 @@
     },
     {
       "id": "f0153",
-      "left": "Triumph",
-      "right": "Disaster"
+      "left": "Tiny scratch",
+      "right": "Deep wound"
     },
     {
       "id": "f0154",
@@ -773,18 +773,18 @@
     },
     {
       "id": "f0155",
-      "left": "Browsing",
-      "right": "Paying"
+      "left": "Gentle slope",
+      "right": "Steep hill"
     },
     {
       "id": "f0156",
-      "left": "Give",
-      "right": "Take"
+      "left": "Tight budget",
+      "right": "Money to burn"
     },
     {
       "id": "f0157",
-      "left": "Push",
-      "right": "Pull"
+      "left": "Headwind",
+      "right": "Tailwind"
     },
     {
       "id": "f0158",
@@ -808,18 +808,18 @@
     },
     {
       "id": "f0162",
-      "left": "Major",
-      "right": "Minor"
+      "left": "Main road",
+      "right": "Side street"
     },
     {
       "id": "f0163",
-      "left": "Upbeat",
-      "right": "Gloomy"
+      "left": "Paved road",
+      "right": "Dirt track"
     },
     {
       "id": "f0164",
-      "left": "Build",
-      "right": "Destroy"
+      "left": "Patched it up",
+      "right": "Tore it down"
     },
     {
       "id": "f0165",
@@ -843,23 +843,23 @@
     },
     {
       "id": "f0169",
-      "left": "Teammate",
-      "right": "Opponent"
+      "left": "Cool breeze",
+      "right": "Stuffy room"
     },
     {
       "id": "f0170",
-      "left": "Wallflower",
-      "right": "Showman"
+      "left": "Unread book",
+      "right": "Dog-eared favorite"
     },
     {
       "id": "f0171",
-      "left": "Window shopping",
-      "right": "Checking out"
+      "left": "Kiddie pool",
+      "right": "Open ocean"
     },
     {
       "id": "f0172",
-      "left": "Attack",
-      "right": "Defend"
+      "left": "Narrow lead",
+      "right": "Comfortable lead"
     },
     {
       "id": "f0173",
@@ -868,13 +868,13 @@
     },
     {
       "id": "f0174",
-      "left": "Predictable",
-      "right": "Unexpected"
+      "left": "Routine meal",
+      "right": "Different every day"
     },
     {
       "id": "f0175",
-      "left": "Rough idea",
-      "right": "Finished piece"
+      "left": "Background extra",
+      "right": "Lead role"
     },
     {
       "id": "f0176",
@@ -883,8 +883,8 @@
     },
     {
       "id": "f0177",
-      "left": "Parked",
-      "right": "Speeding"
+      "left": "Tickle",
+      "right": "Throbbing pain"
     },
     {
       "id": "f0178",
@@ -918,13 +918,13 @@
     },
     {
       "id": "f0184",
-      "left": "Risky",
-      "right": "Cautious"
+      "left": "Prepared",
+      "right": "Caught short"
     },
     {
       "id": "f0185",
-      "left": "Opening act",
-      "right": "Closing act"
+      "left": "Polite clap",
+      "right": "Standing ovation"
     },
     {
       "id": "f0186",

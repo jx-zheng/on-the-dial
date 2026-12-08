@@ -1,5 +1,6 @@
 import AVFoundation
 import Foundation
+import OnTheDialCore
 
 @MainActor
 final class SoundPlayer {

@@ -1,3 +1,105 @@
+# Reviewer pass
+
+Every family pair and every spicy pair was read again. A pair stays only if a clue can land on the left, in the middle, or on the right, and no other pair is that same line.
+
+Family is still 186. Spicy is still 122. Nothing was added just to hold the count.
+
+The check in `TopicTests` rejects a repeated complete side, a complete side that is a binary word (`win`, `lose`, `finished`, `unfinished`, `yes`, `no`, `true`, `false`, `in`, `out`, `first`, `last`, `before`, `after`, and the rest of that list), and a second pair from the same synonym cluster.
+
+## Family replacements
+
+| Old | New | Why |
+| --- | --- | --- |
+| Unfinished / Finished | Faint scent / Strong smell | Finished or not is a switch. A light perfume, a normal soap, and a strong cologne sit on the new line. |
+| Win / Lose | Drizzle / Downpour | Win and lose have no middle. A mist, a steady rain, and a downpour do. |
+| Triumph / Disaster | Tiny scratch / Deep wound | Triumph and disaster are win and lose again. A scratch, a bruise, and a deep cut are one injury line. |
+| Hobby / Career | Dabbled / Obsessed | Hobby and career are labels. Trying something once, doing it on weekends, and thinking about it constantly are one line. |
+| Browsing / Paying | Gentle slope / Steep hill | Browsing and paying are two actions. A flat walk, a ramp, and a steep hill are one line. |
+| Window shopping / Checking out | Kiddie pool / Open ocean | Same shopping pair as browsing and paying. A kiddie pool, a lake, and the open ocean are one line. |
+| School run / Night shift | Hallway rumor / Front page news | The old pair did not say what was being measured. A hallway whisper, the group chat, and the front page are how far a story has traveled. |
+| Friend / Enemy | Best friend / Worst enemy | Friend and enemy are roles. A best friend, a person you are civil with, and a worst enemy are one line. Teammate / Opponent was the same line and was removed. |
+| Teammate / Opponent | Cool breeze / Stuffy room | The role pair is covered by Best friend / Worst enemy. A cool breeze, still air, and a stuffy room are one line. |
+| Opening act / Closing act | Polite clap / Standing ovation | Opening and closing are slots in a program. A polite clap, real applause, and a standing ovation are one line. |
+| Group effort / One person | One listener / Packed stadium | Group and one person repeat Together / Alone. One listener, a small room, and a packed stadium are how big the audience is. |
+| Rough idea / Finished piece | Background extra / Lead role | This was the same "how done is the work" line as Rough draft / Final draft, which stays. A background extra, a supporting part, and the lead are one line. |
+| Too much / Too little | Underseasoned / Oversalted | This repeats Abundant / Scarce, which stays. Underseasoned food, food with enough salt, and oversalted food are one line. |
+| Kind advice / Cruel advice | Loose thread / Tight knot | Kind / Mean already covers that manner. A loose thread, a neat stitch, and a tight knot are one line. |
+| Welcoming / Unfriendly | Know the way / Hopelessly lost | Another kindness line. Knowing the way, being a bit turned around, and being lost are one line. |
+| Lengthy / Brief | Quick errand / All-day chore | Lengthy and brief were a second size line next to Tall / Short. A quick errand, an hour of work, and an all-day chore are time, not height. |
+| Reserved / Bold | Eggshell / Cast iron | Reserved and bold repeat Shy / Outgoing, which stays. An eggshell, a mug, and cast iron are how easily something breaks. |
+| Wallflower / Showman | Unread book / Dog-eared favorite | Wallflower and showman are the shy line again. An unread book, a book you started, and a dog-eared favorite are how used a book is. |
+| Upbeat / Gloomy | Paved road / Dirt track | Upbeat and gloomy repeat Happy / Sad. A paved road, gravel, and a dirt track are one line. |
+| Loose / Uptight | Baggy clothes / Skinny fit | Loose and uptight sit too close to Calm / Angry. Baggy clothes, a regular fit, and a skinny fit are one line. |
+| Mellow / Intense | Soft light / Harsh glare | Mellow and intense sit too close to Calm / Angry and to Spicy / Mild. Soft light, a desk lamp, and a harsh glare are the quality of light, not how much of it there is. |
+| Certain / Unsure | Shaky hands / Steady hands | Certain and unsure repeat Likely / Unlikely. Shaky hands, a steady grip, and hands that do not move are one line. |
+| Always / Never | Crisp shirt / Threadbare shirt | Always and never repeat Often / Rarely. A crisp shirt, a shirt with some wear, and a threadbare shirt are one line. |
+| Child / Adult | Quick glance / Long stare | Child and adult repeat Old / Young. A glance, a normal look, and a long stare are one line. |
+| Student / Teacher | Followed the recipe / Improvised dinner | Student and teacher are roles. Following a recipe, changing a step, and improvising dinner are one line. |
+| Leader / Follower | Takes charge / Hangs back | Leader and follower are roles. Taking charge, sharing the lead, and hanging back are one line. It is not the same as Shy / Outgoing. |
+| Best / Worst | Underpaid / Overpaid | Best and worst repeat Good / Bad. Underpaid, paid fairly, and overpaid are one line. |
+| Bad movie / Good movie | Artsy film / Crowd pleaser | A good or bad movie is Good / Bad again. An artsy film, a smart popular movie, and a crowd pleaser are one line. |
+| High / Low | High pitch / Low pitch | High and low were a second height line next to Tall / Short. A high pitch, a middle note, and a low pitch are sound. |
+| Give / Take | Tight budget / Money to burn | Give and take are actions, and they repeat Generous / Selfish. A tight budget, normal spending, and money to burn are one line. |
+| Push / Pull | Headwind / Tailwind | Push and pull are two actions. A headwind, still air, and a tailwind are one line. |
+| Attack / Defend | Narrow lead / Comfortable lead | Attack and defend are roles. A narrow lead, a small cushion, and a comfortable lead are one line. |
+| Everybody / Nobody | Block party / Worldwide broadcast | Everybody and nobody repeat All / None. A block party, a town event, and a worldwide broadcast are one line. |
+| Legal / Illegal | Small fine / Long sentence | Legal and illegal are a switch. A small fine, a large penalty, and a long sentence are one line. |
+| Boss / Worker | Micromanaged / Left alone | Boss and worker are roles. Being micromanaged, a weekly check-in, and being left alone are one line. |
+| Risky / Cautious | Prepared / Caught short | Risky and cautious repeat Low risk / High risk. Prepared, missing one thing, and caught short are one line. |
+| Major / Minor | Main road / Side street | Major and minor repeat Important / Trivial. A main road, a neighborhood street, and a side street are one line. |
+| Parked / Speeding | Tickle / Throbbing pain | Parked and speeding repeat Fast / Slow. A tickle, a sore muscle, and a throbbing pain are one line. |
+| Fact / Opinion | Literal reading / Wild reading | Fact and opinion repeat Proven / Rumored. A literal reading, a fair inference, and a wild reading are one line. |
+| Predictable / Unexpected | Routine meal / Different every day | Predictable and unexpected repeat Expected / Surprise. The same lunch, a weekly rotation, and a different meal every day are one line. |
+| Curious / Confident | Idle curiosity / Burning question | Curious and confident are not ends of one line. Idle curiosity, looking it up later, and a burning question are one line. |
+| Beach day / Snow day | Barefoot / Bundled up | Beach and snow repeat Summer / Winter and Hot / Cold. Barefoot, a light jacket, and bundled up are one line. |
+| Hero / Villain | By the book / Makes own rules | Hero and villain are roles. By the book, bending a rule, and making your own rules are one line. |
+| Home / Office | Fully remote / Always on site | Home and office are two places. Fully remote, a hybrid week, and always on site are one line. |
+| Quiet library / Loud concert | Blank page / Covered in notes | The library and the concert are Loud / Quiet again. A blank page, a few lines, and a page covered in notes are one line. |
+| Sneakers / Dress shoes | Matte finish / High gloss | Sneakers and dress shoes repeat Formal / Casual. A matte finish, a soft sheen, and a high gloss are one line. |
+| Fantasy / Reality | Pictured it / Lived it | Fantasy and reality sit too close to Fiction / Nonfiction. Picturing it, a strong memory, and having lived it are one line. |
+| Allowed / Forbidden | Frowned on / Strictly banned | Allowed and forbidden are close to a switch. Frowned on, tolerated, and strictly banned are one line. |
+| Build / Destroy | Patched it up / Tore it down | Build and destroy are two actions. A patch, a renovation, and tearing it down are one line. |
+
+Rough draft / Final draft stays as the only "how finished is the work" pair. Abundant / Scarce stays as the only plenty-or-scarce pair. Kind / Mean stays as the only kindness pair. Shy / Outgoing stays as the only shyness pair. Tall / Short stays as height. Together / Alone stays as company. Happy / Sad, Calm / Angry, Fast / Slow, Good / Bad, Old / Young, Often / Rarely, Likely / Unlikely, Loud / Quiet, and Formal / Casual each stay as the only pair in that cluster.
+
+The other family pairs were kept. Each one has a middle that is not the middle of a pair above. The full list is `scripts/data/family_pairs.txt`.
+
+## Spicy replacements
+
+| Old | New | Why |
+| --- | --- | --- |
+| On camera / Off camera | Sought the spotlight / Avoided the lens | On and off are a switch. Wanting the shot, being in the background, and avoiding the lens are one line. |
+| Showed up / Disappeared | Early arrival / Hours late | Showing up or vanishing is a switch. Early, on time, and hours late are one line. |
+| Please stop / Keep going | Gentle tease / Cutting joke | Stop and go are a switch. A gentle tease, a normal joke, and a cutting joke are one line. |
+| Plain look / Styled look | Fresh face / Full glam | Plain and styled repeat Ordinary look / Striking look. A fresh face, light makeup, and full glam are one line. |
+| Checked who viewed / Did not check | Skipped the views / Refreshed the count | Checking or not is a switch. Skipping the count, glancing once, and refreshing it are one line. |
+| Appears offline / Shows as online | Simple to reach / Hard to reach | Online or offline is a status light. Easy to reach, slow to reach, and hard to reach are one line. |
+| Follow requests / Open followers | Tight circle / Anyone can join | Those are two account settings. A tight circle, a modest group, and anyone who asks are one line. |
+| Blocked them / Added them back | Saved the number / Deleted the number | Blocking and adding back are two actions. Saving a number, leaving it unsaved, and deleting it are one line. |
+| Soft block / Hard block | Dimmed them / Cut them off | Soft and hard block are two settings. Dimming someone, replying rarely, and cutting them off are one line. |
+| Grid post / Story only | Permanent post / Vanishes tonight | A grid post and a story are two formats. A permanent post, a post you might delete, and one that vanishes tonight are one line. |
+| Latte photo / Drank it | Boasted / Played it down | Photographing the drink repeats Food photo / Ate it. Boasting, mentioning it, and playing it down are one line. |
+| Menu photo / Ordered it | Studied the menu / Ordered at once | Same "photo or just eat" line. Studying the menu, a normal order, and ordering at once are one line. |
+| Lying / Straight answer | Tall tale / Exact account | Lying and a straight answer repeat Honest / Dishonest in the family pack. A tall tale, a stretched story, and an exact account are one line. |
+| Exaggerating / Honest | Small flex / Over the top | Exaggerating and honest are the honesty line again. A small flex, a normal brag, and something over the top are one line. |
+| Ghosted / Answered | Off your mind / Daily reminder | Ghosted or answered is a switch, and the word is slang. Off your mind, an occasional thought, and a daily reminder are one line. |
+| Nursing the grudge / Letting it pass | Reopened the fight / Changed the subject | This repeats Grudge / Forgiven. Reopening the fight, one more mention, and changing the subject are one line. |
+| Held on / Moved on | Replayed it / Slept it off | Held on and moved on are the grudge line again. Replaying it, thinking about it once, and sleeping it off are one line. |
+| Voice note essay / Tiny text | Rambling voice note / Two words | This repeats Group novel / Short text. A rambling voice note, a short one, and two words are one line. |
+| Typing forever / Message sent | Drafted for hours / Hit send | This repeats Overthought / Sent it. Drafting for hours, a quick edit, and hitting send are one line. |
+| Do not disturb / Alerts wide open | Face up / Tucked away | This repeats Buzzing alerts / Silenced. Face up, face down, and tucked away are where the phone sits. |
+| Seen / Unopened | Opened it / Notification still there | Seen or unopened is a status. Opening it, glancing and leaving it, and a notification that is still there are one line. |
+| Impulse buy / Listed buy | Grabbed it / Waited a week | This repeats Hungry shopping / Planned shopping. Grabbing it, thinking overnight, and waiting a week are one line. |
+| Binge night / Weekly episode | Marathon viewing / Lights out | This repeats Another episode / Fell asleep. A marathon, a couple of episodes, and lights out are one line. |
+| Showoff / Modest | Name dropped / Downplayed it | This repeats Attention seeking / Laid back. Name dropping, mentioning it once, and downplaying it are one line. |
+| Blunt / Polite | Sugarcoated / Told them straight | This repeats Polite / Rude in the family pack. Sugarcoating, a plain telling, and telling them straight are one line. |
+| Retold everything / Said nothing | Spilled it all / Brief version | This repeats Oversharing / Private. Spilling it all, the main point, and a brief version are one line. |
+| Reused password / Unique password | Library computer / Your own laptop | This repeats Sticky note password / Password manager. A library computer, a shared home computer, and your own laptop are one line. |
+| Endless scroll / Put it down | Lost an hour / Set a timer | This sits too close to Bad news scroll / Read a book. Losing an hour, a short look, and setting a timer are one line. |
+| Sick on camera / Camera off | Pushed through it / Took the day | Camera on or off is the switch already removed. Pushing through, leaving early, and taking the day are one line. |
+
+The other spicy pairs were kept. Food photo / Ate it stays as the only "picture it or consume it" pair. Grudge / Forgiven, Oversharing / Private, Group novel / Short text, Overthought / Sent it, Another episode / Fell asleep, Hungry shopping / Planned shopping, Attention seeking / Laid back, and Buzzing alerts / Silenced each stay as the only pair on that line.
+
 ## This round
 
 Family stays at 186 pairs. Each cut below was replaced by one new pair, so the count did not drop.

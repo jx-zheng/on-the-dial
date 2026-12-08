@@ -23,8 +23,8 @@
     },
     {
       "id": "s0005",
-      "left": "Blunt",
-      "right": "Polite"
+      "left": "Sugarcoated",
+      "right": "Told them straight"
     },
     {
       "id": "s0006",
@@ -48,8 +48,8 @@
     },
     {
       "id": "s0010",
-      "left": "Showoff",
-      "right": "Modest"
+      "left": "Name dropped",
+      "right": "Downplayed it"
     },
     {
       "id": "s0011",
@@ -68,8 +68,8 @@
     },
     {
       "id": "s0014",
-      "left": "Ghosted",
-      "right": "Answered"
+      "left": "Off your mind",
+      "right": "Daily reminder"
     },
     {
       "id": "s0015",
@@ -103,8 +103,8 @@
     },
     {
       "id": "s0021",
-      "left": "Held on",
-      "right": "Moved on"
+      "left": "Replayed it",
+      "right": "Slept it off"
     },
     {
       "id": "s0022",
@@ -133,8 +133,8 @@
     },
     {
       "id": "s0027",
-      "left": "Endless scroll",
-      "right": "Put it down"
+      "left": "Lost an hour",
+      "right": "Set a timer"
     },
     {
       "id": "s0028",
@@ -153,8 +153,8 @@
     },
     {
       "id": "s0031",
-      "left": "Impulse buy",
-      "right": "Listed buy"
+      "left": "Grabbed it",
+      "right": "Waited a week"
     },
     {
       "id": "s0032",
@@ -188,8 +188,8 @@
     },
     {
       "id": "s0038",
-      "left": "Binge night",
-      "right": "Weekly episode"
+      "left": "Marathon viewing",
+      "right": "Lights out"
     },
     {
       "id": "s0039",
@@ -288,8 +288,8 @@
     },
     {
       "id": "s0058",
-      "left": "Sick on camera",
-      "right": "Camera off"
+      "left": "Pushed through it",
+      "right": "Took the day"
     },
     {
       "id": "s0059",
@@ -308,8 +308,8 @@
     },
     {
       "id": "s0062",
-      "left": "Retold everything",
-      "right": "Said nothing"
+      "left": "Spilled it all",
+      "right": "Brief version"
     },
     {
       "id": "s0063",
@@ -338,8 +338,8 @@
     },
     {
       "id": "s0068",
-      "left": "Reused password",
-      "right": "Unique password"
+      "left": "Library computer",
+      "right": "Your own laptop"
     },
     {
       "id": "s0069",
@@ -388,8 +388,8 @@
     },
     {
       "id": "s0078",
-      "left": "On camera",
-      "right": "Off camera"
+      "left": "Sought the spotlight",
+      "right": "Avoided the lens"
     },
     {
       "id": "s0079",
@@ -408,13 +408,13 @@
     },
     {
       "id": "s0082",
-      "left": "Voice note essay",
-      "right": "Tiny text"
+      "left": "Rambling voice note",
+      "right": "Two words"
     },
     {
       "id": "s0083",
-      "left": "Typing forever",
-      "right": "Message sent"
+      "left": "Drafted for hours",
+      "right": "Hit send"
     },
     {
       "id": "s0084",
@@ -433,8 +433,8 @@
     },
     {
       "id": "s0087",
-      "left": "Showed up",
-      "right": "Disappeared"
+      "left": "Early arrival",
+      "right": "Hours late"
     },
     {
       "id": "s0088",
@@ -453,8 +453,8 @@
     },
     {
       "id": "s0091",
-      "left": "Please stop",
-      "right": "Keep going"
+      "left": "Gentle tease",
+      "right": "Cutting joke"
     },
     {
       "id": "s0092",
@@ -468,8 +468,8 @@
     },
     {
       "id": "s0094",
-      "left": "Plain look",
-      "right": "Styled look"
+      "left": "Fresh face",
+      "right": "Full glam"
     },
     {
       "id": "s0095",
@@ -478,23 +478,23 @@
     },
     {
       "id": "s0096",
-      "left": "Checked who viewed",
-      "right": "Did not check"
+      "left": "Skipped the views",
+      "right": "Refreshed the count"
     },
     {
       "id": "s0097",
-      "left": "Seen",
-      "right": "Unopened"
+      "left": "Opened it",
+      "right": "Notification still there"
     },
     {
       "id": "s0098",
-      "left": "Appears offline",
-      "right": "Shows as online"
+      "left": "Simple to reach",
+      "right": "Hard to reach"
     },
     {
       "id": "s0099",
-      "left": "Do not disturb",
-      "right": "Alerts wide open"
+      "left": "Face up",
+      "right": "Tucked away"
     },
     {
       "id": "s0100",
@@ -503,8 +503,8 @@
     },
     {
       "id": "s0101",
-      "left": "Blocked them",
-      "right": "Added them back"
+      "left": "Saved the number",
+      "right": "Deleted the number"
     },
     {
       "id": "s0102",
@@ -513,18 +513,18 @@
     },
     {
       "id": "s0103",
-      "left": "Follow requests",
-      "right": "Open followers"
+      "left": "Tight circle",
+      "right": "Anyone can join"
     },
     {
       "id": "s0104",
-      "left": "Soft block",
-      "right": "Hard block"
+      "left": "Dimmed them",
+      "right": "Cut them off"
     },
     {
       "id": "s0105",
-      "left": "Grid post",
-      "right": "Story only"
+      "left": "Permanent post",
+      "right": "Vanishes tonight"
     },
     {
       "id": "s0106",
@@ -548,13 +548,13 @@
     },
     {
       "id": "s0110",
-      "left": "Latte photo",
-      "right": "Drank it"
+      "left": "Boasted",
+      "right": "Played it down"
     },
     {
       "id": "s0111",
-      "left": "Menu photo",
-      "right": "Ordered it"
+      "left": "Studied the menu",
+      "right": "Ordered at once"
     },
     {
       "id": "s0112",
@@ -578,13 +578,13 @@
     },
     {
       "id": "s0116",
-      "left": "Exaggerating",
-      "right": "Honest"
+      "left": "Small flex",
+      "right": "Over the top"
     },
     {
       "id": "s0117",
-      "left": "Lying",
-      "right": "Straight answer"
+      "left": "Tall tale",
+      "right": "Exact account"
     },
     {
       "id": "s0118",
@@ -593,8 +593,8 @@
     },
     {
       "id": "s0119",
-      "left": "Nursing the grudge",
-      "right": "Letting it pass"
+      "left": "Reopened the fight",
+      "right": "Changed the subject"
     },
     {
       "id": "s0120",

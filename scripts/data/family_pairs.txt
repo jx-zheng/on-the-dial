@@ -30,14 +30,14 @@ Kind | Mean
 Generous | Selfish
 Honest | Dishonest
 Fair | Unfair
-Legal | Illegal
+Small fine | Long sentence
 Believable | Unbelievable
 Real | Fake
 Natural | Artificial
 Wild | Tame
 Crowded | Deserted
 Indoor | Outdoor
-School run | Night shift
+Hallway rumor | Front page news
 Summer | Winter
 Local | Foreign
 Famous | Unknown
@@ -50,7 +50,7 @@ Permanent | Temporary
 Serious | Silly
 Funny | Boring
 Beautiful | Ugly
-Welcoming | Unfriendly
+Know the way | Hopelessly lost
 Calm | Angry
 Busy | Idle
 Rich | Poor
@@ -68,46 +68,46 @@ Breakfast | Dinner
 Messy | Neat
 Simple | Complicated
 Obvious | Subtle
-Certain | Unsure
+Shaky hands | Steady hands
 Likely | Unlikely
-Always | Never
+Crisp shirt | Threadbare shirt
 Often | Rarely
 City | Country
 North | South
-Mellow | Intense
+Soft light | Harsh glare
 Up | Down
 Front | Back
 Start | Finish
-Win | Lose
+Drizzle | Downpour
 Comedy | Tragedy
 Fiction | Nonfiction
 Love | Hate
-Friend | Enemy
+Best friend | Worst enemy
 Together | Alone
 Many | Few
-High | Low
-Lengthy | Brief
+High pitch | Low pitch
+Quick errand | All-day chore
 Deep | Shallow
 Thick | Thin
 Beginner | Expert
-Hobby | Career
-Child | Adult
-Student | Teacher
+Dabbled | Obsessed
+Quick glance | Long stare
+Followed the recipe | Improvised dinner
 Shy | Outgoing
-Leader | Follower
+Takes charge | Hangs back
 Work | Play
 Weekday | Weekend
 Planned | Spontaneous
 Patient | Impatient
 Humble | Arrogant
 Optimistic | Pessimistic
-Loose | Uptight
+Baggy clothes | Skinny fit
 Overrated | Underrated
-Best | Worst
-Bad movie | Good movie
+Underpaid | Overpaid
+Artsy film | Crowd pleaser
 Easy to spell | Hard to spell
 Hard to find | Easy to find
-Quiet library | Loud concert
+Blank page | Covered in notes
 Underdog | Favorite
 On purpose | By accident
 Rough draft | Final draft
@@ -122,65 +122,65 @@ Free | Paid
 Luxury | Basic
 Traditional | Modern
 Timeless | Flashy
-Sneakers | Dress shoes
-Curious | Confident
+Matte finish | High gloss
+Idle curiosity | Burning question
 Stuck | Sorted
-Unfinished | Finished
+Faint scent | Strong smell
 Past | Future
-Everybody | Nobody
-Too much | Too little
+Block party | Worldwide broadcast
+Underseasoned | Oversalted
 All | None
 Top marks | Poor marks
-Hero | Villain
-Fantasy | Reality
-Boss | Worker
-Group effort | One person
-Allowed | Forbidden
+By the book | Makes own rules
+Pictured it | Lived it
+Micromanaged | Left alone
+One listener | Packed stadium
+Frowned on | Strictly banned
 Original | Copy
-Fact | Opinion
+Literal reading | Wild reading
 Proven | Rumored
 Wanted | Unwanted
-Kind advice | Cruel advice
+Loose thread | Tight knot
 Worth keeping | Worth tossing
 Expected | Surprise
 Low risk | High risk
-Reserved | Bold
+Eggshell | Cast iron
 Morning person | Night owl
-Home | Office
-Beach day | Snow day
+Fully remote | Always on site
+Barefoot | Bundled up
 Ashamed | Proud
 Welcomed | Shut out
-Triumph | Disaster
+Tiny scratch | Deep wound
 Settled | Restless
-Browsing | Paying
-Give | Take
-Push | Pull
+Gentle slope | Steep hill
+Tight budget | Money to burn
+Headwind | Tailwind
 Visible | Invisible
 Ordinary | Special
 Normal | Weird
 Sincere | Sarcastic
-Major | Minor
-Upbeat | Gloomy
-Build | Destroy
+Main road | Side street
+Paved road | Dirt track
+Patched it up | Tore it down
 Remember | Forget
 Agree | Disagree
 Believe | Doubt
 Peace | War
-Teammate | Opponent
-Wallflower | Showman
-Window shopping | Checking out
-Attack | Defend
+Cool breeze | Stuffy room
+Unread book | Dog-eared favorite
+Kiddie pool | Open ocean
+Narrow lead | Comfortable lead
 Abundant | Scarce
-Predictable | Unexpected
-Rough idea | Finished piece
+Routine meal | Different every day
+Background extra | Lead role
 Eager | Reluctant
-Parked | Speeding
+Tickle | Throbbing pain
 Lively | Worn out
 Briny | Sugary
 Straight | Curved
 Flexible | Stiff
 Liquid | Solid
 Round | Pointy
-Risky | Cautious
-Opening act | Closing act
+Prepared | Caught short
+Polite clap | Standing ovation
 Urgent | Routine
