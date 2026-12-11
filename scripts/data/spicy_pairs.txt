@@ -7,65 +7,65 @@ Dramatic | Understated
 Jealous | Supportive
 Grudge | Forgiven
 Nosy | Discreet
-Name dropped | Downplayed it
+Humblebrag | Self-deprecating
 Vague plans | Firm plans
 Secret dating | Public dating
 Intense crush | Steady pace
-Faded fast | Dwelt on it
+Fleeting | Lingering
 Group novel | Short text
 Awkward pause | Easy talk
 Performative | Sincere
 Messy exit | Clean goodbye
 Attention seeking | Low profile
-Hasty text | Edited text
-Rewatched it | Moved on
-Complained | Dropped it
-Unfair split | Fair split
-Stiffed the tip | Tipped well
-Held through dinner | Bagged early
+Unfiltered | PR-trained
+Obsession | Passing phase
+Vocal critic | Silent sufferer
+Greedy | Charitable
+Miserly | Lavish
+Diehard | Fair-weather
 Heavy filter | Candid shot
-Lost an hour | Set a timer
-Another episode | Fell asleep
-Sprang out | Snoozed on
+Time sink | Rapid fix
+Binge-worthy | Snoozefest
+Eager beaver | Couch potato
 Impulse cart | List only
-Grabbed it | Waited a week
+Impulsive | Calculated
 Overpacked | Packed light
 Cramped row | Room to stretch
-Reclined immediately | Asked first
-Hogged the armrest | Shared the armrest
-Blabbed it | Sealed lips
-Talked over it | Stayed quiet
-Marathon viewing | Stopped early
-Last word | Let it drop
+Entitled | Considerate
+Self-centered | Selfless
+Gossipy | Secretive
+Domineering | Meek
+Addictive | Skippable
+Argumentative | Agreeable
 Loud praise | Quiet thanks
-Midnight email | Signed off
+Workaholic | Checked out
 Stacked meetings | Real break
-Overthought | Sent it
-Emoji sorry | Spoken apology
+Neurotic | Carefree
+Half-hearted | Heartfelt
 Passive-aggressive | Confrontational
-Scrolled all day | Stepped away
+Chronically online | Off-grid
 People pleaser | Boundary setter
 Buzzing alerts | Silenced
 Breadcrumbing | Love bombing
 Muted chat | Lively chat
-Sticker reply | Written reply
+Half-baked | Polished
 Flaky | Ride or die
 Office voice | Normal voice
 Personal brand | Actual person
-Fuzzy followup | Clear next step
-Haggled | Accepted the offer
-Guilty day off | Resting day off
-Pushed through it | Took the day
-Obligatory drinks | Wanted drinks
-Single drink | Far too many
-Played it cool | Double texted
+Ambiguous | Decisive
+Pushover | Hardball
+Restless | Relaxed
+Martyr | Self-care
+Duty | Pleasure
+Sober | Wrecked
+Aloof | Desperate
 TMI | Surface level
-Swore it off | Same plan again
+Reformed | Repeat offender
 Predawn alarm | Reasonable hour
 Zero inbox | Overflowing inbox
 Corner lurker | Table dancer
-Guessable | Vaulted
-Peered over | Angled away
+Transparent | Cryptic
+Intrusive | Guarded
 Zoomed in | Whole scene
 Close friends post | Everyone post
 Photo pile | One good photo
@@ -74,13 +74,13 @@ Hashtag pile | Bare post
 Heated thread | Kind thread
 Cheapskate | Big spender
 Monologue toast | Quick toast
-Borrowed forever | Returned it
+Freeloader | Reliable
 Sought the spotlight | Avoided the lens
-Gatekept it | Spread the word
-Overpromised | Delivered
+Gatekeeper | Evangelist
+All talk | Action-oriented
 Days to reply | Instant reply
 Rambling voice note | Two words
-Drafted for hours | Hit send
+Perfectionist | Slapdash
 Wishful | Realistic
 Turned off | Still interested
 Warning sign | Good sign
@@ -93,22 +93,22 @@ Ordinary look | Striking look
 Offline | Always posting
 Fresh face | Full glam
 Trend follower | Own look
-Skipped the views | Refreshed the count
-Skimmed it | Reread it
+Modest | Vain
+Superficial | Thorough
 Simple to reach | Hard to reach
-Glowing screen | Tucked away
-Starred mail | Buried mail
-Blocked them | Pinned chat
-Restricted them | Inner circle
+Glued to phone | Present
+Urgent task | Backburner
+Excommunicated | Favorite
+Acquaintance | Confidant
 Tight circle | Anyone can join
-Dimmed them | Cut them off
+Frenemy | Bestie
 Lurker | Main character
-Third retake | First shot
+Staged | Authentic
 Flattering light | Harsh light
-Ready early | Rushed the prep
-Salted it | Plain serving
-Boasted | Underplayed it
-Studied the menu | Ordered at once
+Punctual | Tardy
+Extra | Minimal
+Braggart | Humble
+Indecisive | Snap judgment
 Mild opinion | Sharp opinion
 Unhinged | Composed
 Chaotic night | Orderly night
@@ -116,7 +116,7 @@ Doomscrolling | Touching grass
 Small flex | Wildly extra
 Tall tale | Exact account
 Clearly bothered | Unbothered
-Raised it again | Parked the topic
+Fixated | Unfazed
 Spiral week | Steadier week
 Doing the minimum | Going all out
-Denied the mistake | Owned it
+Defensive | Accountable

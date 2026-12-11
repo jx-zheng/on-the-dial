@@ -30,7 +30,7 @@ Kind | Mean
 Generous | Selfish
 Honest | Dishonest
 Fair | Unfair
-Small fine | Long sentence
+Minor offense | Major crime
 Believable | Unbelievable
 Belly laugh | Polite chuckle
 Natural | Artificial
@@ -62,9 +62,9 @@ Smooth | Rough
 Sharp | Dull
 Cooked | Raw
 Healthy meal | Junk food
-Fingers only | Knife and fork
+Tacky | Tasteful
 Snack | Meal
-One bite | Clean plate
+Barely touched | Devoured
 Messy | Neat
 Firm deadline | Loose deadline
 Obvious | Subtle
@@ -77,10 +77,10 @@ Coastal | Inland
 Soft light | Harsh glare
 Sure-footed | Unsteady
 Short line | Long line
-Clumsy try | Smooth try
+Botched | Flawless
 Drizzle | Downpour
 Comedy | Tragedy
-Secondhand | Firsthand
+Brand new | Vintage
 Love | Hate
 Trusted | Distrusted
 Together | Alone
@@ -94,9 +94,9 @@ Dabbled | Obsessed
 Quick glance | Long stare
 Juicy | Mealy
 Shy | Outgoing
-Takes charge | Waits their turn
+Bossy | Passive
 Work | Play
-Stayed home | Out for hours
+Homebody | Globetrotter
 Planned | Spontaneous
 Patient | Impatient
 Humble | Arrogant
@@ -109,7 +109,7 @@ Easy to spell | Hard to spell
 Hard to find | Easy to find
 Blank page | Covered in notes
 Underdog | Favorite
-On purpose | By accident
+Hero | Villain
 Rough draft | Final draft
 Day | Night
 Harmless | Harmful
@@ -118,30 +118,30 @@ Pristine | Battered
 Crunchy | Soggy
 Bland | Flavorful
 Handmade | Factory made
-No tip | Lavish tip
+Stingy | Extravagant
 Spacious seat | Cramped seat
 Traditional | Modern
 Tangled | Untangled
 Matte finish | High gloss
 Idle curiosity | Burning question
-Stuck | Sorted
+Baffling | Crystal clear
 Faint scent | Strong smell
 Past | Future
 Local | Global
 Muted colors | Vivid colors
 Matched set | Mismatched
 High marks | Poor marks
-Holds their tongue | Voices it
+Blunt | Diplomatic
 Cautious | Reckless
 Hovering | Hands-off
 Faint pulse | Pounding pulse
 Encouraged | Forbidden
 Meticulous | Careless
-Literal reading | Wild reading
+Literal | Metaphorical
 Proven | Rumored
 Hoped for | Dreaded
 Loose weave | Tight weave
-Worth keeping | Worth tossing
+Essential | Expendable
 Expected | Surprise
 Decaf | Double espresso
 Eggshell | Cast iron
@@ -161,17 +161,17 @@ Normal | Weird
 Sincere | Sarcastic
 Interstate | Neighborhood lane
 Paved road | Dirt track
-Assembled | In pieces
-Remember | Forget
-Agree | Disagree
-Still backing it | Walked away
+Worthless | Priceless
+Forgotten | Iconic
+Unanimous | Polarizing
+Devoted | Apathetic
 Peace | War
 Soothing | Irritating
 Unread book | Dog-eared favorite
 Low tide | High tide
 Narrow lead | Comfortable lead
 Ample time | No time remaining
-Routine meal | Different every day
+Repetitive | Novel
 Steady note | Wavering note
 Eager | Reluctant
 Painless | Agonizing
@@ -179,14 +179,14 @@ Lively | Worn out
 Briny | Sugary
 Straight | Curved
 Flexible | Stiff
-Layered | Stirred together
+Distinct | Blended
 Round | Pointy
-Prepared | Caught short
+Capable | Clueless
 Polite clap | Standing ovation
 Urgent | Routine
 Sticky | Slippery
 Opaque | See-through
-Sleeps through storms | Wakes at noise
+Heavy sleeper | Light sleeper
 Chatty | Tight-lipped
 Gullible | Skeptical
 Tender | Tough
@@ -194,7 +194,7 @@ Unripe | Ripe
 Light roast | Dark roast
 Still water | Choppy water
 Loyal | Fickle
-Hears new ideas | Won't budge
+Open-minded | Stubborn
 Practical | Dreamy
 Decisive | Indecisive
 Specific | Vague
@@ -224,20 +224,20 @@ Brief hello | Long hello
 Competitive | Cooperative
 Stage fright | At home onstage
 One take | Dozens of takes
-Sing-along | Band only
+Acoustic | Electronic
 Abstract painting | Photorealistic
 Dense | Airy
 Bare walls | Gallery walls
-Hung level | Hung crooked
+Aligned | Skewed
 Stable | Wobbly
-Mattress | Bare concrete
+Cushioned | Unforgiving
 Inventive | Unoriginal
-Surround sound | One speaker
+Immersive | Tinny
 Widely shared | Yours alone
 Neighborhood spot | Tourist trap
 Walkable | Drive only
 Reliable | Unreliable
-Nonstop | Three stops
+Scenic | Utilitarian
 Repairable | Disposable
 Forgiving | Strict
 Relaxing | Stressful
@@ -249,12 +249,12 @@ Parched | Quenched
 Wrinkled | Pressed
 Fragrant | Foul
 Tarnished | Polished
-Greasy | Dry-cooked
-Whole spice | Ground spice
+Decadent | Spartan
+Pungent | Odorless
 Frozen | Melted
-Bare table | Fully set
+Minimalist | Maximalist
 Expressive | Poker face
-Takes it hard | Shrugs it off
+Sensitive | Thick-skinned
 Refreshing | Exhausting
 Waterproof | Soaks through
 Hand-cranked | Fully automatic

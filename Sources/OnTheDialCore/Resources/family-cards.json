@@ -163,8 +163,8 @@
     },
     {
       "id": "f0033",
-      "left": "Small fine",
-      "right": "Long sentence"
+      "left": "Minor offense",
+      "right": "Major crime"
     },
     {
       "id": "f0034",
@@ -323,8 +323,8 @@
     },
     {
       "id": "f0065",
-      "left": "Fingers only",
-      "right": "Knife and fork"
+      "left": "Tacky",
+      "right": "Tasteful"
     },
     {
       "id": "f0066",
@@ -333,8 +333,8 @@
     },
     {
       "id": "f0067",
-      "left": "One bite",
-      "right": "Clean plate"
+      "left": "Barely touched",
+      "right": "Devoured"
     },
     {
       "id": "f0068",
@@ -398,8 +398,8 @@
     },
     {
       "id": "f0080",
-      "left": "Clumsy try",
-      "right": "Smooth try"
+      "left": "Botched",
+      "right": "Flawless"
     },
     {
       "id": "f0081",
@@ -413,8 +413,8 @@
     },
     {
       "id": "f0083",
-      "left": "Secondhand",
-      "right": "Firsthand"
+      "left": "Brand new",
+      "right": "Vintage"
     },
     {
       "id": "f0084",
@@ -483,8 +483,8 @@
     },
     {
       "id": "f0097",
-      "left": "Takes charge",
-      "right": "Waits their turn"
+      "left": "Bossy",
+      "right": "Passive"
     },
     {
       "id": "f0098",
@@ -493,8 +493,8 @@
     },
     {
       "id": "f0099",
-      "left": "Stayed home",
-      "right": "Out for hours"
+      "left": "Homebody",
+      "right": "Globetrotter"
     },
     {
       "id": "f0100",
@@ -558,8 +558,8 @@
     },
     {
       "id": "f0112",
-      "left": "On purpose",
-      "right": "By accident"
+      "left": "Hero",
+      "right": "Villain"
     },
     {
       "id": "f0113",
@@ -603,8 +603,8 @@
     },
     {
       "id": "f0121",
-      "left": "No tip",
-      "right": "Lavish tip"
+      "left": "Stingy",
+      "right": "Extravagant"
     },
     {
       "id": "f0122",
@@ -633,8 +633,8 @@
     },
     {
       "id": "f0127",
-      "left": "Stuck",
-      "right": "Sorted"
+      "left": "Baffling",
+      "right": "Crystal clear"
     },
     {
       "id": "f0128",
@@ -668,8 +668,8 @@
     },
     {
       "id": "f0134",
-      "left": "Holds their tongue",
-      "right": "Voices it"
+      "left": "Blunt",
+      "right": "Diplomatic"
     },
     {
       "id": "f0135",
@@ -698,8 +698,8 @@
     },
     {
       "id": "f0140",
-      "left": "Literal reading",
-      "right": "Wild reading"
+      "left": "Literal",
+      "right": "Metaphorical"
     },
     {
       "id": "f0141",
@@ -718,8 +718,8 @@
     },
     {
       "id": "f0144",
-      "left": "Worth keeping",
-      "right": "Worth tossing"
+      "left": "Essential",
+      "right": "Expendable"
     },
     {
       "id": "f0145",
@@ -818,23 +818,23 @@
     },
     {
       "id": "f0164",
-      "left": "Assembled",
-      "right": "In pieces"
+      "left": "Worthless",
+      "right": "Priceless"
     },
     {
       "id": "f0165",
-      "left": "Remember",
-      "right": "Forget"
+      "left": "Forgotten",
+      "right": "Iconic"
     },
     {
       "id": "f0166",
-      "left": "Agree",
-      "right": "Disagree"
+      "left": "Unanimous",
+      "right": "Polarizing"
     },
     {
       "id": "f0167",
-      "left": "Still backing it",
-      "right": "Walked away"
+      "left": "Devoted",
+      "right": "Apathetic"
     },
     {
       "id": "f0168",
@@ -868,8 +868,8 @@
     },
     {
       "id": "f0174",
-      "left": "Routine meal",
-      "right": "Different every day"
+      "left": "Repetitive",
+      "right": "Novel"
     },
     {
       "id": "f0175",
@@ -908,8 +908,8 @@
     },
     {
       "id": "f0182",
-      "left": "Layered",
-      "right": "Stirred together"
+      "left": "Distinct",
+      "right": "Blended"
     },
     {
       "id": "f0183",
@@ -918,8 +918,8 @@
     },
     {
       "id": "f0184",
-      "left": "Prepared",
-      "right": "Caught short"
+      "left": "Capable",
+      "right": "Clueless"
     },
     {
       "id": "f0185",
@@ -943,8 +943,8 @@
     },
     {
       "id": "f0189",
-      "left": "Sleeps through storms",
-      "right": "Wakes at noise"
+      "left": "Heavy sleeper",
+      "right": "Light sleeper"
     },
     {
       "id": "f0190",
@@ -983,8 +983,8 @@
     },
     {
       "id": "f0197",
-      "left": "Hears new ideas",
-      "right": "Won't budge"
+      "left": "Open-minded",
+      "right": "Stubborn"
     },
     {
       "id": "f0198",
@@ -1133,8 +1133,8 @@
     },
     {
       "id": "f0227",
-      "left": "Sing-along",
-      "right": "Band only"
+      "left": "Acoustic",
+      "right": "Electronic"
     },
     {
       "id": "f0228",
@@ -1153,8 +1153,8 @@
     },
     {
       "id": "f0231",
-      "left": "Hung level",
-      "right": "Hung crooked"
+      "left": "Aligned",
+      "right": "Skewed"
     },
     {
       "id": "f0232",
@@ -1163,8 +1163,8 @@
     },
     {
       "id": "f0233",
-      "left": "Mattress",
-      "right": "Bare concrete"
+      "left": "Cushioned",
+      "right": "Unforgiving"
     },
     {
       "id": "f0234",
@@ -1173,8 +1173,8 @@
     },
     {
       "id": "f0235",
-      "left": "Surround sound",
-      "right": "One speaker"
+      "left": "Immersive",
+      "right": "Tinny"
     },
     {
       "id": "f0236",
@@ -1198,8 +1198,8 @@
     },
     {
       "id": "f0240",
-      "left": "Nonstop",
-      "right": "Three stops"
+      "left": "Scenic",
+      "right": "Utilitarian"
     },
     {
       "id": "f0241",
@@ -1258,13 +1258,13 @@
     },
     {
       "id": "f0252",
-      "left": "Greasy",
-      "right": "Dry-cooked"
+      "left": "Decadent",
+      "right": "Spartan"
     },
     {
       "id": "f0253",
-      "left": "Whole spice",
-      "right": "Ground spice"
+      "left": "Pungent",
+      "right": "Odorless"
     },
     {
       "id": "f0254",
@@ -1273,8 +1273,8 @@
     },
     {
       "id": "f0255",
-      "left": "Bare table",
-      "right": "Fully set"
+      "left": "Minimalist",
+      "right": "Maximalist"
     },
     {
       "id": "f0256",
@@ -1283,8 +1283,8 @@
     },
     {
       "id": "f0257",
-      "left": "Takes it hard",
-      "right": "Shrugs it off"
+      "left": "Sensitive",
+      "right": "Thick-skinned"
     },
     {
       "id": "f0258",

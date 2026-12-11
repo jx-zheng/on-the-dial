@@ -87,30 +87,32 @@ def write(name: str, samples: list[float]) -> None:
     print(f"{name}: {len(samples) / RATE:.2f}s")
 
 
+GAIN = 1.8  # ~+5.1 dB across all sounds, preserving relative balance
+
+
 def main() -> None:
-    # The drag tick stays as it was: 880 Hz, 45 ms, peak 0.07.
-    tick = tone(880, 0.045, volume=0.07, attack=0.004, release=0.036)
+    tick = tone(880, 0.045, volume=0.07 * GAIN, attack=0.004, release=0.036)
     whoosh = mix(
-        tone(196, 0.22, volume=0.04, attack=0.04, release=0.12),
-        tone(247, 0.22, volume=0.02, attack=0.05, release=0.12),
+        tone(196, 0.22, volume=0.04 * GAIN, attack=0.04, release=0.12),
+        tone(247, 0.22, volume=0.02 * GAIN, attack=0.05, release=0.12),
     )
     chime = mix(
-        tone(349.23, 0.24, volume=0.04, attack=0.03, release=0.14),
-        tone(440, 0.24, volume=0.028, attack=0.04, release=0.14),
+        tone(349.23, 0.24, volume=0.04 * GAIN, attack=0.03, release=0.14),
+        tone(440, 0.24, volume=0.028 * GAIN, attack=0.04, release=0.14),
     )
     score = concat(
-        tone(262, 0.11, volume=0.05, attack=0.02, release=0.06),
-        tone(330, 0.12, volume=0.05, attack=0.02, release=0.07),
+        tone(262, 0.11, volume=0.05 * GAIN, attack=0.02, release=0.06),
+        tone(330, 0.12, volume=0.05 * GAIN, attack=0.02, release=0.07),
     )
     bull = concat(
-        tone(262, 0.08, volume=0.045, attack=0.015, release=0.04),
-        tone(330, 0.08, volume=0.045, attack=0.015, release=0.04),
-        tone(392, 0.08, volume=0.04, attack=0.015, release=0.04),
+        tone(262, 0.08, volume=0.045 * GAIN, attack=0.015, release=0.04),
+        tone(330, 0.08, volume=0.045 * GAIN, attack=0.015, release=0.04),
+        tone(392, 0.08, volume=0.04 * GAIN, attack=0.015, release=0.04),
     )
     win = mix(
-        tone(262, 0.24, volume=0.03, attack=0.03, release=0.14),
-        tone(330, 0.24, volume=0.02, attack=0.04, release=0.14),
-        tone(392, 0.24, volume=0.015, attack=0.05, release=0.14),
+        tone(262, 0.24, volume=0.03 * GAIN, attack=0.03, release=0.14),
+        tone(330, 0.24, volume=0.02 * GAIN, attack=0.04, release=0.14),
+        tone(392, 0.24, volume=0.015 * GAIN, attack=0.05, release=0.14),
     )
     write("tick", tick)
     write("whoosh", whoosh)

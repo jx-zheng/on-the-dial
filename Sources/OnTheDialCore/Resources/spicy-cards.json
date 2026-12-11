@@ -48,8 +48,8 @@
     },
     {
       "id": "s0010",
-      "left": "Name dropped",
-      "right": "Downplayed it"
+      "left": "Humblebrag",
+      "right": "Self-deprecating"
     },
     {
       "id": "s0011",
@@ -68,8 +68,8 @@
     },
     {
       "id": "s0014",
-      "left": "Faded fast",
-      "right": "Dwelt on it"
+      "left": "Fleeting",
+      "right": "Lingering"
     },
     {
       "id": "s0015",
@@ -98,33 +98,33 @@
     },
     {
       "id": "s0020",
-      "left": "Hasty text",
-      "right": "Edited text"
+      "left": "Unfiltered",
+      "right": "PR-trained"
     },
     {
       "id": "s0021",
-      "left": "Rewatched it",
-      "right": "Moved on"
+      "left": "Obsession",
+      "right": "Passing phase"
     },
     {
       "id": "s0022",
-      "left": "Complained",
-      "right": "Dropped it"
+      "left": "Vocal critic",
+      "right": "Silent sufferer"
     },
     {
       "id": "s0023",
-      "left": "Unfair split",
-      "right": "Fair split"
+      "left": "Greedy",
+      "right": "Charitable"
     },
     {
       "id": "s0024",
-      "left": "Stiffed the tip",
-      "right": "Tipped well"
+      "left": "Miserly",
+      "right": "Lavish"
     },
     {
       "id": "s0025",
-      "left": "Held through dinner",
-      "right": "Bagged early"
+      "left": "Diehard",
+      "right": "Fair-weather"
     },
     {
       "id": "s0026",
@@ -133,18 +133,18 @@
     },
     {
       "id": "s0027",
-      "left": "Lost an hour",
-      "right": "Set a timer"
+      "left": "Time sink",
+      "right": "Rapid fix"
     },
     {
       "id": "s0028",
-      "left": "Another episode",
-      "right": "Fell asleep"
+      "left": "Binge-worthy",
+      "right": "Snoozefest"
     },
     {
       "id": "s0029",
-      "left": "Sprang out",
-      "right": "Snoozed on"
+      "left": "Eager beaver",
+      "right": "Couch potato"
     },
     {
       "id": "s0030",
@@ -153,8 +153,8 @@
     },
     {
       "id": "s0031",
-      "left": "Grabbed it",
-      "right": "Waited a week"
+      "left": "Impulsive",
+      "right": "Calculated"
     },
     {
       "id": "s0032",
@@ -168,33 +168,33 @@
     },
     {
       "id": "s0034",
-      "left": "Reclined immediately",
-      "right": "Asked first"
+      "left": "Entitled",
+      "right": "Considerate"
     },
     {
       "id": "s0035",
-      "left": "Hogged the armrest",
-      "right": "Shared the armrest"
+      "left": "Self-centered",
+      "right": "Selfless"
     },
     {
       "id": "s0036",
-      "left": "Blabbed it",
-      "right": "Sealed lips"
+      "left": "Gossipy",
+      "right": "Secretive"
     },
     {
       "id": "s0037",
-      "left": "Talked over it",
-      "right": "Stayed quiet"
+      "left": "Domineering",
+      "right": "Meek"
     },
     {
       "id": "s0038",
-      "left": "Marathon viewing",
-      "right": "Stopped early"
+      "left": "Addictive",
+      "right": "Skippable"
     },
     {
       "id": "s0039",
-      "left": "Last word",
-      "right": "Let it drop"
+      "left": "Argumentative",
+      "right": "Agreeable"
     },
     {
       "id": "s0040",
@@ -203,8 +203,8 @@
     },
     {
       "id": "s0041",
-      "left": "Midnight email",
-      "right": "Signed off"
+      "left": "Workaholic",
+      "right": "Checked out"
     },
     {
       "id": "s0042",
@@ -213,13 +213,13 @@
     },
     {
       "id": "s0043",
-      "left": "Overthought",
-      "right": "Sent it"
+      "left": "Neurotic",
+      "right": "Carefree"
     },
     {
       "id": "s0044",
-      "left": "Emoji sorry",
-      "right": "Spoken apology"
+      "left": "Half-hearted",
+      "right": "Heartfelt"
     },
     {
       "id": "s0045",
@@ -228,8 +228,8 @@
     },
     {
       "id": "s0046",
-      "left": "Scrolled all day",
-      "right": "Stepped away"
+      "left": "Chronically online",
+      "right": "Off-grid"
     },
     {
       "id": "s0047",
@@ -253,8 +253,8 @@
     },
     {
       "id": "s0051",
-      "left": "Sticker reply",
-      "right": "Written reply"
+      "left": "Half-baked",
+      "right": "Polished"
     },
     {
       "id": "s0052",
@@ -273,38 +273,38 @@
     },
     {
       "id": "s0055",
-      "left": "Fuzzy followup",
-      "right": "Clear next step"
+      "left": "Ambiguous",
+      "right": "Decisive"
     },
     {
       "id": "s0056",
-      "left": "Haggled",
-      "right": "Accepted the offer"
+      "left": "Pushover",
+      "right": "Hardball"
     },
     {
       "id": "s0057",
-      "left": "Guilty day off",
-      "right": "Resting day off"
+      "left": "Restless",
+      "right": "Relaxed"
     },
     {
       "id": "s0058",
-      "left": "Pushed through it",
-      "right": "Took the day"
+      "left": "Martyr",
+      "right": "Self-care"
     },
     {
       "id": "s0059",
-      "left": "Obligatory drinks",
-      "right": "Wanted drinks"
+      "left": "Duty",
+      "right": "Pleasure"
     },
     {
       "id": "s0060",
-      "left": "Single drink",
-      "right": "Far too many"
+      "left": "Sober",
+      "right": "Wrecked"
     },
     {
       "id": "s0061",
-      "left": "Played it cool",
-      "right": "Double texted"
+      "left": "Aloof",
+      "right": "Desperate"
     },
     {
       "id": "s0062",
@@ -313,8 +313,8 @@
     },
     {
       "id": "s0063",
-      "left": "Swore it off",
-      "right": "Same plan again"
+      "left": "Reformed",
+      "right": "Repeat offender"
     },
     {
       "id": "s0064",
@@ -333,13 +333,13 @@
     },
     {
       "id": "s0067",
-      "left": "Guessable",
-      "right": "Vaulted"
+      "left": "Transparent",
+      "right": "Cryptic"
     },
     {
       "id": "s0068",
-      "left": "Peered over",
-      "right": "Angled away"
+      "left": "Intrusive",
+      "right": "Guarded"
     },
     {
       "id": "s0069",
@@ -383,8 +383,8 @@
     },
     {
       "id": "s0077",
-      "left": "Borrowed forever",
-      "right": "Returned it"
+      "left": "Freeloader",
+      "right": "Reliable"
     },
     {
       "id": "s0078",
@@ -393,13 +393,13 @@
     },
     {
       "id": "s0079",
-      "left": "Gatekept it",
-      "right": "Spread the word"
+      "left": "Gatekeeper",
+      "right": "Evangelist"
     },
     {
       "id": "s0080",
-      "left": "Overpromised",
-      "right": "Delivered"
+      "left": "All talk",
+      "right": "Action-oriented"
     },
     {
       "id": "s0081",
@@ -413,8 +413,8 @@
     },
     {
       "id": "s0083",
-      "left": "Drafted for hours",
-      "right": "Hit send"
+      "left": "Perfectionist",
+      "right": "Slapdash"
     },
     {
       "id": "s0084",
@@ -478,13 +478,13 @@
     },
     {
       "id": "s0096",
-      "left": "Skipped the views",
-      "right": "Refreshed the count"
+      "left": "Modest",
+      "right": "Vain"
     },
     {
       "id": "s0097",
-      "left": "Skimmed it",
-      "right": "Reread it"
+      "left": "Superficial",
+      "right": "Thorough"
     },
     {
       "id": "s0098",
@@ -493,23 +493,23 @@
     },
     {
       "id": "s0099",
-      "left": "Glowing screen",
-      "right": "Tucked away"
+      "left": "Glued to phone",
+      "right": "Present"
     },
     {
       "id": "s0100",
-      "left": "Starred mail",
-      "right": "Buried mail"
+      "left": "Urgent task",
+      "right": "Backburner"
     },
     {
       "id": "s0101",
-      "left": "Blocked them",
-      "right": "Pinned chat"
+      "left": "Excommunicated",
+      "right": "Favorite"
     },
     {
       "id": "s0102",
-      "left": "Restricted them",
-      "right": "Inner circle"
+      "left": "Acquaintance",
+      "right": "Confidant"
     },
     {
       "id": "s0103",
@@ -518,8 +518,8 @@
     },
     {
       "id": "s0104",
-      "left": "Dimmed them",
-      "right": "Cut them off"
+      "left": "Frenemy",
+      "right": "Bestie"
     },
     {
       "id": "s0105",
@@ -528,8 +528,8 @@
     },
     {
       "id": "s0106",
-      "left": "Third retake",
-      "right": "First shot"
+      "left": "Staged",
+      "right": "Authentic"
     },
     {
       "id": "s0107",
@@ -538,23 +538,23 @@
     },
     {
       "id": "s0108",
-      "left": "Ready early",
-      "right": "Rushed the prep"
+      "left": "Punctual",
+      "right": "Tardy"
     },
     {
       "id": "s0109",
-      "left": "Salted it",
-      "right": "Plain serving"
+      "left": "Extra",
+      "right": "Minimal"
     },
     {
       "id": "s0110",
-      "left": "Boasted",
-      "right": "Underplayed it"
+      "left": "Braggart",
+      "right": "Humble"
     },
     {
       "id": "s0111",
-      "left": "Studied the menu",
-      "right": "Ordered at once"
+      "left": "Indecisive",
+      "right": "Snap judgment"
     },
     {
       "id": "s0112",
@@ -593,8 +593,8 @@
     },
     {
       "id": "s0119",
-      "left": "Raised it again",
-      "right": "Parked the topic"
+      "left": "Fixated",
+      "right": "Unfazed"
     },
     {
       "id": "s0120",
@@ -608,8 +608,8 @@
     },
     {
       "id": "s0122",
-      "left": "Denied the mistake",
-      "right": "Owned it"
+      "left": "Defensive",
+      "right": "Accountable"
     }
   ]
 }
