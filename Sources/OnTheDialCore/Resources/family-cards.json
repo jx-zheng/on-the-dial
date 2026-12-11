@@ -73,8 +73,8 @@
     },
     {
       "id": "f0015",
-      "left": "Held-in laugh",
-      "right": "Open laugh"
+      "left": "Trashy",
+      "right": "Classy"
     },
     {
       "id": "f0016",
@@ -103,8 +103,8 @@
     },
     {
       "id": "f0021",
-      "left": "Firm grip",
-      "right": "Limp grip"
+      "left": "Guilty pleasure",
+      "right": "High art"
     },
     {
       "id": "f0022",
@@ -173,8 +173,8 @@
     },
     {
       "id": "f0035",
-      "left": "Belly laugh",
-      "right": "Polite chuckle"
+      "left": "Kid-friendly",
+      "right": "Nightmare fuel"
     },
     {
       "id": "f0036",
@@ -193,13 +193,13 @@
     },
     {
       "id": "f0039",
-      "left": "Street level",
-      "right": "Penthouse"
+      "left": "Scam",
+      "right": "Bargain"
     },
     {
       "id": "f0040",
-      "left": "Hallway rumor",
-      "right": "Headline news"
+      "left": "Cringe",
+      "right": "Legendary"
     },
     {
       "id": "f0041",
@@ -208,8 +208,8 @@
     },
     {
       "id": "f0042",
-      "left": "Comfort food",
-      "right": "Adventurous bite"
+      "left": "Bad habit",
+      "right": "Virtue"
     },
     {
       "id": "f0043",
@@ -218,8 +218,8 @@
     },
     {
       "id": "f0044",
-      "left": "Singled out",
-      "right": "Overlooked"
+      "left": "Trendy",
+      "right": "Timeless"
     },
     {
       "id": "f0045",
@@ -253,8 +253,8 @@
     },
     {
       "id": "f0051",
-      "left": "Open palms",
-      "right": "Crossed arms"
+      "left": "Cozy",
+      "right": "Bleak"
     },
     {
       "id": "f0052",
@@ -263,8 +263,8 @@
     },
     {
       "id": "f0053",
-      "left": "Know the way",
-      "right": "Hopelessly lost"
+      "left": "Mundane",
+      "right": "Magical"
     },
     {
       "id": "f0054",
@@ -278,8 +278,8 @@
     },
     {
       "id": "f0056",
-      "left": "Short nap",
-      "right": "Long nap"
+      "left": "Catnap",
+      "right": "Hibernation"
     },
     {
       "id": "f0057",
@@ -333,8 +333,8 @@
     },
     {
       "id": "f0067",
-      "left": "Barely touched",
-      "right": "Devoured"
+      "left": "Starving",
+      "right": "Stuffed"
     },
     {
       "id": "f0068",
@@ -343,8 +343,8 @@
     },
     {
       "id": "f0069",
-      "left": "Firm deadline",
-      "right": "Loose deadline"
+      "left": "Chaos",
+      "right": "Order"
     },
     {
       "id": "f0070",
@@ -353,8 +353,8 @@
     },
     {
       "id": "f0071",
-      "left": "Shaky hands",
-      "right": "Steady hands"
+      "left": "Fragile",
+      "right": "Indestructible"
     },
     {
       "id": "f0072",
@@ -363,8 +363,8 @@
     },
     {
       "id": "f0073",
-      "left": "Crisp shirt",
-      "right": "Threadbare shirt"
+      "left": "Glamorous",
+      "right": "Gritty"
     },
     {
       "id": "f0074",
@@ -383,18 +383,18 @@
     },
     {
       "id": "f0077",
-      "left": "Soft light",
-      "right": "Harsh glare"
+      "left": "Calming",
+      "right": "Chaotic"
     },
     {
       "id": "f0078",
-      "left": "Sure-footed",
-      "right": "Unsteady"
+      "left": "Nostalgic",
+      "right": "Futuristic"
     },
     {
       "id": "f0079",
-      "left": "Short line",
-      "right": "Long line"
+      "left": "Instant",
+      "right": "Eternal"
     },
     {
       "id": "f0080",
@@ -403,8 +403,8 @@
     },
     {
       "id": "f0081",
-      "left": "Drizzle",
-      "right": "Downpour"
+      "left": "Desert",
+      "right": "Rainforest"
     },
     {
       "id": "f0082",
@@ -443,8 +443,8 @@
     },
     {
       "id": "f0089",
-      "left": "Quick errand",
-      "right": "All-day chore"
+      "left": "Effortless",
+      "right": "Grueling"
     },
     {
       "id": "f0090",
@@ -468,13 +468,13 @@
     },
     {
       "id": "f0094",
-      "left": "Quick glance",
-      "right": "Long stare"
+      "left": "Forgettable",
+      "right": "Unforgettable"
     },
     {
       "id": "f0095",
-      "left": "Juicy",
-      "right": "Mealy"
+      "left": "Wholesome",
+      "right": "Mischievous"
     },
     {
       "id": "f0096",
@@ -548,8 +548,8 @@
     },
     {
       "id": "f0110",
-      "left": "Blank page",
-      "right": "Covered in notes"
+      "left": "Simple",
+      "right": "Complex"
     },
     {
       "id": "f0111",
@@ -578,8 +578,8 @@
     },
     {
       "id": "f0116",
-      "left": "Peak season",
-      "right": "Off season"
+      "left": "Gimmick",
+      "right": "Classic"
     },
     {
       "id": "f0117",
@@ -608,8 +608,8 @@
     },
     {
       "id": "f0122",
-      "left": "Spacious seat",
-      "right": "Cramped seat"
+      "left": "Claustrophobic",
+      "right": "Vast"
     },
     {
       "id": "f0123",
@@ -623,13 +623,13 @@
     },
     {
       "id": "f0125",
-      "left": "Matte finish",
-      "right": "High gloss"
+      "left": "Understated",
+      "right": "Flashy"
     },
     {
       "id": "f0126",
-      "left": "Idle curiosity",
-      "right": "Burning question"
+      "left": "Mystery",
+      "right": "Open book"
     },
     {
       "id": "f0127",
@@ -638,8 +638,8 @@
     },
     {
       "id": "f0128",
-      "left": "Faint scent",
-      "right": "Strong smell"
+      "left": "Meek",
+      "right": "Fierce"
     },
     {
       "id": "f0129",
@@ -658,13 +658,13 @@
     },
     {
       "id": "f0132",
-      "left": "Matched set",
-      "right": "Mismatched"
+      "left": "Harmonious",
+      "right": "Clashing"
     },
     {
       "id": "f0133",
-      "left": "High marks",
-      "right": "Poor marks"
+      "left": "Genius",
+      "right": "Foolish"
     },
     {
       "id": "f0134",
@@ -678,13 +678,13 @@
     },
     {
       "id": "f0136",
-      "left": "Hovering",
-      "right": "Hands-off"
+      "left": "Overprotective",
+      "right": "Neglectful"
     },
     {
       "id": "f0137",
-      "left": "Faint pulse",
-      "right": "Pounding pulse"
+      "left": "Sleepy",
+      "right": "Hyper"
     },
     {
       "id": "f0138",
@@ -713,8 +713,8 @@
     },
     {
       "id": "f0143",
-      "left": "Loose weave",
-      "right": "Tight weave"
+      "left": "Delicate",
+      "right": "Rugged"
     },
     {
       "id": "f0144",
@@ -728,13 +728,13 @@
     },
     {
       "id": "f0146",
-      "left": "Decaf",
-      "right": "Double espresso"
+      "left": "Mellow",
+      "right": "Intense"
     },
     {
       "id": "f0147",
-      "left": "Eggshell",
-      "right": "Cast iron"
+      "left": "Squishy",
+      "right": "Rock-solid"
     },
     {
       "id": "f0148",
@@ -743,13 +743,13 @@
     },
     {
       "id": "f0149",
-      "left": "Fully remote",
-      "right": "Always on site"
+      "left": "Solitary",
+      "right": "Social"
     },
     {
       "id": "f0150",
-      "left": "Smooth sole",
-      "right": "Deep tread"
+      "left": "Sleek",
+      "right": "Clunky"
     },
     {
       "id": "f0151",
@@ -763,8 +763,8 @@
     },
     {
       "id": "f0153",
-      "left": "Tiny scratch",
-      "right": "Deep wound"
+      "left": "Annoyance",
+      "right": "Catastrophe"
     },
     {
       "id": "f0154",
@@ -773,8 +773,8 @@
     },
     {
       "id": "f0155",
-      "left": "Gentle slope",
-      "right": "Steep hill"
+      "left": "Plains",
+      "right": "Peaks"
     },
     {
       "id": "f0156",
@@ -783,8 +783,8 @@
     },
     {
       "id": "f0157",
-      "left": "Headwind",
-      "right": "Tailwind"
+      "left": "Obstacle",
+      "right": "Shortcut"
     },
     {
       "id": "f0158",
@@ -808,13 +808,13 @@
     },
     {
       "id": "f0162",
-      "left": "Interstate",
-      "right": "Neighborhood lane"
+      "left": "Backwoods",
+      "right": "Metropolis"
     },
     {
       "id": "f0163",
-      "left": "Paved road",
-      "right": "Dirt track"
+      "left": "Manicured",
+      "right": "Overgrown"
     },
     {
       "id": "f0164",
@@ -848,23 +848,23 @@
     },
     {
       "id": "f0170",
-      "left": "Unread book",
-      "right": "Dog-eared favorite"
+      "left": "Obscure",
+      "right": "Household name"
     },
     {
       "id": "f0171",
-      "left": "Low tide",
-      "right": "High tide"
+      "left": "Microscopic",
+      "right": "Galactic"
     },
     {
       "id": "f0172",
-      "left": "Narrow lead",
-      "right": "Comfortable lead"
+      "left": "Nail-biter",
+      "right": "Blowout"
     },
     {
       "id": "f0173",
-      "left": "Ample time",
-      "right": "No time remaining"
+      "left": "Relaxed",
+      "right": "Rushed"
     },
     {
       "id": "f0174",
@@ -873,8 +873,8 @@
     },
     {
       "id": "f0175",
-      "left": "Steady note",
-      "right": "Wavering note"
+      "left": "Rhythmic",
+      "right": "Off-beat"
     },
     {
       "id": "f0176",
@@ -893,7 +893,7 @@
     },
     {
       "id": "f0179",
-      "left": "Briny",
+      "left": "Savory",
       "right": "Sugary"
     },
     {
@@ -908,8 +908,8 @@
     },
     {
       "id": "f0182",
-      "left": "Distinct",
-      "right": "Blended"
+      "left": "Pure",
+      "right": "Mixed"
     },
     {
       "id": "f0183",
@@ -923,8 +923,8 @@
     },
     {
       "id": "f0185",
-      "left": "Polite clap",
-      "right": "Standing ovation"
+      "left": "Meh",
+      "right": "Masterpiece"
     },
     {
       "id": "f0186",
@@ -968,13 +968,13 @@
     },
     {
       "id": "f0194",
-      "left": "Light roast",
-      "right": "Dark roast"
+      "left": "Weak",
+      "right": "Strong"
     },
     {
       "id": "f0195",
-      "left": "Still water",
-      "right": "Choppy water"
+      "left": "Peaceful",
+      "right": "Stormy"
     },
     {
       "id": "f0196",
@@ -1008,13 +1008,13 @@
     },
     {
       "id": "f0202",
-      "left": "Loose spacing",
-      "right": "Tight spacing"
+      "left": "Spacious",
+      "right": "Cramped"
     },
     {
       "id": "f0203",
-      "left": "Warm cast",
-      "right": "Cool cast"
+      "left": "Warm",
+      "right": "Cool"
     },
     {
       "id": "f0204",
@@ -1023,8 +1023,8 @@
     },
     {
       "id": "f0205",
-      "left": "Tight frame",
-      "right": "Wide view"
+      "left": "Close-up",
+      "right": "Panorama"
     },
     {
       "id": "f0206",
@@ -1033,18 +1033,18 @@
     },
     {
       "id": "f0207",
-      "left": "One guitar",
-      "right": "Full orchestra"
+      "left": "Modest",
+      "right": "Epic"
     },
     {
       "id": "f0208",
-      "left": "Seedling",
-      "right": "Mature plant"
+      "left": "Sprout",
+      "right": "Redwood"
     },
     {
       "id": "f0209",
-      "left": "Creamy cheese",
-      "right": "Crumbly cheese"
+      "left": "Velvety",
+      "right": "Grainy"
     },
     {
       "id": "f0210",
@@ -1058,8 +1058,8 @@
     },
     {
       "id": "f0212",
-      "left": "Soft breeze",
-      "right": "Gale"
+      "left": "Breeze",
+      "right": "Hurricane"
     },
     {
       "id": "f0213",
@@ -1073,23 +1073,23 @@
     },
     {
       "id": "f0215",
-      "left": "Muffled room",
-      "right": "Echoey room"
+      "left": "Whisper",
+      "right": "Roar"
     },
     {
       "id": "f0216",
-      "left": "Flat voice",
-      "right": "Singsong"
+      "left": "Monotone",
+      "right": "Melodic"
     },
     {
       "id": "f0217",
-      "left": "Mumbled",
-      "right": "Clearly spoken"
+      "left": "Coded",
+      "right": "Plainspoken"
     },
     {
       "id": "f0218",
-      "left": "Thick accent",
-      "right": "Faint accent"
+      "left": "Gibberish",
+      "right": "Poetry"
     },
     {
       "id": "f0219",
@@ -1108,13 +1108,13 @@
     },
     {
       "id": "f0222",
-      "left": "Constant talk",
-      "right": "Long silence"
+      "left": "Chatterbox",
+      "right": "Mime"
     },
     {
       "id": "f0223",
-      "left": "Brief hello",
-      "right": "Long hello"
+      "left": "Quick",
+      "right": "Endless"
     },
     {
       "id": "f0224",
@@ -1123,13 +1123,13 @@
     },
     {
       "id": "f0225",
-      "left": "Stage fright",
-      "right": "At home onstage"
+      "left": "Bashful",
+      "right": "Showstopper"
     },
     {
       "id": "f0226",
-      "left": "One take",
-      "right": "Dozens of takes"
+      "left": "Winged it",
+      "right": "Overprepared"
     },
     {
       "id": "f0227",
@@ -1148,13 +1148,13 @@
     },
     {
       "id": "f0230",
-      "left": "Bare walls",
-      "right": "Gallery walls"
+      "left": "Sparse",
+      "right": "Packed"
     },
     {
       "id": "f0231",
-      "left": "Aligned",
-      "right": "Skewed"
+      "left": "Balanced",
+      "right": "Lopsided"
     },
     {
       "id": "f0232",
@@ -1163,8 +1163,8 @@
     },
     {
       "id": "f0233",
-      "left": "Cushioned",
-      "right": "Unforgiving"
+      "left": "Gentle",
+      "right": "Brutal"
     },
     {
       "id": "f0234",
@@ -1173,13 +1173,13 @@
     },
     {
       "id": "f0235",
-      "left": "Immersive",
-      "right": "Tinny"
+      "left": "Earworm",
+      "right": "White noise"
     },
     {
       "id": "f0236",
-      "left": "Widely shared",
-      "right": "Yours alone"
+      "left": "Mainstream",
+      "right": "Niche"
     },
     {
       "id": "f0237",
@@ -1223,8 +1223,8 @@
     },
     {
       "id": "f0245",
-      "left": "Pale toast",
-      "right": "Burnt toast"
+      "left": "Undercooked",
+      "right": "Charred"
     },
     {
       "id": "f0246",
@@ -1233,18 +1233,18 @@
     },
     {
       "id": "f0247",
-      "left": "Silky sauce",
-      "right": "Chunky sauce"
+      "left": "Creamy",
+      "right": "Chunky"
     },
     {
       "id": "f0248",
-      "left": "Parched",
-      "right": "Quenched"
+      "left": "Thirsty",
+      "right": "Hydrated"
     },
     {
       "id": "f0249",
-      "left": "Wrinkled",
-      "right": "Pressed"
+      "left": "Scruffy",
+      "right": "Immaculate"
     },
     {
       "id": "f0250",
@@ -1253,8 +1253,8 @@
     },
     {
       "id": "f0251",
-      "left": "Tarnished",
-      "right": "Polished"
+      "left": "Rusty",
+      "right": "Gleaming"
     },
     {
       "id": "f0252",
@@ -1268,8 +1268,8 @@
     },
     {
       "id": "f0254",
-      "left": "Frozen",
-      "right": "Melted"
+      "left": "Icy",
+      "right": "Fiery"
     },
     {
       "id": "f0255",
@@ -1293,13 +1293,13 @@
     },
     {
       "id": "f0259",
-      "left": "Waterproof",
-      "right": "Soaks through"
+      "left": "Armored",
+      "right": "Exposed"
     },
     {
       "id": "f0260",
-      "left": "Hand-cranked",
-      "right": "Fully automatic"
+      "left": "Analog",
+      "right": "Digital"
     },
     {
       "id": "f0261",
@@ -1313,8 +1313,8 @@
     },
     {
       "id": "f0263",
-      "left": "Velcro pet",
-      "right": "Independent pet"
+      "left": "Affectionate",
+      "right": "Independent"
     },
     {
       "id": "f0264",

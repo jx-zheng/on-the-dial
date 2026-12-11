@@ -12,13 +12,13 @@ Easy | Hard
 Loud | Quiet
 Bright | Dark
 Sweet | Sour
-Held-in laugh | Open laugh
+Trashy | Classy
 Fresh | Stale
 Wet | Dry
 Clean | Dirty
 Safe | Dangerous
 Plush | Scratchy
-Firm grip | Limp grip
+Guilty pleasure | High art
 Full | Empty
 Tedious | Thrilling
 Public | Private
@@ -32,28 +32,28 @@ Honest | Dishonest
 Fair | Unfair
 Minor offense | Major crime
 Believable | Unbelievable
-Belly laugh | Polite chuckle
+Kid-friendly | Nightmare fuel
 Natural | Artificial
 Wild | Tame
 Crowded | Deserted
-Street level | Penthouse
-Hallway rumor | Headline news
+Scam | Bargain
+Cringe | Legendary
 Summer | Winter
-Comfort food | Adventurous bite
+Bad habit | Virtue
 Famous | Unknown
-Singled out | Overlooked
+Trendy | Timeless
 Common | Rare
 Useful | Useless
 Important | Trivial
 Optional | Required
 Permanent | Temporary
 Serious | Silly
-Open palms | Crossed arms
+Cozy | Bleak
 Beautiful | Ugly
-Know the way | Hopelessly lost
+Mundane | Magical
 Calm | Angry
 Busy | Idle
-Short nap | Long nap
+Catnap | Hibernation
 Healthy | Sick
 Awake | Asleep
 Brave | Scared
@@ -64,21 +64,21 @@ Cooked | Raw
 Healthy meal | Junk food
 Tacky | Tasteful
 Snack | Meal
-Barely touched | Devoured
+Starving | Stuffed
 Messy | Neat
-Firm deadline | Loose deadline
+Chaos | Order
 Obvious | Subtle
-Shaky hands | Steady hands
+Fragile | Indestructible
 Likely | Unlikely
-Crisp shirt | Threadbare shirt
+Glamorous | Gritty
 Often | Rarely
 City | Country
 Coastal | Inland
-Soft light | Harsh glare
-Sure-footed | Unsteady
-Short line | Long line
+Calming | Chaotic
+Nostalgic | Futuristic
+Instant | Eternal
 Botched | Flawless
-Drizzle | Downpour
+Desert | Rainforest
 Comedy | Tragedy
 Brand new | Vintage
 Love | Hate
@@ -86,13 +86,13 @@ Trusted | Distrusted
 Together | Alone
 Many | Few
 High pitch | Low pitch
-Quick errand | All-day chore
+Effortless | Grueling
 Deep | Shallow
 Thick | Thin
 Beginner | Expert
 Dabbled | Obsessed
-Quick glance | Long stare
-Juicy | Mealy
+Forgettable | Unforgettable
+Wholesome | Mischievous
 Shy | Outgoing
 Bossy | Passive
 Work | Play
@@ -107,82 +107,82 @@ Underpaid | Overpaid
 Artsy film | Crowd pleaser
 Easy to spell | Hard to spell
 Hard to find | Easy to find
-Blank page | Covered in notes
+Simple | Complex
 Underdog | Favorite
 Hero | Villain
 Rough draft | Final draft
 Day | Night
 Harmless | Harmful
-Peak season | Off season
+Gimmick | Classic
 Pristine | Battered
 Crunchy | Soggy
 Bland | Flavorful
 Handmade | Factory made
 Stingy | Extravagant
-Spacious seat | Cramped seat
+Claustrophobic | Vast
 Traditional | Modern
 Tangled | Untangled
-Matte finish | High gloss
-Idle curiosity | Burning question
+Understated | Flashy
+Mystery | Open book
 Baffling | Crystal clear
-Faint scent | Strong smell
+Meek | Fierce
 Past | Future
 Local | Global
 Muted colors | Vivid colors
-Matched set | Mismatched
-High marks | Poor marks
+Harmonious | Clashing
+Genius | Foolish
 Blunt | Diplomatic
 Cautious | Reckless
-Hovering | Hands-off
-Faint pulse | Pounding pulse
+Overprotective | Neglectful
+Sleepy | Hyper
 Encouraged | Forbidden
 Meticulous | Careless
 Literal | Metaphorical
 Proven | Rumored
 Hoped for | Dreaded
-Loose weave | Tight weave
+Delicate | Rugged
 Essential | Expendable
 Expected | Surprise
-Decaf | Double espresso
-Eggshell | Cast iron
+Mellow | Intense
+Squishy | Rock-solid
 Morning person | Night owl
-Fully remote | Always on site
-Smooth sole | Deep tread
+Solitary | Social
+Sleek | Clunky
 Ashamed | Proud
 Welcomed | Shut out
-Tiny scratch | Deep wound
+Annoyance | Catastrophe
 Settled | Restless
-Gentle slope | Steep hill
+Plains | Peaks
 Wasteful | Resourceful
-Headwind | Tailwind
+Obstacle | Shortcut
 Stealthy | Conspicuous
 Ordinary | Special
 Normal | Weird
 Sincere | Sarcastic
-Interstate | Neighborhood lane
-Paved road | Dirt track
+Backwoods | Metropolis
+Manicured | Overgrown
 Worthless | Priceless
 Forgotten | Iconic
 Unanimous | Polarizing
 Devoted | Apathetic
 Peace | War
 Soothing | Irritating
-Unread book | Dog-eared favorite
-Low tide | High tide
-Narrow lead | Comfortable lead
-Ample time | No time remaining
+Obscure | Household name
+Microscopic | Galactic
+Nail-biter | Blowout
+Relaxed | Rushed
 Repetitive | Novel
-Steady note | Wavering note
+Rhythmic | Off-beat
 Eager | Reluctant
 Painless | Agonizing
 Lively | Worn out
-Briny | Sugary
+Savory | Sugary
 Straight | Curved
 Flexible | Stiff
-Distinct | Blended
+Pure | Mixed
 Round | Pointy
 Capable | Clueless
-Polite clap | Standing ovation
+Meh | Masterpiece
 Urgent | Routine
 Sticky | Slippery
 Opaque | See-through
@@ -191,49 +191,49 @@ Chatty | Tight-lipped
 Gullible | Skeptical
 Tender | Tough
 Unripe | Ripe
-Light roast | Dark roast
-Still water | Choppy water
+Weak | Strong
+Peaceful | Stormy
 Loyal | Fickle
 Open-minded | Stubborn
 Practical | Dreamy
 Decisive | Indecisive
 Specific | Vague
 Direct | Roundabout
-Loose spacing | Tight spacing
-Warm cast | Cool cast
+Spacious | Cramped
+Warm | Cool
 In focus | Blurry
-Tight frame | Wide view
+Close-up | Panorama
 Graceful | Awkward
-One guitar | Full orchestra
-Seedling | Mature plant
-Creamy cheese | Crumbly cheese
+Modest | Epic
+Sprout | Redwood
+Velvety | Grainy
 Drought | Flood
 Humid | Bone-dry
-Soft breeze | Gale
+Breeze | Hurricane
 Cloudy | Blue sky
 Foggy | Clear view
-Muffled room | Echoey room
-Flat voice | Singsong
-Mumbled | Clearly spoken
-Thick accent | Faint accent
+Whisper | Roar
+Monotone | Melodic
+Coded | Plainspoken
+Gibberish | Poetry
 Textbook English | Street slang
 Epic tale | One-liner
 Cozy story | Scary story
-Constant talk | Long silence
-Brief hello | Long hello
+Chatterbox | Mime
+Quick | Endless
 Competitive | Cooperative
-Stage fright | At home onstage
-One take | Dozens of takes
+Bashful | Showstopper
+Winged it | Overprepared
 Acoustic | Electronic
 Abstract painting | Photorealistic
 Dense | Airy
-Bare walls | Gallery walls
-Aligned | Skewed
+Sparse | Packed
+Balanced | Lopsided
 Stable | Wobbly
-Cushioned | Unforgiving
+Gentle | Brutal
 Inventive | Unoriginal
-Immersive | Tinny
-Widely shared | Yours alone
+Earworm | White noise
+Mainstream | Niche
 Neighborhood spot | Tourist trap
 Walkable | Drive only
 Reliable | Unreliable
@@ -242,23 +242,23 @@ Repairable | Disposable
 Forgiving | Strict
 Relaxing | Stressful
 Comforting | Unsettling
-Pale toast | Burnt toast
+Undercooked | Charred
 Fizzy | Flat
-Silky sauce | Chunky sauce
-Parched | Quenched
-Wrinkled | Pressed
+Creamy | Chunky
+Thirsty | Hydrated
+Scruffy | Immaculate
 Fragrant | Foul
-Tarnished | Polished
+Rusty | Gleaming
 Decadent | Spartan
 Pungent | Odorless
-Frozen | Melted
+Icy | Fiery
 Minimalist | Maximalist
 Expressive | Poker face
 Sensitive | Thick-skinned
 Refreshing | Exhausting
-Waterproof | Soaks through
-Hand-cranked | Fully automatic
+Armored | Exposed
+Analog | Digital
 Lullaby | Marching band
 Dry humor | Slapstick
-Velcro pet | Independent pet
+Affectionate | Independent
 Hollow | Solid

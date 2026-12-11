@@ -53,33 +53,33 @@
     },
     {
       "id": "s0011",
-      "left": "Vague plans",
-      "right": "Firm plans"
+      "left": "Delusional",
+      "right": "Grounded"
     },
     {
       "id": "s0012",
-      "left": "Secret dating",
-      "right": "Public dating"
+      "left": "Situationship",
+      "right": "Marriage"
     },
     {
       "id": "s0013",
-      "left": "Intense crush",
-      "right": "Steady pace"
+      "left": "Ick",
+      "right": "Instant crush"
     },
     {
       "id": "s0014",
-      "left": "Fleeting",
-      "right": "Lingering"
+      "left": "Corrupting",
+      "right": "Angelic"
     },
     {
       "id": "s0015",
-      "left": "Group novel",
-      "right": "Short text"
+      "left": "Dry text",
+      "right": "Sonnet"
     },
     {
       "id": "s0016",
-      "left": "Awkward pause",
-      "right": "Easy talk"
+      "left": "Small talk",
+      "right": "Deep talk"
     },
     {
       "id": "s0017",
@@ -88,8 +88,8 @@
     },
     {
       "id": "s0018",
-      "left": "Messy exit",
-      "right": "Clean goodbye"
+      "left": "Ghosting",
+      "right": "Stage five clinger"
     },
     {
       "id": "s0019",
@@ -108,8 +108,8 @@
     },
     {
       "id": "s0022",
-      "left": "Vocal critic",
-      "right": "Silent sufferer"
+      "left": "Hater",
+      "right": "Superfan"
     },
     {
       "id": "s0023",
@@ -128,13 +128,13 @@
     },
     {
       "id": "s0026",
-      "left": "Heavy filter",
-      "right": "Candid shot"
+      "left": "Catfish",
+      "right": "In person"
     },
     {
       "id": "s0027",
-      "left": "Time sink",
-      "right": "Rapid fix"
+      "left": "Guilty pleasure",
+      "right": "Life goal"
     },
     {
       "id": "s0028",
@@ -148,8 +148,8 @@
     },
     {
       "id": "s0030",
-      "left": "Impulse cart",
-      "right": "List only"
+      "left": "Splurge",
+      "right": "Penny pincher"
     },
     {
       "id": "s0031",
@@ -158,13 +158,13 @@
     },
     {
       "id": "s0032",
-      "left": "Overpacked",
-      "right": "Packed light"
+      "left": "Bougie",
+      "right": "Ratchet"
     },
     {
       "id": "s0033",
-      "left": "Cramped row",
-      "right": "Room to stretch"
+      "left": "Basic",
+      "right": "Iconic"
     },
     {
       "id": "s0034",
@@ -198,8 +198,8 @@
     },
     {
       "id": "s0040",
-      "left": "Loud praise",
-      "right": "Quiet thanks"
+      "left": "Roast",
+      "right": "Toast"
     },
     {
       "id": "s0041",
@@ -208,8 +208,8 @@
     },
     {
       "id": "s0042",
-      "left": "Stacked meetings",
-      "right": "Real break"
+      "left": "Burnout",
+      "right": "Sabbatical"
     },
     {
       "id": "s0043",
@@ -238,8 +238,8 @@
     },
     {
       "id": "s0048",
-      "left": "Buzzing alerts",
-      "right": "Silenced"
+      "left": "Chaotic",
+      "right": "Lawful"
     },
     {
       "id": "s0049",
@@ -248,8 +248,8 @@
     },
     {
       "id": "s0050",
-      "left": "Muted chat",
-      "right": "Lively chat"
+      "left": "Lurking",
+      "right": "Posting"
     },
     {
       "id": "s0051",
@@ -263,18 +263,18 @@
     },
     {
       "id": "s0053",
-      "left": "Office voice",
-      "right": "Normal voice"
+      "left": "Corporate",
+      "right": "Unprofessional"
     },
     {
       "id": "s0054",
-      "left": "Personal brand",
-      "right": "Actual person"
+      "left": "Influencer",
+      "right": "Normie"
     },
     {
       "id": "s0055",
-      "left": "Ambiguous",
-      "right": "Decisive"
+      "left": "Toxic",
+      "right": "Wholesome"
     },
     {
       "id": "s0056",
@@ -283,8 +283,8 @@
     },
     {
       "id": "s0057",
-      "left": "Restless",
-      "right": "Relaxed"
+      "left": "Manic",
+      "right": "Zen"
     },
     {
       "id": "s0058",
@@ -318,18 +318,18 @@
     },
     {
       "id": "s0064",
-      "left": "Predawn alarm",
-      "right": "Reasonable hour"
+      "left": "Early bird",
+      "right": "Nightlife"
     },
     {
       "id": "s0065",
-      "left": "Zero inbox",
-      "right": "Overflowing inbox"
+      "left": "Type A",
+      "right": "Total wreck"
     },
     {
       "id": "s0066",
-      "left": "Corner lurker",
-      "right": "Table dancer"
+      "left": "Wallflower",
+      "right": "Spotlight hog"
     },
     {
       "id": "s0067",
@@ -343,33 +343,33 @@
     },
     {
       "id": "s0069",
-      "left": "Zoomed in",
-      "right": "Whole scene"
+      "left": "Micro-trend",
+      "right": "Cult classic"
     },
     {
       "id": "s0070",
-      "left": "Close friends post",
-      "right": "Everyone post"
+      "left": "Secret",
+      "right": "Viral"
     },
     {
       "id": "s0071",
-      "left": "Photo pile",
-      "right": "One good photo"
+      "left": "Thirst trap",
+      "right": "Passport photo"
     },
     {
       "id": "s0072",
-      "left": "Long caption",
-      "right": "No caption"
+      "left": "Paragraph",
+      "right": "Emoji"
     },
     {
       "id": "s0073",
-      "left": "Hashtag pile",
-      "right": "Bare post"
+      "left": "Try-hard",
+      "right": "Effortless"
     },
     {
       "id": "s0074",
-      "left": "Heated thread",
-      "right": "Kind thread"
+      "left": "Hot take",
+      "right": "Cold hard fact"
     },
     {
       "id": "s0075",
@@ -378,18 +378,18 @@
     },
     {
       "id": "s0076",
-      "left": "Monologue toast",
-      "right": "Quick toast"
+      "left": "Awkward",
+      "right": "Effortlessly cool"
     },
     {
       "id": "s0077",
-      "left": "Freeloader",
-      "right": "Reliable"
+      "left": "Mooch",
+      "right": "Sugar daddy"
     },
     {
       "id": "s0078",
-      "left": "Sought the spotlight",
-      "right": "Avoided the lens"
+      "left": "Showoff",
+      "right": "Hermit"
     },
     {
       "id": "s0079",
@@ -398,18 +398,18 @@
     },
     {
       "id": "s0080",
-      "left": "All talk",
-      "right": "Action-oriented"
+      "left": "Daydreamer",
+      "right": "Hustler"
     },
     {
       "id": "s0081",
-      "left": "Days to reply",
-      "right": "Instant reply"
+      "left": "Ignored",
+      "right": "Double texting"
     },
     {
       "id": "s0082",
-      "left": "Rambling voice note",
-      "right": "Two words"
+      "left": "Podcast",
+      "right": "Tweet"
     },
     {
       "id": "s0083",
@@ -423,18 +423,18 @@
     },
     {
       "id": "s0085",
-      "left": "Turned off",
-      "right": "Still interested"
+      "left": "Dealbreaker",
+      "right": "Soulmate"
     },
     {
       "id": "s0086",
-      "left": "Warning sign",
-      "right": "Good sign"
+      "left": "Red flag",
+      "right": "Green flag"
     },
     {
       "id": "s0087",
-      "left": "Early arrival",
-      "right": "Hours late"
+      "left": "FOMO",
+      "right": "JOMO"
     },
     {
       "id": "s0088",
@@ -448,33 +448,33 @@
     },
     {
       "id": "s0090",
-      "left": "Forgettable night",
-      "right": "Memorable night"
+      "left": "Snooze",
+      "right": "Fever dream"
     },
     {
       "id": "s0091",
-      "left": "Gentle tease",
-      "right": "Cutting joke"
+      "left": "Banter",
+      "right": "Bullying"
     },
     {
       "id": "s0092",
-      "left": "Ordinary look",
-      "right": "Striking look"
+      "left": "NPC",
+      "right": "Main character"
     },
     {
       "id": "s0093",
-      "left": "Offline",
-      "right": "Always posting"
+      "left": "Touch grass",
+      "right": "Terminally online"
     },
     {
       "id": "s0094",
-      "left": "Fresh face",
-      "right": "Full glam"
+      "left": "Sweatpants",
+      "right": "Black tie"
     },
     {
       "id": "s0095",
-      "left": "Trend follower",
-      "right": "Own look"
+      "left": "Sheep",
+      "right": "Rebel"
     },
     {
       "id": "s0096",
@@ -488,8 +488,8 @@
     },
     {
       "id": "s0098",
-      "left": "Simple to reach",
-      "right": "Hard to reach"
+      "left": "Needy",
+      "right": "Unreachable"
     },
     {
       "id": "s0099",
@@ -498,13 +498,13 @@
     },
     {
       "id": "s0100",
-      "left": "Urgent task",
-      "right": "Backburner"
+      "left": "Emergency",
+      "right": "Whatever"
     },
     {
       "id": "s0101",
-      "left": "Excommunicated",
-      "right": "Favorite"
+      "left": "Canceled",
+      "right": "Beloved"
     },
     {
       "id": "s0102",
@@ -513,8 +513,8 @@
     },
     {
       "id": "s0103",
-      "left": "Tight circle",
-      "right": "Anyone can join"
+      "left": "Gatekeep",
+      "right": "Promote"
     },
     {
       "id": "s0104",
@@ -523,8 +523,8 @@
     },
     {
       "id": "s0105",
-      "left": "Lurker",
-      "right": "Main character"
+      "left": "Sidekick",
+      "right": "Protagonist"
     },
     {
       "id": "s0106",
@@ -533,8 +533,8 @@
     },
     {
       "id": "s0107",
-      "left": "Flattering light",
-      "right": "Harsh light"
+      "left": "Rose-tinted",
+      "right": "Reality check"
     },
     {
       "id": "s0108",
@@ -553,13 +553,13 @@
     },
     {
       "id": "s0111",
-      "left": "Indecisive",
-      "right": "Snap judgment"
+      "left": "Overthinking",
+      "right": "Gut feeling"
     },
     {
       "id": "s0112",
-      "left": "Mild opinion",
-      "right": "Sharp opinion"
+      "left": "Lukewarm",
+      "right": "Scorching"
     },
     {
       "id": "s0113",
@@ -568,8 +568,8 @@
     },
     {
       "id": "s0114",
-      "left": "Chaotic night",
-      "right": "Orderly night"
+      "left": "Wild night",
+      "right": "Quiet evening"
     },
     {
       "id": "s0115",
@@ -578,18 +578,18 @@
     },
     {
       "id": "s0116",
-      "left": "Small flex",
-      "right": "Wildly extra"
+      "left": "Low-key",
+      "right": "Obnoxious"
     },
     {
       "id": "s0117",
-      "left": "Tall tale",
-      "right": "Exact account"
+      "left": "Exaggeration",
+      "right": "Understatement"
     },
     {
       "id": "s0118",
-      "left": "Clearly bothered",
-      "right": "Unbothered"
+      "left": "Pressed",
+      "right": "Chill"
     },
     {
       "id": "s0119",
@@ -598,13 +598,13 @@
     },
     {
       "id": "s0120",
-      "left": "Spiral week",
-      "right": "Steadier week"
+      "left": "Dumpster fire",
+      "right": "Living the dream"
     },
     {
       "id": "s0121",
-      "left": "Doing the minimum",
-      "right": "Going all out"
+      "left": "Bare minimum",
+      "right": "Overachiever"
     },
     {
       "id": "s0122",
