@@ -139,7 +139,9 @@ final class GameModel: ObservableObject {
 
     func skipTopic() {
         mutate { try $0.skipTopic() }
+        guard status == nil else { return }
         dial.setImmediate(0.5)
+        sound.play("whoosh")
         save()
     }
 

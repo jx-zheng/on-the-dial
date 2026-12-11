@@ -592,19 +592,17 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(game.canSkipTopic)
         try game.skipTopic()
         XCTAssertEqual(game.state.skipsLeft, 1)
-        XCTAssertEqual(game.state.phase, .lookAway)
-        XCTAssertFalse(game.canSkipTopic)
+        XCTAssertEqual(game.state.phase, .psychicPeek)
+        XCTAssertTrue(game.canSkipTopic)
         let second = try XCTUnwrap(game.state.round).card.id
         XCTAssertNotEqual(second, first)
-        try game.showTarget()
         try game.skipTopic()
         XCTAssertEqual(game.state.skipsLeft, 0)
+        XCTAssertEqual(game.state.phase, .psychicPeek)
         XCTAssertFalse(game.canSkipTopic)
         let third = try XCTUnwrap(game.state.round).card.id
         XCTAssertNotEqual(third, first)
         XCTAssertNotEqual(third, second)
-        try game.showTarget()
-        XCTAssertFalse(game.canSkipTopic)
         XCTAssertThrowsError(try game.skipTopic()) { error in
             XCTAssertEqual(error as? GameError, .noSkips)
         }

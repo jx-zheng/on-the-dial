@@ -441,7 +441,7 @@ public struct GameEngine: Equatable, Sendable {
         round.points = nil
         state.round = round
         state.skipsLeft -= 1
-        state.phase = .lookAway
+        state.phase = .psychicPeek
     }
 
     public mutating func setClue(_ clue: String) throws {

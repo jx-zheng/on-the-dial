@@ -16,7 +16,7 @@ final class SoundTests: XCTestCase {
             let rms = sound.rms
             print(String(format: "SOUND %@ peak=%.5f rms=%.5f duration=%.3fs", name, peak, rms, sound.duration))
             XCTAssertLessThanOrEqual(sound.duration, 0.250, name)
-            XCTAssertLessThanOrEqual(peak, 0.14, name)
+            XCTAssertLessThanOrEqual(peak, 0.25, name)
             XCTAssertFalse(sound.clipped, "\(name) has a full-scale sample")
         }
     }
@@ -63,8 +63,8 @@ final class SoundTests: XCTestCase {
             (offset(RevealCue.win), win)
         ])
         print(String(format: "REVEAL miss=%.5f hit=%.5f", miss, hit))
-        XCTAssertLessThanOrEqual(miss, 0.14)
-        XCTAssertLessThanOrEqual(hit, 0.14)
+        XCTAssertLessThanOrEqual(miss, 0.25)
+        XCTAssertLessThanOrEqual(hit, 0.25)
     }
 }
 

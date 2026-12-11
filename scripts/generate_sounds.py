@@ -87,7 +87,7 @@ def write(name: str, samples: list[float]) -> None:
     print(f"{name}: {len(samples) / RATE:.2f}s")
 
 
-GAIN = 1.8  # ~+5.1 dB across all sounds, preserving relative balance
+GAIN = 2.5  # ~+8.0 dB vs baseline (+2.85 dB vs 1.8), preserving relative balance
 
 
 def main() -> None:

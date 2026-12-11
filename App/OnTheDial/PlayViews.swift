@@ -39,17 +39,10 @@ struct SetupView: View {
                 }
                 .accessibilityIdentifier("winTargetStepper")
                 Spacer()
-                Toggle(isOn: Binding(
+                Toggle("Spicy pack", isOn: Binding(
                     get: { model.engine.state.spicyEnabled },
                     set: { model.setSpicy($0) }
-                )) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Spicy pack")
-                        Text("Edgier jokes. Still nothing explicit.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                ))
                 .toggleStyle(.switch)
                 .accessibilityIdentifier("spicyToggle")
                 .accessibilityLabel("Spicy pack")
