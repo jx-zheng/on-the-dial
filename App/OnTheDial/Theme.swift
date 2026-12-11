@@ -79,7 +79,7 @@ struct Backdrop: View {
                 mood: mood,
                 dark: dark
             )
-            .animation(reduceMotion ? nil : .interactiveSpring(response: 0.32, dampingFraction: 0.86), value: needlePosition)
+            .animation(reduceMotion ? nil : .interactiveSpring(response: 0.18, dampingFraction: 0.86), value: needlePosition)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.40), value: mood)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.40), value: activeColor)
         }
