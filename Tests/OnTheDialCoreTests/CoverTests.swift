@@ -39,4 +39,16 @@ final class CoverTests: XCTestCase {
             }
         }
     }
+
+    func testClueGiverTurnHidesNeedle() {
+        let phases: [Phase] = [.setup, .lookAway, .psychicPeek, .teamGuess, .opponentCall, .reveal, .gameOver]
+        for phase in phases {
+            let shown = DialCover.showsNeedle(in: phase)
+            if phase == .lookAway || phase == .psychicPeek {
+                XCTAssertFalse(shown, "\(phase)")
+            } else {
+                XCTAssertTrue(shown, "\(phase)")
+            }
+        }
+    }
 }

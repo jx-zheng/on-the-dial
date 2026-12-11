@@ -6,6 +6,7 @@ struct DialView: View {
     @Environment(\.colorScheme) private var scheme
     var layout: TargetLayout?
     var showsTarget: Bool
+    var showsNeedle: Bool = true
     var enabled: Bool
     var revealCenter: Double?
     var debugReadout: Bool = false
@@ -115,20 +116,22 @@ struct DialView: View {
                 )
             }
         }
-        let tip = point(dial.position, size: size, scale: 0.86)
-        var needle = Path()
-        needle.move(to: center)
-        needle.addLine(to: tip)
-        context.stroke(needle, with: .color(Theme.needle), style: StrokeStyle(lineWidth: 5, lineCap: .round))
-        let cap = Path(ellipseIn: CGRect(x: center.x - 9, y: center.y - 9, width: 18, height: 18))
-        context.fill(cap, with: .color(Theme.needle))
-        if enabled {
-            let halo = Path(ellipseIn: CGRect(x: tip.x - 16, y: tip.y - 16, width: 32, height: 32))
-            context.fill(halo, with: .color(teamColor.opacity(0.24)))
+        if showsNeedle {
+            let tip = point(dial.position, size: size, scale: 0.86)
+            var needle = Path()
+            needle.move(to: center)
+            needle.addLine(to: tip)
+            context.stroke(needle, with: .color(Theme.needle), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+            let cap = Path(ellipseIn: CGRect(x: center.x - 9, y: center.y - 9, width: 18, height: 18))
+            context.fill(cap, with: .color(Theme.needle))
+            if enabled {
+                let halo = Path(ellipseIn: CGRect(x: tip.x - 16, y: tip.y - 16, width: 32, height: 32))
+                context.fill(halo, with: .color(teamColor.opacity(0.24)))
+            }
+            let knob = Path(ellipseIn: CGRect(x: tip.x - 7, y: tip.y - 7, width: 14, height: 14))
+            context.fill(knob, with: .color(Color.white))
+            context.stroke(knob, with: .color(Theme.needle), lineWidth: 3)
         }
-        let knob = Path(ellipseIn: CGRect(x: tip.x - 7, y: tip.y - 7, width: 14, height: 14))
-        context.fill(knob, with: .color(Color.white))
-        context.stroke(knob, with: .color(Theme.needle), lineWidth: 3)
     }
 
     private func facePath(size: CGSize) -> Path {

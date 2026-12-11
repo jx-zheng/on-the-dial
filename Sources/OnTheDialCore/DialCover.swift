@@ -17,6 +17,16 @@ public enum DialCover {
         phase != .opponentCall
     }
 
+    /// The clue giver's turn hides the needle so the target fan is read without a pointer.
+    public static func showsNeedle(in phase: Phase) -> Bool {
+        switch phase {
+        case .lookAway, .psychicPeek:
+            return false
+        case .setup, .teamGuess, .opponentCall, .reveal, .gameOver:
+            return true
+        }
+    }
+
     /// The clue giver's peek, the reveal, and the win show the fan.
     /// Every other round phase paints the target zone with the cover.
     public static func hidesTarget(in phase: Phase) -> Bool {

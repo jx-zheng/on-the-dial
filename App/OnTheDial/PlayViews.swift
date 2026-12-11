@@ -301,6 +301,7 @@ struct PlayView: View {
             dial: dial,
             layout: round?.layout,
             showsTarget: showsTarget,
+            showsNeedle: DialCover.showsNeedle(in: state.phase),
             enabled: state.phase == .teamGuess,
             revealCenter: state.phase == .psychicPeek ? round?.layout.center : nil,
             debugReadout: false,
