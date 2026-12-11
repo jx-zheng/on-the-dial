@@ -67,6 +67,7 @@ if command -v leaks >/dev/null 2>&1; then
     LEAKS_STATUS="clean"
   else
     LEAKS_STATUS="reported exit ${LEAKS_CODE}"
+    head -n 30 "$OUT/leaks.txt" >&2 || true
   fi
 fi
 
