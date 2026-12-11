@@ -1,0 +1,615 @@
+{
+  "pack": "spicy",
+  "cards": [
+    {
+      "id": "s0001",
+      "left": "Oversharing",
+      "right": "Private"
+    },
+    {
+      "id": "s0002",
+      "left": "Clingy",
+      "right": "Distant"
+    },
+    {
+      "id": "s0003",
+      "left": "Petty",
+      "right": "Gracious"
+    },
+    {
+      "id": "s0004",
+      "left": "Flirty",
+      "right": "Reserved"
+    },
+    {
+      "id": "s0005",
+      "left": "Sugarcoated",
+      "right": "Told them straight"
+    },
+    {
+      "id": "s0006",
+      "left": "Dramatic",
+      "right": "Understated"
+    },
+    {
+      "id": "s0007",
+      "left": "Jealous",
+      "right": "Supportive"
+    },
+    {
+      "id": "s0008",
+      "left": "Grudge",
+      "right": "Forgiven"
+    },
+    {
+      "id": "s0009",
+      "left": "Nosy",
+      "right": "Discreet"
+    },
+    {
+      "id": "s0010",
+      "left": "Humblebrag",
+      "right": "Self-deprecating"
+    },
+    {
+      "id": "s0011",
+      "left": "Delusional",
+      "right": "Grounded"
+    },
+    {
+      "id": "s0012",
+      "left": "Situationship",
+      "right": "Marriage"
+    },
+    {
+      "id": "s0013",
+      "left": "Ick",
+      "right": "Instant crush"
+    },
+    {
+      "id": "s0014",
+      "left": "Corrupting",
+      "right": "Angelic"
+    },
+    {
+      "id": "s0015",
+      "left": "Dry text",
+      "right": "Sonnet"
+    },
+    {
+      "id": "s0016",
+      "left": "Small talk",
+      "right": "Deep talk"
+    },
+    {
+      "id": "s0017",
+      "left": "Performative",
+      "right": "Sincere"
+    },
+    {
+      "id": "s0018",
+      "left": "Ghosting",
+      "right": "Stage five clinger"
+    },
+    {
+      "id": "s0019",
+      "left": "Attention seeking",
+      "right": "Low profile"
+    },
+    {
+      "id": "s0020",
+      "left": "Unfiltered",
+      "right": "PR-trained"
+    },
+    {
+      "id": "s0021",
+      "left": "Obsession",
+      "right": "Passing phase"
+    },
+    {
+      "id": "s0022",
+      "left": "Hater",
+      "right": "Superfan"
+    },
+    {
+      "id": "s0023",
+      "left": "Greedy",
+      "right": "Charitable"
+    },
+    {
+      "id": "s0024",
+      "left": "Miserly",
+      "right": "Lavish"
+    },
+    {
+      "id": "s0025",
+      "left": "Diehard",
+      "right": "Fair-weather"
+    },
+    {
+      "id": "s0026",
+      "left": "Catfish",
+      "right": "In person"
+    },
+    {
+      "id": "s0027",
+      "left": "Guilty pleasure",
+      "right": "Life goal"
+    },
+    {
+      "id": "s0028",
+      "left": "Binge-worthy",
+      "right": "Snoozefest"
+    },
+    {
+      "id": "s0029",
+      "left": "Eager beaver",
+      "right": "Couch potato"
+    },
+    {
+      "id": "s0030",
+      "left": "Splurge",
+      "right": "Penny pincher"
+    },
+    {
+      "id": "s0031",
+      "left": "Impulsive",
+      "right": "Calculated"
+    },
+    {
+      "id": "s0032",
+      "left": "Bougie",
+      "right": "Ratchet"
+    },
+    {
+      "id": "s0033",
+      "left": "Basic",
+      "right": "Iconic"
+    },
+    {
+      "id": "s0034",
+      "left": "Entitled",
+      "right": "Considerate"
+    },
+    {
+      "id": "s0035",
+      "left": "Self-centered",
+      "right": "Selfless"
+    },
+    {
+      "id": "s0036",
+      "left": "Gossipy",
+      "right": "Secretive"
+    },
+    {
+      "id": "s0037",
+      "left": "Domineering",
+      "right": "Meek"
+    },
+    {
+      "id": "s0038",
+      "left": "Addictive",
+      "right": "Skippable"
+    },
+    {
+      "id": "s0039",
+      "left": "Argumentative",
+      "right": "Agreeable"
+    },
+    {
+      "id": "s0040",
+      "left": "Roast",
+      "right": "Toast"
+    },
+    {
+      "id": "s0041",
+      "left": "Workaholic",
+      "right": "Checked out"
+    },
+    {
+      "id": "s0042",
+      "left": "Burnout",
+      "right": "Sabbatical"
+    },
+    {
+      "id": "s0043",
+      "left": "Neurotic",
+      "right": "Carefree"
+    },
+    {
+      "id": "s0044",
+      "left": "Half-hearted",
+      "right": "Heartfelt"
+    },
+    {
+      "id": "s0045",
+      "left": "Passive-aggressive",
+      "right": "Confrontational"
+    },
+    {
+      "id": "s0046",
+      "left": "Chronically online",
+      "right": "Off-grid"
+    },
+    {
+      "id": "s0047",
+      "left": "People pleaser",
+      "right": "Boundary setter"
+    },
+    {
+      "id": "s0048",
+      "left": "Chaotic",
+      "right": "Lawful"
+    },
+    {
+      "id": "s0049",
+      "left": "Breadcrumbing",
+      "right": "Love bombing"
+    },
+    {
+      "id": "s0050",
+      "left": "Lurking",
+      "right": "Posting"
+    },
+    {
+      "id": "s0051",
+      "left": "Half-baked",
+      "right": "Polished"
+    },
+    {
+      "id": "s0052",
+      "left": "Flaky",
+      "right": "Ride or die"
+    },
+    {
+      "id": "s0053",
+      "left": "Corporate",
+      "right": "Unprofessional"
+    },
+    {
+      "id": "s0054",
+      "left": "Influencer",
+      "right": "Normie"
+    },
+    {
+      "id": "s0055",
+      "left": "Toxic",
+      "right": "Wholesome"
+    },
+    {
+      "id": "s0056",
+      "left": "Pushover",
+      "right": "Hardball"
+    },
+    {
+      "id": "s0057",
+      "left": "Manic",
+      "right": "Zen"
+    },
+    {
+      "id": "s0058",
+      "left": "Martyr",
+      "right": "Self-care"
+    },
+    {
+      "id": "s0059",
+      "left": "Duty",
+      "right": "Pleasure"
+    },
+    {
+      "id": "s0060",
+      "left": "Sober",
+      "right": "Wrecked"
+    },
+    {
+      "id": "s0061",
+      "left": "Aloof",
+      "right": "Desperate"
+    },
+    {
+      "id": "s0062",
+      "left": "TMI",
+      "right": "Surface level"
+    },
+    {
+      "id": "s0063",
+      "left": "Reformed",
+      "right": "Repeat offender"
+    },
+    {
+      "id": "s0064",
+      "left": "Early bird",
+      "right": "Nightlife"
+    },
+    {
+      "id": "s0065",
+      "left": "Type A",
+      "right": "Total wreck"
+    },
+    {
+      "id": "s0066",
+      "left": "Wallflower",
+      "right": "Spotlight hog"
+    },
+    {
+      "id": "s0067",
+      "left": "Transparent",
+      "right": "Cryptic"
+    },
+    {
+      "id": "s0068",
+      "left": "Intrusive",
+      "right": "Guarded"
+    },
+    {
+      "id": "s0069",
+      "left": "Micro-trend",
+      "right": "Cult classic"
+    },
+    {
+      "id": "s0070",
+      "left": "Secret",
+      "right": "Viral"
+    },
+    {
+      "id": "s0071",
+      "left": "Thirst trap",
+      "right": "Passport photo"
+    },
+    {
+      "id": "s0072",
+      "left": "Paragraph",
+      "right": "Emoji"
+    },
+    {
+      "id": "s0073",
+      "left": "Try-hard",
+      "right": "Effortless"
+    },
+    {
+      "id": "s0074",
+      "left": "Hot take",
+      "right": "Cold hard fact"
+    },
+    {
+      "id": "s0075",
+      "left": "Cheapskate",
+      "right": "Big spender"
+    },
+    {
+      "id": "s0076",
+      "left": "Awkward",
+      "right": "Effortlessly cool"
+    },
+    {
+      "id": "s0077",
+      "left": "Mooch",
+      "right": "Sugar daddy"
+    },
+    {
+      "id": "s0078",
+      "left": "Showoff",
+      "right": "Hermit"
+    },
+    {
+      "id": "s0079",
+      "left": "Gatekeeper",
+      "right": "Evangelist"
+    },
+    {
+      "id": "s0080",
+      "left": "Daydreamer",
+      "right": "Hustler"
+    },
+    {
+      "id": "s0081",
+      "left": "Ignored",
+      "right": "Double texting"
+    },
+    {
+      "id": "s0082",
+      "left": "Podcast",
+      "right": "Tweet"
+    },
+    {
+      "id": "s0083",
+      "left": "Perfectionist",
+      "right": "Slapdash"
+    },
+    {
+      "id": "s0084",
+      "left": "Wishful",
+      "right": "Realistic"
+    },
+    {
+      "id": "s0085",
+      "left": "Dealbreaker",
+      "right": "Soulmate"
+    },
+    {
+      "id": "s0086",
+      "left": "Red flag",
+      "right": "Green flag"
+    },
+    {
+      "id": "s0087",
+      "left": "FOMO",
+      "right": "JOMO"
+    },
+    {
+      "id": "s0088",
+      "left": "Self aware",
+      "right": "Clueless"
+    },
+    {
+      "id": "s0089",
+      "left": "Underdressed",
+      "right": "Overdressed"
+    },
+    {
+      "id": "s0090",
+      "left": "Snooze",
+      "right": "Fever dream"
+    },
+    {
+      "id": "s0091",
+      "left": "Banter",
+      "right": "Bullying"
+    },
+    {
+      "id": "s0092",
+      "left": "NPC",
+      "right": "Main character"
+    },
+    {
+      "id": "s0093",
+      "left": "Touch grass",
+      "right": "Terminally online"
+    },
+    {
+      "id": "s0094",
+      "left": "Sweatpants",
+      "right": "Black tie"
+    },
+    {
+      "id": "s0095",
+      "left": "Sheep",
+      "right": "Rebel"
+    },
+    {
+      "id": "s0096",
+      "left": "Modest",
+      "right": "Vain"
+    },
+    {
+      "id": "s0097",
+      "left": "Superficial",
+      "right": "Thorough"
+    },
+    {
+      "id": "s0098",
+      "left": "Needy",
+      "right": "Unreachable"
+    },
+    {
+      "id": "s0099",
+      "left": "Glued to phone",
+      "right": "Present"
+    },
+    {
+      "id": "s0100",
+      "left": "Emergency",
+      "right": "Whatever"
+    },
+    {
+      "id": "s0101",
+      "left": "Canceled",
+      "right": "Beloved"
+    },
+    {
+      "id": "s0102",
+      "left": "Acquaintance",
+      "right": "Confidant"
+    },
+    {
+      "id": "s0103",
+      "left": "Gatekeep",
+      "right": "Promote"
+    },
+    {
+      "id": "s0104",
+      "left": "Frenemy",
+      "right": "Bestie"
+    },
+    {
+      "id": "s0105",
+      "left": "Sidekick",
+      "right": "Protagonist"
+    },
+    {
+      "id": "s0106",
+      "left": "Staged",
+      "right": "Authentic"
+    },
+    {
+      "id": "s0107",
+      "left": "Rose-tinted",
+      "right": "Reality check"
+    },
+    {
+      "id": "s0108",
+      "left": "Punctual",
+      "right": "Tardy"
+    },
+    {
+      "id": "s0109",
+      "left": "Extra",
+      "right": "Minimal"
+    },
+    {
+      "id": "s0110",
+      "left": "Braggart",
+      "right": "Humble"
+    },
+    {
+      "id": "s0111",
+      "left": "Overthinking",
+      "right": "Gut feeling"
+    },
+    {
+      "id": "s0112",
+      "left": "Lukewarm",
+      "right": "Scorching"
+    },
+    {
+      "id": "s0113",
+      "left": "Unhinged",
+      "right": "Composed"
+    },
+    {
+      "id": "s0114",
+      "left": "Wild night",
+      "right": "Quiet evening"
+    },
+    {
+      "id": "s0115",
+      "left": "Doomscrolling",
+      "right": "Touching grass"
+    },
+    {
+      "id": "s0116",
+      "left": "Low-key",
+      "right": "Obnoxious"
+    },
+    {
+      "id": "s0117",
+      "left": "Exaggeration",
+      "right": "Understatement"
+    },
+    {
+      "id": "s0118",
+      "left": "Pressed",
+      "right": "Chill"
+    },
+    {
+      "id": "s0119",
+      "left": "Fixated",
+      "right": "Unfazed"
+    },
+    {
+      "id": "s0120",
+      "left": "Dumpster fire",
+      "right": "Living the dream"
+    },
+    {
+      "id": "s0121",
+      "left": "Bare minimum",
+      "right": "Overachiever"
+    },
+    {
+      "id": "s0122",
+      "left": "Defensive",
+      "right": "Accountable"
+    }
+  ]
+}
