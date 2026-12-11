@@ -126,11 +126,87 @@ public struct GameState: Codable, Equatable, Sendable {
     public var skipsLeft: Int = 2
     /// Card ids already dealt or skipped in this match.
     public var seenCardIDs: [String] = []
+    public var teamColors: [TeamID: TeamColor] = [.amber: .amber, .violet: .violet]
+
+    public init(
+        teamNames: [TeamID: String],
+        scores: [TeamID: Int],
+        activeTeam: TeamID,
+        firstTeam: TeamID,
+        winTarget: Int,
+        phase: Phase,
+        spicyEnabled: Bool,
+        deck: DeckState,
+        rng: SeededRNG,
+        round: RoundSnapshot?,
+        history: [HistoryEntry],
+        suddenDeath: SuddenDeath?,
+        nextTeam: TeamID?,
+        catchUpPending: Bool,
+        winner: TeamID?,
+        historyCounter: Int,
+        skipsLeft: Int = 2,
+        seenCardIDs: [String] = [],
+        teamColors: [TeamID: TeamColor] = [.amber: .amber, .violet: .violet]
+    ) {
+        self.teamNames = teamNames
+        self.scores = scores
+        self.activeTeam = activeTeam
+        self.firstTeam = firstTeam
+        self.winTarget = winTarget
+        self.phase = phase
+        self.spicyEnabled = spicyEnabled
+        self.deck = deck
+        self.rng = rng
+        self.round = round
+        self.history = history
+        self.suddenDeath = suddenDeath
+        self.nextTeam = nextTeam
+        self.catchUpPending = catchUpPending
+        self.winner = winner
+        self.historyCounter = historyCounter
+        self.skipsLeft = skipsLeft
+        self.seenCardIDs = seenCardIDs
+        self.teamColors = teamColors
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case teamNames, scores, activeTeam, firstTeam, winTarget, phase, spicyEnabled
+        case deck, rng, round, history, suddenDeath, nextTeam, catchUpPending, winner
+        case historyCounter, skipsLeft, seenCardIDs, teamColors
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        teamNames = try container.decode([TeamID: String].self, forKey: .teamNames)
+        scores = try container.decode([TeamID: Int].self, forKey: .scores)
+        activeTeam = try container.decode(TeamID.self, forKey: .activeTeam)
+        firstTeam = try container.decode(TeamID.self, forKey: .firstTeam)
+        winTarget = try container.decode(Int.self, forKey: .winTarget)
+        phase = try container.decode(Phase.self, forKey: .phase)
+        spicyEnabled = try container.decode(Bool.self, forKey: .spicyEnabled)
+        deck = try container.decode(DeckState.self, forKey: .deck)
+        rng = try container.decode(SeededRNG.self, forKey: .rng)
+        round = try container.decodeIfPresent(RoundSnapshot.self, forKey: .round)
+        history = try container.decode([HistoryEntry].self, forKey: .history)
+        suddenDeath = try container.decodeIfPresent(SuddenDeath.self, forKey: .suddenDeath)
+        nextTeam = try container.decodeIfPresent(TeamID.self, forKey: .nextTeam)
+        catchUpPending = try container.decode(Bool.self, forKey: .catchUpPending)
+        winner = try container.decodeIfPresent(TeamID.self, forKey: .winner)
+        historyCounter = try container.decode(Int.self, forKey: .historyCounter)
+        skipsLeft = try container.decodeIfPresent(Int.self, forKey: .skipsLeft) ?? 2
+        seenCardIDs = try container.decodeIfPresent([String].self, forKey: .seenCardIDs) ?? []
+        teamColors = try container.decodeIfPresent([TeamID: TeamColor].self, forKey: .teamColors) ?? [.amber: .amber, .violet: .violet]
+    }
 
     public func score(_ team: TeamID) -> Int { scores[team] ?? 0 }
 
     public func name(_ team: TeamID) -> String {
         teamNames[team] ?? team.rawValue
+    }
+
+    public func color(_ team: TeamID) -> TeamColor {
+        teamColors[team] ?? TeamColor.defaultColor(for: team)
     }
 
     /// Whether a saved session can be dealt without reading off the deck.
@@ -306,6 +382,14 @@ public struct GameEngine: Equatable, Sendable {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, trimmed.count <= 24 else { throw GameError.invalidName }
         state.teamNames[team] = trimmed
+    }
+
+    public mutating func setTeamColor(_ team: TeamID, to color: TeamColor) throws {
+        guard state.phase == .setup, undoStack.isEmpty else { throw GameError.wrongPhase(state.phase) }
+        if state.color(team.other) == color {
+            state.teamColors[team.other] = state.color(team)
+        }
+        state.teamColors[team] = color
     }
 
     public mutating func setWinTarget(_ value: Int) throws {

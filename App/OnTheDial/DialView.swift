@@ -9,6 +9,7 @@ struct DialView: View {
     var enabled: Bool
     var revealCenter: Double?
     var debugReadout: Bool = false
+    var teamColor: Color = Theme.amber
 
     var body: some View {
         VStack(spacing: 4) {
@@ -121,6 +122,10 @@ struct DialView: View {
         context.stroke(needle, with: .color(Theme.needle), style: StrokeStyle(lineWidth: 5, lineCap: .round))
         let cap = Path(ellipseIn: CGRect(x: center.x - 9, y: center.y - 9, width: 18, height: 18))
         context.fill(cap, with: .color(Theme.needle))
+        if enabled {
+            let halo = Path(ellipseIn: CGRect(x: tip.x - 16, y: tip.y - 16, width: 32, height: 32))
+            context.fill(halo, with: .color(teamColor.opacity(0.24)))
+        }
         let knob = Path(ellipseIn: CGRect(x: tip.x - 7, y: tip.y - 7, width: 14, height: 14))
         context.fill(knob, with: .color(Color.white))
         context.stroke(knob, with: .color(Theme.needle), lineWidth: 3)

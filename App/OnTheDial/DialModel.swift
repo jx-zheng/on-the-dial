@@ -66,6 +66,27 @@ final class DialModel: ObservableObject {
         onTick?()
     }
 
+    func scrollBy(_ delta: Double) {
+        stop()
+        let next = clamp(position + delta)
+        guard next != position else { return }
+        noteDetents(from: position, to: next)
+        position = next
+    }
+
+    func finishScroll() {
+        let target = clamp(snap(position))
+        if abs(target - position) <= 0.0006 {
+            noteDetents(from: position, to: target)
+            position = target
+            stop()
+            return
+        }
+        settleElapsed = 0
+        velocity = 0
+        startLink()
+    }
+
     func stop() {
         if let displayLink {
             CVDisplayLinkStop(displayLink)

@@ -327,7 +327,7 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            Backdrop()
+            LiveBackdrop(model: model, dial: model.dial)
             VStack(spacing: 16) {
                 if model.phase == .setup {
                     SetupView(model: model)
@@ -338,9 +338,12 @@ struct RootView: View {
             }
             .padding(22)
             if let winner = model.engine.state.winner {
-                WinOverlay(name: model.engine.state.name(winner), color: Theme.team(winner))
-                    .padding(.bottom, 40)
-                    .allowsHitTesting(false)
+                WinOverlay(
+                    name: model.engine.state.name(winner),
+                    color: model.teamColor(winner),
+                    reduceMotion: model.reduceMotion
+                )
+                .allowsHitTesting(false)
             }
             WindowFitter()
                 .frame(width: 0, height: 0)

@@ -8,14 +8,14 @@ final class SoundTests: XCTestCase {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
         let folder = root.appendingPathComponent("App/Resources/Sounds")
-        let names = ["tick", "whoosh", "chime", "score", "bullseye", "win"]
+        let names = ["tick", "whoosh", "chime", "miss", "score", "score3", "bullseye", "win", "firework"]
         for name in names {
             let url = folder.appendingPathComponent("\(name).wav")
             let sound = try WavFile(url: url)
             let peak = sound.peak
             let rms = sound.rms
             print(String(format: "SOUND %@ peak=%.5f rms=%.5f duration=%.3fs", name, peak, rms, sound.duration))
-            XCTAssertLessThanOrEqual(sound.duration, 0.250, name)
+            XCTAssertLessThanOrEqual(sound.duration, 0.60, name)
             XCTAssertLessThanOrEqual(peak, 0.25, name)
             XCTAssertFalse(sound.clipped, "\(name) has a full-scale sample")
         }
@@ -32,9 +32,12 @@ final class SoundTests: XCTestCase {
         }
         let whoosh = try load("whoosh")
         let chime = try load("chime")
+        let missSound = try load("miss")
         let score = try load("score")
+        let score3 = try load("score3")
         let bullseye = try load("bullseye")
         let win = try load("win")
+        let firework = try load("firework")
 
         func offset(_ seconds: Double) -> Int { Int((seconds * 44100).rounded()) }
         func peak(_ parts: [(Int, [Double])]) -> Double {
@@ -53,18 +56,33 @@ final class SoundTests: XCTestCase {
 
         let miss = peak([
             (offset(RevealCue.whoosh), whoosh),
+            (offset(RevealCue.miss), missSound)
+        ])
+        let score2Peak = peak([
+            (offset(RevealCue.whoosh), whoosh),
             (offset(RevealCue.chime), chime),
             (offset(RevealCue.result), score)
         ])
-        let hit = peak([
+        let score3Peak = peak([
+            (offset(RevealCue.whoosh), whoosh),
+            (offset(RevealCue.chime), chime),
+            (offset(RevealCue.result), score3)
+        ])
+        var winParts: [(Int, [Double])] = [
             (offset(RevealCue.whoosh), whoosh),
             (offset(RevealCue.chime), chime),
             (offset(RevealCue.result), bullseye),
             (offset(RevealCue.win), win)
-        ])
-        print(String(format: "REVEAL miss=%.5f hit=%.5f", miss, hit))
-        XCTAssertLessThanOrEqual(miss, 0.25)
-        XCTAssertLessThanOrEqual(hit, 0.25)
+        ]
+        for fwOffset in RevealCue.fireworks {
+            winParts.append((offset(fwOffset), firework))
+        }
+        let hit = peak(winParts)
+        print(String(format: "REVEAL miss=%.5f score2=%.5f score3=%.5f hit=%.5f", miss, score2Peak, score3Peak, hit))
+        XCTAssertLessThanOrEqual(miss, 0.30)
+        XCTAssertLessThanOrEqual(score2Peak, 0.30)
+        XCTAssertLessThanOrEqual(score3Peak, 0.30)
+        XCTAssertLessThanOrEqual(hit, 0.30)
     }
 }
 

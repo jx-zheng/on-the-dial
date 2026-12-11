@@ -14,6 +14,11 @@ enum Theme {
         id == .amber ? amber : violet
     }
 
+    static func color(_ swatch: TeamColor) -> Color {
+        let rgb = swatch.rgb
+        return Color(red: rgb.r, green: rgb.g, blue: rgb.b)
+    }
+
     static func band(_ points: Int) -> Color {
         let fill = BandInk.fill(for: points)
         return Color(red: fill.r, green: fill.g, blue: fill.b)
@@ -43,18 +48,149 @@ enum StageFrame {
     }
 }
 
+enum BackdropMood: Equatable {
+    case neutral
+    case bullseye
+    case miss
+    case victory
+}
+
 struct Backdrop: View {
     @Environment(\.colorScheme) private var scheme
+    var activeColor: Color? = nil
+    var needlePosition: Double = 0.5
+    var mood: BackdropMood = .neutral
+    var reduceMotion: Bool = false
 
     var body: some View {
-        LinearGradient(
-            colors: scheme == .dark
-                ? [Color(red: 0.07, green: 0.08, blue: 0.12), Color(red: 0.15, green: 0.11, blue: 0.18)]
-                : [Color(red: 0.97, green: 0.95, blue: 0.91), Color(red: 0.89, green: 0.93, blue: 0.95)],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
+        let dark = scheme == .dark
+
+        ZStack {
+            LinearGradient(
+                colors: dark
+                    ? [Color(red: 0.07, green: 0.08, blue: 0.12), Color(red: 0.15, green: 0.11, blue: 0.18)]
+                    : [Color(red: 0.97, green: 0.95, blue: 0.91), Color(red: 0.89, green: 0.93, blue: 0.95)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            FluidGlow(
+                position: needlePosition,
+                activeColor: activeColor,
+                mood: mood,
+                dark: dark
+            )
+            .animation(reduceMotion ? nil : .interactiveSpring(response: 0.32, dampingFraction: 0.86), value: needlePosition)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.40), value: mood)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.40), value: activeColor)
+        }
         .ignoresSafeArea()
+    }
+}
+
+private struct FluidGlow: View, Animatable {
+    var position: Double
+    var activeColor: Color?
+    var mood: BackdropMood
+    var dark: Bool
+
+    var animatableData: Double {
+        get { position }
+        set { position = newValue }
+    }
+
+    var body: some View {
+        let t = min(1.0, max(0.0, position))
+        let glowX = 0.14 + 0.72 * t
+        let glowY = 0.60 - 0.18 * sin(Double.pi * t)
+        let driftX = 0.84 - 0.68 * t
+        let driftY = 0.20 + 0.10 * cos(Double.pi * t)
+        let goldY = max(0.24, glowY - 0.08)
+        let primaryOpacity: Double = switch mood {
+        case .neutral: dark ? 0.24 : 0.18
+        case .bullseye: dark ? 0.28 : 0.22
+        case .miss: dark ? 0.11 : 0.08
+        case .victory: dark ? 0.34 : 0.25
+        }
+        let secondaryOpacity: Double = switch mood {
+        case .neutral: dark ? 0.09 : 0.06
+        case .bullseye: dark ? 0.11 : 0.08
+        case .miss: dark ? 0.04 : 0.03
+        case .victory: dark ? 0.14 : 0.10
+        }
+        let endRadius: CGFloat = mood == .victory ? 680 : 560
+
+        ZStack {
+            if let activeColor {
+                RadialGradient(
+                    colors: [
+                        activeColor.opacity(primaryOpacity),
+                        activeColor.opacity(secondaryOpacity),
+                        Color.clear
+                    ],
+                    center: UnitPoint(x: CGFloat(glowX), y: CGFloat(glowY)),
+                    startRadius: 20,
+                    endRadius: endRadius
+                )
+                RadialGradient(
+                    colors: [
+                        activeColor.opacity(secondaryOpacity * 0.9),
+                        Color.clear
+                    ],
+                    center: UnitPoint(x: CGFloat(driftX), y: CGFloat(driftY)),
+                    startRadius: 10,
+                    endRadius: 420
+                )
+            }
+            if mood == .bullseye || mood == .victory {
+                RadialGradient(
+                    colors: [
+                        Theme.gold.opacity(dark ? 0.22 : 0.18),
+                        Color.clear
+                    ],
+                    center: UnitPoint(x: CGFloat(glowX), y: CGFloat(goldY)),
+                    startRadius: 16,
+                    endRadius: mood == .victory ? 520 : 380
+                )
+            } else if mood == .miss {
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.24, green: 0.29, blue: 0.38).opacity(dark ? 0.18 : 0.12),
+                        Color.clear
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+        }
+    }
+}
+
+struct LiveBackdrop: View {
+    @ObservedObject var model: GameModel
+    @ObservedObject var dial: DialModel
+
+    var body: some View {
+        let state = model.engine.state
+        let position: Double = switch state.phase {
+        case .teamGuess, .opponentCall, .reveal, .gameOver:
+            dial.position
+        default:
+            0.5
+        }
+        let mood: BackdropMood = {
+            if state.winner != nil { return .victory }
+            if state.phase == .reveal, let points = state.round?.points {
+                if points.active >= 4 { return .bullseye }
+                if points.active == 0 { return .miss }
+            }
+            return .neutral
+        }()
+        Backdrop(
+            activeColor: model.activeGlowColor,
+            needlePosition: position,
+            mood: mood,
+            reduceMotion: model.reduceMotion
+        )
     }
 }
 

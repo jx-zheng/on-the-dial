@@ -201,3 +201,26 @@ public enum DialLayout {
         return min(1, max(0, t))
     }
 }
+
+/// Maps macOS scrollWheel vertical deltas to dial movement (0...1).
+/// Physical two-finger swipe UP always moves clockwise (+); DOWN always moves counterclockwise (-).
+public enum DialSwipe {
+    public static let precisePointsPerFullSweep: Double = 520.0
+    public static let momentumDamping: Double = 0.65
+    public static let notchedDegreesPerUnit: Double = 3.0
+
+    public static func delta(
+        scrollingDeltaY: Double,
+        inverted: Bool,
+        precise: Bool,
+        isMomentum: Bool
+    ) -> Double {
+        guard scrollingDeltaY.isFinite, abs(scrollingDeltaY) > 1e-6 else { return 0 }
+        let fingerUp = inverted ? -scrollingDeltaY : scrollingDeltaY
+        if precise {
+            let raw = fingerUp / precisePointsPerFullSweep
+            return isMomentum ? raw * momentumDamping : raw
+        }
+        return fingerUp * (notchedDegreesPerUnit / 180.0)
+    }
+}

@@ -16,6 +16,7 @@ final class GameModel: ObservableObject {
     @Published var focusAmberField = false
     #endif
     @Published var muted: Bool
+    @Published private(set) var revealSerial = 0
 
     let dial = DialModel()
     let sound = SoundPlayer()
@@ -116,6 +117,25 @@ final class GameModel: ObservableObject {
         save()
     }
 
+    func teamColor(_ team: TeamID) -> Color {
+        Theme.color(engine.state.color(team))
+    }
+
+    var activeGlowColor: Color {
+        if let winner = engine.state.winner {
+            return teamColor(winner)
+        }
+        if phase == .setup {
+            return teamColor(engine.state.firstTeam)
+        }
+        return teamColor(engine.state.activeTeam)
+    }
+
+    func setTeamColor(_ team: TeamID, to swatch: TeamColor) {
+        mutate { try $0.setTeamColor(team, to: swatch) }
+        save()
+    }
+
     func setWinTarget(_ value: Int) {
         mutate { try $0.setWinTarget(value) }
         save()
@@ -175,8 +195,14 @@ final class GameModel: ObservableObject {
     func call(_ side: Side) {
         guard phase == .opponentCall else { return }
         mutate { try $0.call(side) }
+        guard status == nil else { return }
         let points = engine.state.round?.points
-        sound.playReveal(bullseye: points?.active == 4, win: engine.state.winner != nil)
+        revealSerial += 1
+        sound.playReveal(
+            activePoints: points?.active ?? 0,
+            opponentPoints: points?.opponent ?? 0,
+            win: engine.state.winner != nil
+        )
         save()
     }
 
@@ -267,6 +293,47 @@ final class GameModel: ObservableObject {
                 return self.handle(event) ? nil : event
             }
         }
+        keys.scrollMonitor = NSEvent.addLocalMonitorForEvents(matching: .scrollWheel) { [weak self] event in
+            MainActor.assumeIsolated {
+                guard let self else { return event }
+                return self.handleScroll(event) ? nil : event
+            }
+        }
+    }
+
+    private func handleScroll(_ event: NSEvent) -> Bool {
+        guard phase == .teamGuess else { return false }
+        if let window = event.window, window.sheetParent != nil || window.attachedSheet != nil {
+            return false
+        }
+        if isTyping { return false }
+        if event.phase == .mayBegin { return false }
+        if event.phase == .ended || event.phase == .cancelled {
+            if event.momentumPhase.isEmpty {
+                dial.finishScroll()
+            }
+            return true
+        }
+        if event.momentumPhase == .ended || event.momentumPhase == .cancelled {
+            dial.finishScroll()
+            return true
+        }
+        if event.hasPreciseScrollingDeltas,
+           abs(event.scrollingDeltaX) > abs(event.scrollingDeltaY) * 1.4,
+           abs(event.scrollingDeltaY) < 0.25 {
+            return false
+        }
+        let isMomentum = !event.momentumPhase.isEmpty
+        let delta = DialSwipe.delta(
+            scrollingDeltaY: Double(event.scrollingDeltaY),
+            inverted: event.isDirectionInvertedFromDevice,
+            precise: event.hasPreciseScrollingDeltas,
+            isMomentum: isMomentum
+        )
+        if delta != 0 {
+            dial.scrollBy(delta)
+        }
+        return true
     }
 
     private func handle(_ event: NSEvent) -> Bool {
@@ -302,9 +369,13 @@ final class GameModel: ObservableObject {
 
 final class KeyBag {
     var monitor: Any?
+    var scrollMonitor: Any?
     deinit {
         if let monitor {
             NSEvent.removeMonitor(monitor)
+        }
+        if let scrollMonitor {
+            NSEvent.removeMonitor(scrollMonitor)
         }
     }
 }

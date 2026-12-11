@@ -1,3 +1,4 @@
+import Foundation
 import XCTest
 @testable import OnTheDialCore
 
@@ -624,6 +625,71 @@ final class RulesTests: XCTestCase {
             let point = DialLayout.point(position: position, width: width, height: height)
             let back = DialLayout.position(x: point.x, y: point.y, width: width, height: height)
             XCTAssertEqual(back, position, accuracy: 1e-6)
+        }
+    }
+
+    func testDialSwipeMapsPhysicalDirectionSensitivityAndMomentum() {
+        // Natural scrolling ON (inverted: true): negative scrollingDeltaY means fingers moved up -> clockwise (+)
+        let upNatural = DialSwipe.delta(scrollingDeltaY: -26.0, inverted: true, precise: true, isMomentum: false)
+        XCTAssertEqual(upNatural, 26.0 / DialSwipe.precisePointsPerFullSweep, accuracy: 1e-9)
+        XCTAssertGreaterThan(upNatural, 0)
+
+        let downNatural = DialSwipe.delta(scrollingDeltaY: 26.0, inverted: true, precise: true, isMomentum: false)
+        XCTAssertEqual(downNatural, -26.0 / DialSwipe.precisePointsPerFullSweep, accuracy: 1e-9)
+        XCTAssertLessThan(downNatural, 0)
+
+        // Natural scrolling OFF (inverted: false): positive scrollingDeltaY means fingers moved up -> clockwise (+)
+        let upStandard = DialSwipe.delta(scrollingDeltaY: 26.0, inverted: false, precise: true, isMomentum: false)
+        XCTAssertEqual(upStandard, upNatural, accuracy: 1e-9)
+
+        let downStandard = DialSwipe.delta(scrollingDeltaY: -26.0, inverted: false, precise: true, isMomentum: false)
+        XCTAssertEqual(downStandard, downNatural, accuracy: 1e-9)
+
+        // Momentum phase is damped cleanly
+        let momentum = DialSwipe.delta(scrollingDeltaY: -26.0, inverted: true, precise: true, isMomentum: true)
+        XCTAssertEqual(momentum, upNatural * DialSwipe.momentumDamping, accuracy: 1e-9)
+
+        // Non-precise scroll wheel uses 3 degrees per notch
+        let notched = DialSwipe.delta(scrollingDeltaY: 1.0, inverted: false, precise: false, isMomentum: false)
+        XCTAssertEqual(notched, 3.0 / 180.0, accuracy: 1e-9)
+
+        // Zero and non-finite deltas yield 0
+        XCTAssertEqual(DialSwipe.delta(scrollingDeltaY: 0, inverted: true, precise: true, isMomentum: false), 0)
+        XCTAssertEqual(DialSwipe.delta(scrollingDeltaY: .nan, inverted: true, precise: true, isMomentum: false), 0)
+    }
+
+    func testSetTeamColorSwapsDistinctColorsPersistsAndGuardsPhase() throws {
+        var game = engine()
+        XCTAssertEqual(game.state.color(.amber), .amber)
+        XCTAssertEqual(game.state.color(.violet), .violet)
+
+        try game.setTeamColor(.amber, to: .cobalt)
+        XCTAssertEqual(game.state.color(.amber), .cobalt)
+        XCTAssertEqual(game.state.color(.violet), .violet)
+
+        // Picking opponent's color swaps so teams remain visually distinct
+        try game.setTeamColor(.amber, to: .violet)
+        XCTAssertEqual(game.state.color(.amber), .violet)
+        XCTAssertEqual(game.state.color(.violet), .cobalt)
+
+        // Colors persist across newMatch
+        game.newMatch(firstTeam: .amber, winTarget: 10, names: game.state.teamNames)
+        XCTAssertEqual(game.state.color(.amber), .violet)
+        XCTAssertEqual(game.state.color(.violet), .cobalt)
+
+        // Legacy GameState JSON without teamColors decodes with defaults
+        let encoded = try JSONEncoder().encode(game.state)
+        var raw = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        raw.removeValue(forKey: "teamColors")
+        let stripped = try JSONSerialization.data(withJSONObject: raw)
+        let decoded = try JSONDecoder().decode(GameState.self, from: stripped)
+        XCTAssertEqual(decoded.color(.amber), .amber)
+        XCTAssertEqual(decoded.color(.violet), .violet)
+
+        // Locked once match starts
+        try game.startGame()
+        XCTAssertThrowsError(try game.setTeamColor(.amber, to: .emerald)) { error in
+            XCTAssertEqual(error as? GameError, .wrongPhase(.lookAway))
         }
     }
 

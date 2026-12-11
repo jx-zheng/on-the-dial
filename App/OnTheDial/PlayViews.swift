@@ -73,7 +73,10 @@ struct SetupView: View {
     }
 
     private func teamEditor(_ team: TeamID, name: Binding<String>) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let color = model.teamColor(team)
+        let selected = model.engine.state.color(team)
+        let taken = model.engine.state.color(team.other)
+        return VStack(alignment: .leading, spacing: 8) {
             Text(team == .amber ? "Team one" : "Team two")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -89,9 +92,42 @@ struct SetupView: View {
                 )
                 .focused($focusedTeam, equals: team)
                 .accessibilityIdentifier("teamName.\(team.rawValue)")
+            HStack(spacing: 8) {
+                ForEach(TeamColor.allCases, id: \.self) { swatch in
+                    let isSelected = swatch == selected
+                    let isOther = swatch == taken
+                    Button {
+                        model.setTeamColor(team, to: swatch)
+                    } label: {
+                        ZStack {
+                            Circle()
+                                .fill(Theme.color(swatch))
+                                .frame(width: 20, height: 20)
+                            if isSelected {
+                                Circle()
+                                    .strokeBorder(Color.white, lineWidth: 2)
+                                    .frame(width: 18, height: 18)
+                                Circle()
+                                    .strokeBorder(Theme.color(swatch), lineWidth: 1.5)
+                                    .frame(width: 24, height: 24)
+                            } else if isOther {
+                                Circle()
+                                    .fill(Color.primary.opacity(0.35))
+                                    .frame(width: 5, height: 5)
+                            }
+                        }
+                        .frame(width: 24, height: 24)
+                        .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .help(swatch.displayName)
+                    .accessibilityLabel("\(team == .amber ? "Team one" : "Team two") \(swatch.displayName) color")
+                    .accessibilityIdentifier("teamColor.\(team.rawValue).\(swatch.rawValue)")
+                }
+            }
             Text("\(model.engine.score(team))")
                 .font(.system(size: 28, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(Theme.team(team))
+                .foregroundStyle(color)
                 .accessibilityIdentifier("score.\(team.rawValue)")
         }
         .padding(16)
@@ -99,7 +135,7 @@ struct SetupView: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(model.engine.state.firstTeam == team ? Theme.team(team) : Color.clear, lineWidth: 3)
+                .stroke(model.engine.state.firstTeam == team ? color : Color.clear, lineWidth: 3)
         )
     }
 
@@ -109,7 +145,7 @@ struct SetupView: View {
             model.chooseFirst(team)
         }
         .buttonStyle(.bordered)
-        .tint(model.engine.state.firstTeam == team ? Theme.team(team) : nil)
+        .tint(model.engine.state.firstTeam == team ? model.teamColor(team) : nil)
         .accessibilityIdentifier("firstTeam.\(team.rawValue)")
     }
 }
@@ -117,6 +153,7 @@ struct SetupView: View {
 struct PlayView: View {
     @ObservedObject var model: GameModel
     @ObservedObject var dial: DialModel
+    @State private var missShake: CGFloat = 0
 
     private var state: GameState { model.engine.state }
     private var round: RoundSnapshot? { state.round }
@@ -137,6 +174,15 @@ struct PlayView: View {
             }
             if let status = model.status {
                 Text(status).font(.caption).foregroundStyle(.red)
+            }
+        }
+        .onChange(of: model.revealSerial) { _, serial in
+            guard serial > 0, !model.reduceMotion else { return }
+            if (state.phase == .reveal || state.phase == .gameOver),
+               let points = round?.points, points.active == 0 {
+                withAnimation(.linear(duration: 0.44)) {
+                    missShake += 1
+                }
             }
         }
     }
@@ -160,13 +206,17 @@ struct PlayView: View {
 
     private func teamPill(_ team: TeamID) -> some View {
         let active = state.activeTeam == team && state.phase != .gameOver
+        let tint = model.teamColor(team)
+        let score = state.score(team)
         return VStack(alignment: .leading, spacing: 4) {
             Text(state.name(team))
                 .font(.system(.title3, design: .rounded).weight(.semibold))
                 .accessibilityIdentifier("name.\(team.rawValue)")
-            Text("\(state.score(team))")
+            Text("\(score)")
                 .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(Theme.team(team))
+                .foregroundStyle(tint)
+                .contentTransition(.numericText())
+                .animation(model.reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.68), value: score)
                 .accessibilityIdentifier("score.\(team.rawValue)")
         }
         .padding(.horizontal, 16)
@@ -175,8 +225,9 @@ struct PlayView: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(active ? Theme.team(team) : Color.clear, lineWidth: 3)
+                .stroke(active ? tint : Color.clear, lineWidth: 3)
         )
+        .shadow(color: active ? tint.opacity(0.20) : .clear, radius: 10, y: 2)
     }
 
     private var roundNumber: Int {
@@ -252,8 +303,19 @@ struct PlayView: View {
             showsTarget: showsTarget,
             enabled: state.phase == .teamGuess,
             revealCenter: state.phase == .psychicPeek ? round?.layout.center : nil,
-            debugReadout: false
+            debugReadout: false,
+            teamColor: model.teamColor(state.activeTeam)
         )
+        .overlay(
+            RevealBurstView(
+                serial: (state.phase == .reveal || state.phase == .gameOver) ? model.revealSerial : 0,
+                points: round?.points?.active ?? 0,
+                needlePosition: round?.needle ?? dial.position,
+                teamColor: model.teamColor(state.activeTeam),
+                reduceMotion: model.reduceMotion
+            )
+        )
+        .modifier(ShakeEffect(amount: 9, shakesPerUnit: 3, animatableData: missShake))
         .frame(maxWidth: 760, maxHeight: 430)
     }
 
@@ -293,7 +355,7 @@ struct PlayView: View {
             VStack(spacing: 10) {
                 Text("Where does the clue land?")
                     .font(.system(.title2, design: .rounded).weight(.semibold))
-                Text("Drag the needle. Arrows nudge it. Shift-arrows move faster.")
+                Text("Drag or swipe the needle. Arrows nudge it. Shift-arrows move faster.")
                     .foregroundStyle(.secondary)
                 #if DEBUG || DEMO
                 if Runtime.config.uitest {
@@ -395,20 +457,13 @@ struct PlayView: View {
 struct WinOverlay: View {
     var name: String
     var color: Color
-    @State private var burst = false
+    var reduceMotion: Bool = false
+    @State private var appeared = false
 
     var body: some View {
         ZStack {
-            ForEach(0..<16, id: \.self) { index in
-                Circle()
-                    .fill(index.isMultiple(of: 2) ? color : Theme.gold)
-                    .frame(width: 12, height: 12)
-                    .offset(burst ? burstOffset(index) : .zero)
-                    .opacity(burst ? 0 : 1)
-                    .scaleEffect(burst ? 1 : 0.2)
-            }
-            .animation(.easeOut(duration: 1.2), value: burst)
-            .allowsHitTesting(false)
+            FireworksCanvas(teamColor: color, reduceMotion: reduceMotion)
+                .ignoresSafeArea()
             VStack(spacing: 8) {
                 Text("That's the game")
                     .font(.system(.title3, design: .rounded))
@@ -424,13 +479,12 @@ struct WinOverlay: View {
                 RoundedRectangle(cornerRadius: 28, style: .continuous)
                     .stroke(color, lineWidth: 3)
             )
+            .scaleEffect(appeared || reduceMotion ? 1.0 : 0.92)
+            .animation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.72), value: appeared)
+            .padding(.bottom, 40)
         }
-        .onAppear { burst = true }
-    }
-
-    private func burstOffset(_ index: Int) -> CGSize {
-        let angle = Double(index) / 16 * Double.pi * 2
-        return CGSize(width: cos(angle) * 180, height: sin(angle) * 120)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onAppear { appeared = true }
     }
 }
 
