@@ -178,8 +178,8 @@
     },
     {
       "id": "s0036",
-      "left": "Spoiled the ending",
-      "right": "Kept the secret"
+      "left": "Blabbed it",
+      "right": "Sealed lips"
     },
     {
       "id": "s0037",
@@ -223,8 +223,8 @@
     },
     {
       "id": "s0045",
-      "left": "Fine by text",
-      "right": "Actually upset"
+      "left": "Passive-aggressive",
+      "right": "Confrontational"
     },
     {
       "id": "s0046",
@@ -233,8 +233,8 @@
     },
     {
       "id": "s0047",
-      "left": "Sloppy post",
-      "right": "Proofed post"
+      "left": "People pleaser",
+      "right": "Boundary setter"
     },
     {
       "id": "s0048",
@@ -243,8 +243,8 @@
     },
     {
       "id": "s0049",
-      "left": "Missed the call",
-      "right": "Answered live"
+      "left": "Breadcrumbing",
+      "right": "Love bombing"
     },
     {
       "id": "s0050",
@@ -258,8 +258,8 @@
     },
     {
       "id": "s0052",
-      "left": "Forgotten birthday",
-      "right": "Remembered"
+      "left": "Flaky",
+      "right": "Ride or die"
     },
     {
       "id": "s0053",
@@ -303,13 +303,13 @@
     },
     {
       "id": "s0061",
-      "left": "Texted home",
-      "right": "Forgot to text"
+      "left": "Played it cool",
+      "right": "Double texted"
     },
     {
       "id": "s0062",
-      "left": "Spilled it all",
-      "right": "Brief version"
+      "left": "TMI",
+      "right": "Surface level"
     },
     {
       "id": "s0063",
@@ -328,8 +328,8 @@
     },
     {
       "id": "s0066",
-      "left": "Unused planner",
-      "right": "Used planner"
+      "left": "Corner lurker",
+      "right": "Table dancer"
     },
     {
       "id": "s0067",
@@ -373,8 +373,8 @@
     },
     {
       "id": "s0075",
-      "left": "Reviewed it",
-      "right": "Sank into it"
+      "left": "Cheapskate",
+      "right": "Big spender"
     },
     {
       "id": "s0076",
@@ -393,8 +393,8 @@
     },
     {
       "id": "s0079",
-      "left": "Stole the idea",
-      "right": "Named them"
+      "left": "Gatekept it",
+      "right": "Spread the word"
     },
     {
       "id": "s0080",
@@ -403,8 +403,8 @@
     },
     {
       "id": "s0081",
-      "left": "Unanswered text",
-      "right": "Second text"
+      "left": "Days to reply",
+      "right": "Instant reply"
     },
     {
       "id": "s0082",
@@ -503,8 +503,8 @@
     },
     {
       "id": "s0101",
-      "left": "Saved the number",
-      "right": "Deleted the number"
+      "left": "Blocked them",
+      "right": "Pinned chat"
     },
     {
       "id": "s0102",
@@ -523,8 +523,8 @@
     },
     {
       "id": "s0105",
-      "left": "Permanent post",
-      "right": "Vanishes tonight"
+      "left": "Lurker",
+      "right": "Main character"
     },
     {
       "id": "s0106",
@@ -573,8 +573,8 @@
     },
     {
       "id": "s0115",
-      "left": "Bad news scroll",
-      "right": "Read a book"
+      "left": "Doomscrolling",
+      "right": "Touching grass"
     },
     {
       "id": "s0116",

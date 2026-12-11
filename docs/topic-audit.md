@@ -212,7 +212,7 @@ Unclear: 0. Clear: 264. Contested: 0. Clear pairs that count: 264.
 | On purpose / By accident | clear | How intentional an act is. | you meant to do it | a habit you did not plan | you dropped it |
 | Rough draft / Final draft | clear | How finished a piece of writing is. The only pair on this line. | notes on a napkin | a revised draft | the version you send |
 | Day / Night | clear | Time of day. | noon | dusk | midnight |
-| Personal tip / Paid ad | clear | How you heard about it. Nearest: Famous / Unknown. That pair is how many people know it. This is the channel that brought it to you. | a friend tells you | a friend, and you also saw a poster | only a paid ad |
+| Harmless / Harmful | clear | How much harm something causes. | a butterfly | a mosquito bite | a wasp sting |
 | Peak season / Off season | clear | How in season it is. Fall apples sit between June berries and January berries. | strawberries in June | apples in the fall | strawberries in January |
 | Pristine / Battered | clear | Wear. One scratch sits between the box and a cracked screen. | a phone still in the box | a phone with one scratch | a phone with a cracked screen |
 | Crunchy / Soggy | clear | Crunch against sogginess. | a fresh chip | chewy | cereal left in milk |
@@ -221,22 +221,22 @@ Unclear: 0. Clear: 264. Contested: 0. Clear pairs that count: 264.
 | No tip / Lavish tip | clear | The size of the tip. A normal tip is the middle. | nothing extra | a normal tip | a huge tip |
 | Spacious seat / Cramped seat | clear | Room in the seat. A normal seat is the middle. | a wide seat | a normal seat | a cramped seat |
 | Traditional / Modern | clear | Tradition against a new form. | a ceremony done the old way | an old house with a new kitchen | a glass tower |
-| Timeless / Flashy | clear | How showy a look is. | a look that never dates | a classic cut with one bright detail | sequins |
+| Tangled / Untangled | clear | How tangled something is. | a knotted necklace | a loose loop | a straight ribbon |
 | Matte finish / High gloss | clear | Shine. | a matte wall | a soft sheen | a glossy counter |
 | Idle curiosity / Burning question | clear | How strong the curiosity is. | you look it up if you remember | you look it up today | you cannot let it go |
 | Stuck / Sorted | clear | How stuck a problem is. | no idea what to do | you have a lead | it is handled |
 | Faint scent / Strong smell | clear | How strong a smell is. | you have to lean in | a normal soap | a cologne that fills the room |
 | Past / Future | clear | Time relative to now. | last year | today | next year |
-| Block party / Worldwide broadcast | clear | How big an audience is. The only pair on this line. | a few neighbors | a city festival | a broadcast the world can watch |
+| Local / Global | clear | Geographic reach. | a neighborhood bakery | a regional chain | a global brand |
 | Muted colors / Vivid colors | clear | Color intensity. Not how bright the room is. | a gray photo | a normal snapshot | a vivid poster |
 | Matched set / Mismatched | clear | How well the pieces match. One odd chair is the middle. | a matched set of chairs | one odd chair | chairs that do not match at all |
 | High marks / Poor marks | clear | Grades. A C is the middle. | the high grade | a C | a failing grade |
 | Holds their tongue / Voices it | clear | Whether they speak up. One comment is the middle. | stays silent | adds one comment | says the disagreement |
-| Pictured it / Lived it | clear | Imagined or actually done. | a daydream | a vivid memory | you were there |
+| Cautious / Reckless | clear | How much risk you take. | looking both ways twice | jaywalking on an empty street | sprinting across traffic |
 | Hovering / Hands-off | clear | How closely a boss watches. Replaces a pair that used the word left. | a check every hour | a weekly check-in | you hear from them once a quarter |
 | Faint pulse / Pounding pulse | clear | How hard the heart beats. A walk is the middle. | a resting pulse | a walk | a sprinting pulse |
 | Encouraged / Forbidden | clear | Approval, with allowed in the middle. The ends are not both disapproval. | a gold star | allowed, but not pushed | forbidden |
-| Traced line / Freehand line | clear | How guided the line was. Nearest: Handmade / Factory made. That pair is who made the object. This is whether a guide sat under the line. | traced over a guide | a guide you then correct | drawn with no guide |
+| Meticulous / Careless | clear | Attention to detail. | checking every detail twice | a quick once-over | spilling paint everywhere |
 | Literal reading / Wild reading | clear | How freely a text is read. | what the words say | a fair inference | a reading the text will not support |
 | Proven / Rumored | clear | How confirmed a claim is. | documented | one solid source | a rumor |
 | Hoped for / Dreaded | clear | Anticipation. Unsure sits between hope and dread. | a gift you hoped for | a surprise you are unsure about | a meeting you dread |
@@ -253,9 +253,9 @@ Unclear: 0. Clear: 264. Contested: 0. Clear pairs that count: 264.
 | Tiny scratch / Deep wound | clear | How bad an injury is. | a scratch | a bruise | a cut that needs stitches |
 | Settled / Restless | clear | How settled a person feels. | unpacked and at home | content but not rooted | cannot sit still |
 | Gentle slope / Steep hill | clear | Incline. | flat | a ramp | a hill you feel in your legs |
-| Peeled it / Ate the peel | clear | Whether you eat the peel. Nearest: Cooked / Raw. That pair is heat. This is the skin of the fruit. | peeled completely | peeled one side | eaten with the skin on |
+| Wasteful / Resourceful | clear | How carefully resources are used. | tossing half a meal | saving the leftovers | turning scraps into soup |
 | Headwind / Tailwind | clear | Whether the wind helps. | wind in your face | still air | wind at your back |
-| Stickered / Unmarked | clear | How marked the object is. Nearest: Obvious / Subtle. A loud box can have no sticker. This is whether a mark was stuck on. | covered in stickers | one small sticker | a bare surface |
+| Stealthy / Conspicuous | clear | How noticeable you are. | tiptoeing in dark clothes | walking normally | wearing neon with a bell |
 | Ordinary / Special | clear | How special an occasion feels. | an ordinary Tuesday | a low-key birthday | a once-in-a-year event |
 | Normal / Weird | clear | How strange something is. | what everyone does | a quirky habit | nobody does this |
 | Sincere / Sarcastic | clear | Whether the words mean what they say. | they mean it | dry but sincere | the opposite of the words |
@@ -266,7 +266,7 @@ Unclear: 0. Clear: 264. Contested: 0. Clear pairs that count: 264.
 | Agree / Disagree | clear | Agreement. | you agree | you see the point and still differ | you reject it |
 | Still backing it / Walked away | clear | Whether you still support the plan. Wavering is the middle. | you back it | you are wavering | you walked away |
 | Peace / War | clear | Conflict between groups. | peace | a tense ceasefire | active fighting |
-| Cool breeze / Stuffy room | clear | How fresh the air in a room feels. | a cool breeze through the window | a fan | a closed stuffy room |
+| Soothing / Irritating | clear | How soothing or irritating something feels. | warm tea on a sore throat | a mild itch | poison ivy |
 | Unread book / Dog-eared favorite | clear | How used a book is. | still on the shelf unread | you started it | the pages are soft from rereading |
 | Low tide / High tide | clear | Tide height. Mid tide is the middle. | low tide | mid tide | high tide |
 | Narrow lead / Comfortable lead | clear | How safe a lead is. | one point ahead | a small cushion | the result is not in doubt |
@@ -274,7 +274,7 @@ Unclear: 0. Clear: 264. Contested: 0. Clear pairs that count: 264.
 | Routine meal / Different every day | clear | How much the meals vary. | the same lunch daily | a weekly rotation | never the same meal |
 | Steady note / Wavering note | clear | Whether the note holds still. Nearest: High pitch / Low pitch. A high note and a low note can both hold still. This is the wobble. | a held note | a small wobble | a note that wavers |
 | Eager / Reluctant | clear | Willingness. | they volunteer | willing if asked | dragging their feet |
-| Tickle / Throbbing pain | clear | How strong a sensation is. Not the same as how bad a wound is. | a tickle | a sore muscle | a throbbing toothache |
+| Painless / Agonizing | clear | Intensity of pain. | a gentle tap | a stubbed toe | a broken bone |
 | Lively / Worn out | clear | Energy while awake. | bouncing | a normal afternoon | ready for a nap |
 | Briny / Sugary | clear | Salt against sugar. | olives | a salted caramel | candy |
 | Straight / Curved | clear | Shape of a line. | a straight road | a gentle bend | a hairpin |
@@ -296,14 +296,14 @@ Unclear: 0. Clear: 264. Contested: 0. Clear pairs that count: 264.
 | Loyal / Fickle | clear | How steady someone's loyalty is. | stands by you for years | drifts in and out | switches sides weekly |
 | Hears new ideas / Won't budge | clear | Openness to changing a view. | changes their mind | listens and stays put | will not hear it |
 | Practical / Dreamy | clear | Practical plans against daydreams. | a shopping list | a plan with one wish in it | a castle in the air |
-| Timed it / Guessed the time | clear | Whether a timer was used. Nearest: Specific / Vague. A vague plan can still be timed. This is the stopwatch, not the words. | a stopwatch | counting in your head | a wild guess |
+| Decisive / Indecisive | clear | How quickly a choice is made. | picking in two seconds | weighing two options | staring at the menu for twenty minutes |
 | Specific / Vague | clear | How specific the instructions are. | a street address | downtown | somewhere nice |
 | Direct / Roundabout | clear | How directly something is said. | says the thing | a short hint | hints for an hour |
 | Loose spacing / Tight spacing | clear | The gaps between letters. Nearest: Wide / Narrow. That pair is a hallway or a road. This is the space between letters. | letters far apart | ordinary spacing | letters packed together |
 | Warm cast / Cool cast | clear | Whether a photo looks warm or cool. Nearest: Muted colors / Vivid colors. A vivid photo can be blue. This is the cast, not how strong the color is. | an orange photo | a neutral photo | a blue photo |
 | In focus / Blurry | clear | Focus of a photo. Not how sharp a knife is. | a crisp photo | a slightly soft photo | a blur |
 | Tight frame / Wide view | clear | How tight the framing is. | a freckle filling the frame | a portrait | a landscape |
-| Humming / Full performance | clear | How fully the tune is performed. Nearest: One guitar / Full orchestra. That pair is how many people play. One person can hum or play the whole tune. | humming the tune | singing it | playing it through |
+| Graceful / Awkward | clear | Physical grace. | a ballet leap | an everyday walk | tripping over a curb |
 | One guitar / Full orchestra | clear | Size of a musical ensemble. | one guitar | a quartet | an orchestra |
 | Seedling / Mature plant | clear | How grown the plant is. Nearest: Old / Young. That pair is a person's age. This is a plant. | a sprout | a plant in a pot | a full grown tree |
 | Creamy cheese / Crumbly cheese | clear | How the cheese breaks. Gouda is the middle. | brie | gouda | parmesan |
@@ -326,42 +326,42 @@ Unclear: 0. Clear: 264. Contested: 0. Clear pairs that count: 264.
 | One take / Dozens of takes | clear | How many attempts. A few tries is the middle. | a single take | a few tries | dozens of takes |
 | Sing-along / Band only | clear | How much the room sings. Some people singing is the middle. | the room sings along | some people sing | only the band |
 | Abstract painting / Photorealistic | clear | How realistic a picture is. | a field of color | a loose portrait | a photograph |
-| Floats / Sinks | clear | Whether it floats. Nearest: Heavy / Light. A light stone sinks and a heavy log floats. This is buoyancy. | a cork | it hangs just under the surface | a stone |
+| Dense / Airy | clear | How dense or airy a food is. | a dense fruitcake | sandwich bread | cotton candy |
 | Bare walls / Gallery walls | clear | How covered the walls are. A few pictures are the middle. | an empty wall | a few pictures | every inch covered |
 | Hung level / Hung crooked | clear | How straight it hangs. A slight tilt is the middle. The examples are tilt, not wobble. | a level picture | a slight tilt | a crooked frame |
 | Stable / Wobbly | clear | How stable an object is. | a sturdy table | a chair that rocks a little | a stool on ice |
 | Mattress / Bare concrete | clear | How hard a landing is. | a mattress | a wood floor | bare concrete |
-| Boomy bass / Tinny speaker | clear | Bass against tinny sound. Not the pitch of a note. | a subwoofer | a normal speaker | a phone speaker |
+| Inventive / Unoriginal | clear | Originality. | a brand-new recipe | a classic with a twist | copying word for word |
 | Surround sound / One speaker | clear | How many directions the sound comes from. | speakers around the room | two speakers | one small speaker |
 | Widely shared / Yours alone | clear | How many people know the password. Nearest: Public / Private. A private diary can have a shared password. This is who knows the secret. | the whole house knows it | one other person | only you |
 | Neighborhood spot / Tourist trap | clear | Who a place is for. | a diner the regulars use | a place locals and visitors share | a trap locals avoid |
 | Walkable / Drive only | clear | Whether you need a car. A nearby store can still require one. | a corner store | a shop a few blocks away | a store past the highway |
-| Menu price / Surprise fees | clear | How predictable the bill is. Price plus tax is the middle. | the price on the menu | the price plus tax | a bill full of surprise fees |
+| Reliable / Unreliable | clear | How dependable something is. | starts on the first turn | sputters in winter | breaks down weekly |
 | Nonstop / Three stops | clear | How many stops a trip has. | a nonstop flight | one connection | three stops |
 | Repairable / Disposable | clear | Whether a thing can be fixed. | a boot you can resole | a phone with a swappable battery | a disposable camera |
-| Under warranty / Sold as is | clear | Whether a seller will repair it. | a new appliance | a refurbished one | a yard-sale gadget sold as is |
-| On a shelf / Packed away | clear | How reachable a kept thing is. Nearest: Worth keeping / Worth tossing. You still own both ends. This is where you put it, not whether you throw it out. | on an open shelf | in a drawer | in a box in the closet |
-| Potluck / Catered | clear | Who provides the spread. | everyone brings a dish | pizza plus a salad someone made | a catered dinner |
+| Forgiving / Strict | clear | How strict the rules are. | a lenient coach | a fair referee | a drill sergeant |
+| Relaxing / Stressful | clear | Stress level. | a hammock afternoon | a busy errand run | a missed flight |
+| Comforting / Unsettling | clear | How comforting a feeling is. | a warm blanket | an unfamiliar hallway | a creaking attic |
 | Pale toast / Burnt toast | clear | Browning. Not the same as raw or cooked. | pale bread | golden toast | burnt toast |
 | Fizzy / Flat | clear | Carbonation. | a soda opened a moment ago | a soda open for an hour | a flat soda |
 | Silky sauce / Chunky sauce | clear | Texture of a sauce. | a smooth gravy | a sauce with a few bits | a chunky stew |
 | Parched / Quenched | clear | How thirsty you are. Nearest: Full / Empty. That pair is a glass. You can be full and still thirsty. | you need water | a sip, and you could stop | you want nothing more |
-| Soft crumb / Thick crust | clear | How thick the bread crust is. Nearest: Crunchy / Soggy. That pair is cereal in milk. This is the crust of a loaf. | a soft white loaf | a roll with a thin crust | a hearty crust |
-| Smoky / Clean taste | clear | Smoke in the flavor. | a burnt marshmallow | grilled corn | a cucumber |
-| Silent cloth / Rustling cloth | clear | How much noise the cloth makes. Nearest: Loud / Quiet. A loud room can have quiet cloth. This is the sound of the fabric. | soft fleece | a cotton shirt | a jacket that rustles |
+| Wrinkled / Pressed | clear | How creased fabric is. | a shirt pulled from a suitcase | worn for an hour | freshly ironed |
+| Fragrant / Foul | clear | Pleasantness of a smell. | freshly baked bread | plain tap water | rotten eggs |
+| Tarnished / Polished | clear | How polished metal looks. | an old penny | brushed steel | a mirror-shine trophy |
 | Greasy / Dry-cooked | clear | How much oil is in the cooking. | a diner burger | a light saute | grilled chicken with no oil |
 | Whole spice / Ground spice | clear | How whole the spice is. Nearest: Bland / Flavorful. Whole pepper and powdered pepper can be the same strength. This is the grind. | whole peppercorns | cracked pepper | a fine powder |
-| Molten / Brittle | clear | How set a sweet is. | a lava cake | a chewy brownie | peanut brittle |
+| Frozen / Melted | clear | State of ice. | an ice cube | slush | a puddle |
 | Bare table / Fully set | clear | How set the table is. Nearest: Messy / Neat. A neat room can have a bare table. This is the place setting. | an empty table | plates and no glasses | every place is set |
 | Expressive / Poker face | clear | How much feeling shows on a face. | laughs and cries openly | smiles but holds back | a poker face |
 | Takes it hard / Shrugs it off | clear | How hard a remark lands. | an insult ruins the afternoon | they notice the joke | it rolls off |
-| Mesh shirt / Rubber raincoat | clear | How much a fabric breathes. | a mesh shirt | a cotton tee | a rubber raincoat |
+| Refreshing / Exhausting | clear | How energizing an activity is. | a cool swim | a brisk walk | a marathon in heat |
 | Waterproof / Soaks through | clear | Whether water gets through. | a raincoat | a denim jacket | a paper bag in the rain |
 | Hand-cranked / Fully automatic | clear | How automatic a machine is. | a hand-crank can opener | a dishwasher you start | a faucet that turns on by itself |
 | Lullaby / Marching band | clear | Gentleness of music against force. | a lullaby | a folk song | a marching band |
 | Dry humor / Slapstick | clear | Style of a joke. | a deadpan line | a witty joke | a pratfall |
 | Velcro pet / Independent pet | clear | How close the animal stays. A dog that checks in is the middle. | a dog in your lap | a dog that checks in | a cat that keeps to itself |
-| Borrowed copy / Your copy | clear | Whose book it is. Nearest: Unread book / Dog-eared favorite. A borrowed book can be pristine or dog-eared. This is who owns it. | due back Friday | a long loan | a book you own |
+| Hollow / Solid | clear | How solid an object is inside. | a hollow chocolate bunny | a sponge cake | a solid brick |
 
 ## Spicy pack
 
@@ -422,7 +422,7 @@ Before: 122. After: 122. Fifteen pairs replaced. Each has a subject and one axis
 | Cramped row / Room to stretch | clear | How much room the row gives. | knees against the seat ahead | a normal row | room to stretch |
 | Reclined immediately / Asked first | clear | A scale with a natural middle. | strongly reclined immediately | between reclined immediately and asked first | strongly asked first |
 | Hogged the armrest / Shared the armrest | clear | A scale with a natural middle. | strongly hogged the armrest | between hogged the armrest and shared the armrest | strongly shared the armrest |
-| Spoiled the ending / Kept the secret | clear | A scale with a natural middle. | strongly spoiled the ending | between spoiled the ending and kept the secret | strongly kept the secret |
+| Blabbed it / Sealed lips | clear | How tightly someone keeps a secret. | told the whole group | told one best friend | took it to the grave |
 | Talked over it / Stayed quiet | clear | A scale with a natural middle. | strongly talked over it | between talked over it and stayed quiet | strongly stayed quiet |
 | Marathon viewing / Stopped early | clear | How long the viewing runs. | a marathon | a couple of episodes | they stop early |
 | Last word / Let it drop | clear | A scale with a natural middle. | strongly last word | between last word and let it drop | strongly let it drop |
@@ -431,14 +431,14 @@ Before: 122. After: 122. Fifteen pairs replaced. Each has a subject and one axis
 | Stacked meetings / Real break | clear | A scale with a natural middle. | strongly stacked meetings | between stacked meetings and real break | strongly real break |
 | Overthought / Sent it | clear | A scale with a natural middle. | strongly overthought | between overthought and sent it | strongly sent it |
 | Emoji sorry / Spoken apology | clear | A scale with a natural middle. | strongly emoji sorry | between emoji sorry and spoken apology | strongly spoken apology |
-| Fine by text / Actually upset | clear | A scale with a natural middle. | strongly fine by text | between fine by text and actually upset | strongly actually upset |
+| Passive-aggressive / Confrontational | clear | How directly you handle conflict. | a vague cold shoulder | a pointed remark | a direct confrontation |
 | Scrolled all day / Stepped away | clear | How long they stay on the phone. | scrolling all day | a few checks | they step away |
-| Sloppy post / Proofed post | clear | How edited the post is. | typos all through it | one typo fixed | read twice before it goes up |
+| People pleaser / Boundary setter | clear | How firmly you set boundaries. | says yes to everything | negotiates politely | firm boundaries every time |
 | Buzzing alerts / Silenced | clear | A scale with a natural middle. | strongly buzzing alerts | between buzzing alerts and silenced | strongly silenced |
-| Missed the call / Answered live | clear | Whether they take the incoming call. | they let it ring out | they text that they cannot talk | they pick up |
+| Breadcrumbing / Love bombing | clear | Dating attention level. | one emoji a week | steady texting | non-stop grand gestures |
 | Muted chat / Lively chat | clear | How engaged they are with the family chat. | the chat is muted | one reaction | they are in the conversation |
 | Sticker reply / Written reply | clear | How much they write back. | a sticker | one sentence | a written reply |
-| Forgotten birthday / Remembered | clear | A scale with a natural middle. | strongly forgotten birthday | between forgotten birthday and remembered | strongly remembered |
+| Flaky / Ride or die | clear | Reliability as a friend. | cancels last minute | shows up when convenient | there at 3am |
 | Office voice / Normal voice | clear | A scale with a natural middle. | strongly office voice | between office voice and normal voice | strongly normal voice |
 | Personal brand / Actual person | clear | A scale with a natural middle. | strongly personal brand | between personal brand and actual person | strongly actual person |
 | Fuzzy followup / Clear next step | clear | A scale with a natural middle. | strongly fuzzy followup | between fuzzy followup and clear next step | strongly clear next step |
@@ -447,12 +447,12 @@ Before: 122. After: 122. Fifteen pairs replaced. Each has a subject and one axis
 | Pushed through it / Took the day | clear | A scale with a natural middle. | strongly pushed through it | between pushed through it and took the day | strongly took the day |
 | Obligatory drinks / Wanted drinks | clear | A scale with a natural middle. | strongly obligatory drinks | between obligatory drinks and wanted drinks | strongly wanted drinks |
 | Single drink / Far too many | clear | A scale with a natural middle. | strongly single drink | between single drink and far too many | strongly far too many |
-| Texted home / Forgot to text | clear | A scale with a natural middle. | strongly texted home | between texted home and forgot to text | strongly forgot to text |
-| Spilled it all / Brief version | clear | A scale with a natural middle. | strongly spilled it all | between spilled it all and brief version | strongly brief version |
+| Played it cool / Double texted | clear | Texting eagerness. | waits six hours to reply | replies normally | sends three follow-ups |
+| TMI / Surface level | clear | How much personal detail you share. | medical history on date one | normal small talk | weather only |
 | Swore it off / Same plan again | clear | A scale with a natural middle. | strongly swore it off | between swore it off and same plan again | strongly same plan again |
 | Predawn alarm / Reasonable hour | clear | A scale with a natural middle. | strongly predawn alarm | between predawn alarm and reasonable hour | strongly reasonable hour |
 | Zero inbox / Overflowing inbox | clear | How full the inbox is. | inbox at zero | a few messages | an inbox that overflows |
-| Unused planner / Used planner | clear | A scale with a natural middle. | strongly unused planner | between unused planner and used planner | strongly used planner |
+| Corner lurker / Table dancer | clear | Party energy. | nursing one drink in the corner | mingling on the floor | dancing on the table |
 | Guessable / Vaulted | clear | How protected the password is. | easy to guess | a normal password | locked in a vault |
 | Peered over / Angled away | clear | How exposed the screen is to the person beside you. | someone reading over a shoulder | the screen tilted away | nobody can see it |
 | Zoomed in / Whole scene | clear | How tight the crop is. | a face filling the frame | head and shoulders | the whole room |
@@ -461,13 +461,13 @@ Before: 122. After: 122. Fifteen pairs replaced. Each has a subject and one axis
 | Long caption / No caption | clear | A scale with a natural middle. | strongly long caption | between long caption and no caption | strongly no caption |
 | Hashtag pile / Bare post | clear | A scale with a natural middle. | strongly hashtag pile | between hashtag pile and bare post | strongly bare post |
 | Heated thread / Kind thread | clear | How hot the comments are. | a heated thread | a few blunt replies | a kind thread |
-| Reviewed it / Sank into it | clear | How much they review the evening versus being in it. | they score every part | they name one highlight | they stop keeping score |
+| Cheapskate / Big spender | clear | Generosity when splitting the bill. | counts every penny | splits evenly | grabs the whole check |
 | Monologue toast / Quick toast | clear | How long the toast runs. | a monologue | a short story | a quick toast |
 | Borrowed forever / Returned it | clear | Whether the borrowed thing comes back. | still at their place | kept a week | returned |
 | Sought the spotlight / Avoided the lens | clear | A scale with a natural middle. | strongly sought the spotlight | between sought the spotlight and avoided the lens | strongly avoided the lens |
-| Stole the idea / Named them | clear | A scale with a natural middle. | strongly stole the idea | between stole the idea and named them | strongly named them |
+| Gatekept it / Spread the word | clear | Willingness to share a good find. | refuses to name the spot | gives a vague hint | sends the exact link |
 | Overpromised / Delivered | clear | A scale with a natural middle. | strongly overpromised | between overpromised and delivered | strongly delivered |
-| Unanswered text / Second text | clear | A scale with a natural middle. | strongly unanswered text | between unanswered text and second text | strongly second text |
+| Days to reply / Instant reply | clear | Reply speed. | replies three days later | replies that evening | replies before you lock your phone |
 | Rambling voice note / Two words | clear | A scale with a natural middle. | strongly rambling voice note | between rambling voice note and two words | strongly two words |
 | Drafted for hours / Hit send | clear | A scale with a natural middle. | strongly drafted for hours | between drafted for hours and hit send | strongly hit send |
 | Wishful / Realistic | clear | A scale with a natural middle. | strongly wishful | between wishful and realistic | strongly realistic |
@@ -487,11 +487,11 @@ Before: 122. After: 122. Fifteen pairs replaced. Each has a subject and one axis
 | Simple to reach / Hard to reach | clear | A scale with a natural middle. | strongly simple to reach | between simple to reach and hard to reach | strongly hard to reach |
 | Glowing screen / Tucked away | clear | How present the phone is. | the screen is glowing | face down for a minute | tucked away |
 | Starred mail / Buried mail | clear | A scale with a natural middle. | strongly starred mail | between starred mail and buried mail | strongly buried mail |
-| Saved the number / Deleted the number | clear | A scale with a natural middle. | strongly saved the number | between saved the number and deleted the number | strongly deleted the number |
+| Blocked them / Pinned chat | clear | Phone contact status. | blocked everywhere | muted in the archive | pinned at the top |
 | Restricted them / Inner circle | clear | A scale with a natural middle. | strongly restricted them | between restricted them and inner circle | strongly inner circle |
 | Tight circle / Anyone can join | clear | A scale with a natural middle. | strongly tight circle | between tight circle and anyone can join | strongly anyone can join |
 | Dimmed them / Cut them off | clear | A scale with a natural middle. | strongly dimmed them | between dimmed them and cut them off | strongly cut them off |
-| Permanent post / Vanishes tonight | clear | A scale with a natural middle. | strongly permanent post | between permanent post and vanishes tonight | strongly vanishes tonight |
+| Lurker / Main character | clear | Social presence. | watches every story silently | posts occasionally | acts like the main character |
 | Third retake / First shot | clear | A scale with a natural middle. | strongly third retake | between third retake and first shot | strongly first shot |
 | Flattering light / Harsh light | clear | How flattering the light is. | flattering light | a window | harsh light |
 | Ready early / Rushed the prep | clear | How prepared they were. | ready early | ready on time | rushed the prep |
@@ -501,7 +501,7 @@ Before: 122. After: 122. Fifteen pairs replaced. Each has a subject and one axis
 | Mild opinion / Sharp opinion | clear | A scale with a natural middle. | strongly mild opinion | between mild opinion and sharp opinion | strongly sharp opinion |
 | Unhinged / Composed | clear | A scale with a natural middle. | strongly unhinged | between unhinged and composed | strongly composed |
 | Chaotic night / Orderly night | clear | A scale with a natural middle. | strongly chaotic night | between chaotic night and orderly night | strongly orderly night |
-| Bad news scroll / Read a book | clear | A scale with a natural middle. | strongly bad news scroll | between bad news scroll and read a book | strongly read a book |
+| Doomscrolling / Touching grass | clear | Online spiral against offline life. | 2am doomscroll | putting the phone away | afternoon in the park |
 | Small flex / Wildly extra | clear | How large the flex is. | a small flex | a normal brag | wildly extra |
 | Tall tale / Exact account | clear | A scale with a natural middle. | strongly tall tale | between tall tale and exact account | strongly exact account |
 | Clearly bothered / Unbothered | clear | A scale with a natural middle. | strongly clearly bothered | between clearly bothered and unbothered | strongly unbothered |

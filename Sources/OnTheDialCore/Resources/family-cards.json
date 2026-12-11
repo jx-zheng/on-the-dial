@@ -573,8 +573,8 @@
     },
     {
       "id": "f0115",
-      "left": "Personal tip",
-      "right": "Paid ad"
+      "left": "Harmless",
+      "right": "Harmful"
     },
     {
       "id": "f0116",
@@ -618,8 +618,8 @@
     },
     {
       "id": "f0124",
-      "left": "Timeless",
-      "right": "Flashy"
+      "left": "Tangled",
+      "right": "Untangled"
     },
     {
       "id": "f0125",
@@ -648,8 +648,8 @@
     },
     {
       "id": "f0130",
-      "left": "Block party",
-      "right": "Worldwide broadcast"
+      "left": "Local",
+      "right": "Global"
     },
     {
       "id": "f0131",
@@ -673,8 +673,8 @@
     },
     {
       "id": "f0135",
-      "left": "Pictured it",
-      "right": "Lived it"
+      "left": "Cautious",
+      "right": "Reckless"
     },
     {
       "id": "f0136",
@@ -693,8 +693,8 @@
     },
     {
       "id": "f0139",
-      "left": "Traced line",
-      "right": "Freehand line"
+      "left": "Meticulous",
+      "right": "Careless"
     },
     {
       "id": "f0140",
@@ -778,8 +778,8 @@
     },
     {
       "id": "f0156",
-      "left": "Peeled it",
-      "right": "Ate the peel"
+      "left": "Wasteful",
+      "right": "Resourceful"
     },
     {
       "id": "f0157",
@@ -788,8 +788,8 @@
     },
     {
       "id": "f0158",
-      "left": "Stickered",
-      "right": "Unmarked"
+      "left": "Stealthy",
+      "right": "Conspicuous"
     },
     {
       "id": "f0159",
@@ -843,8 +843,8 @@
     },
     {
       "id": "f0169",
-      "left": "Cool breeze",
-      "right": "Stuffy room"
+      "left": "Soothing",
+      "right": "Irritating"
     },
     {
       "id": "f0170",
@@ -883,8 +883,8 @@
     },
     {
       "id": "f0177",
-      "left": "Tickle",
-      "right": "Throbbing pain"
+      "left": "Painless",
+      "right": "Agonizing"
     },
     {
       "id": "f0178",
@@ -993,8 +993,8 @@
     },
     {
       "id": "f0199",
-      "left": "Timed it",
-      "right": "Guessed the time"
+      "left": "Decisive",
+      "right": "Indecisive"
     },
     {
       "id": "f0200",
@@ -1028,8 +1028,8 @@
     },
     {
       "id": "f0206",
-      "left": "Humming",
-      "right": "Full performance"
+      "left": "Graceful",
+      "right": "Awkward"
     },
     {
       "id": "f0207",
@@ -1143,8 +1143,8 @@
     },
     {
       "id": "f0229",
-      "left": "Floats",
-      "right": "Sinks"
+      "left": "Dense",
+      "right": "Airy"
     },
     {
       "id": "f0230",
@@ -1168,8 +1168,8 @@
     },
     {
       "id": "f0234",
-      "left": "Boomy bass",
-      "right": "Tinny speaker"
+      "left": "Inventive",
+      "right": "Unoriginal"
     },
     {
       "id": "f0235",
@@ -1193,8 +1193,8 @@
     },
     {
       "id": "f0239",
-      "left": "Menu price",
-      "right": "Surprise fees"
+      "left": "Reliable",
+      "right": "Unreliable"
     },
     {
       "id": "f0240",
@@ -1208,18 +1208,18 @@
     },
     {
       "id": "f0242",
-      "left": "Under warranty",
-      "right": "Sold as is"
+      "left": "Forgiving",
+      "right": "Strict"
     },
     {
       "id": "f0243",
-      "left": "On a shelf",
-      "right": "Packed away"
+      "left": "Relaxing",
+      "right": "Stressful"
     },
     {
       "id": "f0244",
-      "left": "Potluck",
-      "right": "Catered"
+      "left": "Comforting",
+      "right": "Unsettling"
     },
     {
       "id": "f0245",
@@ -1243,18 +1243,18 @@
     },
     {
       "id": "f0249",
-      "left": "Soft crumb",
-      "right": "Thick crust"
+      "left": "Wrinkled",
+      "right": "Pressed"
     },
     {
       "id": "f0250",
-      "left": "Smoky",
-      "right": "Clean taste"
+      "left": "Fragrant",
+      "right": "Foul"
     },
     {
       "id": "f0251",
-      "left": "Silent cloth",
-      "right": "Rustling cloth"
+      "left": "Tarnished",
+      "right": "Polished"
     },
     {
       "id": "f0252",
@@ -1268,8 +1268,8 @@
     },
     {
       "id": "f0254",
-      "left": "Molten",
-      "right": "Brittle"
+      "left": "Frozen",
+      "right": "Melted"
     },
     {
       "id": "f0255",
@@ -1288,8 +1288,8 @@
     },
     {
       "id": "f0258",
-      "left": "Mesh shirt",
-      "right": "Rubber raincoat"
+      "left": "Refreshing",
+      "right": "Exhausting"
     },
     {
       "id": "f0259",
@@ -1318,8 +1318,8 @@
     },
     {
       "id": "f0264",
-      "left": "Borrowed copy",
-      "right": "Your copy"
+      "left": "Hollow",
+      "right": "Solid"
     }
   ]
 }

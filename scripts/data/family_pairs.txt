@@ -112,7 +112,7 @@ Underdog | Favorite
 On purpose | By accident
 Rough draft | Final draft
 Day | Night
-Personal tip | Paid ad
+Harmless | Harmful
 Peak season | Off season
 Pristine | Battered
 Crunchy | Soggy
@@ -121,22 +121,22 @@ Handmade | Factory made
 No tip | Lavish tip
 Spacious seat | Cramped seat
 Traditional | Modern
-Timeless | Flashy
+Tangled | Untangled
 Matte finish | High gloss
 Idle curiosity | Burning question
 Stuck | Sorted
 Faint scent | Strong smell
 Past | Future
-Block party | Worldwide broadcast
+Local | Global
 Muted colors | Vivid colors
 Matched set | Mismatched
 High marks | Poor marks
 Holds their tongue | Voices it
-Pictured it | Lived it
+Cautious | Reckless
 Hovering | Hands-off
 Faint pulse | Pounding pulse
 Encouraged | Forbidden
-Traced line | Freehand line
+Meticulous | Careless
 Literal reading | Wild reading
 Proven | Rumored
 Hoped for | Dreaded
@@ -153,9 +153,9 @@ Welcomed | Shut out
 Tiny scratch | Deep wound
 Settled | Restless
 Gentle slope | Steep hill
-Peeled it | Ate the peel
+Wasteful | Resourceful
 Headwind | Tailwind
-Stickered | Unmarked
+Stealthy | Conspicuous
 Ordinary | Special
 Normal | Weird
 Sincere | Sarcastic
@@ -166,7 +166,7 @@ Remember | Forget
 Agree | Disagree
 Still backing it | Walked away
 Peace | War
-Cool breeze | Stuffy room
+Soothing | Irritating
 Unread book | Dog-eared favorite
 Low tide | High tide
 Narrow lead | Comfortable lead
@@ -174,7 +174,7 @@ Ample time | No time remaining
 Routine meal | Different every day
 Steady note | Wavering note
 Eager | Reluctant
-Tickle | Throbbing pain
+Painless | Agonizing
 Lively | Worn out
 Briny | Sugary
 Straight | Curved
@@ -196,14 +196,14 @@ Still water | Choppy water
 Loyal | Fickle
 Hears new ideas | Won't budge
 Practical | Dreamy
-Timed it | Guessed the time
+Decisive | Indecisive
 Specific | Vague
 Direct | Roundabout
 Loose spacing | Tight spacing
 Warm cast | Cool cast
 In focus | Blurry
 Tight frame | Wide view
-Humming | Full performance
+Graceful | Awkward
 One guitar | Full orchestra
 Seedling | Mature plant
 Creamy cheese | Crumbly cheese
@@ -226,39 +226,39 @@ Stage fright | At home onstage
 One take | Dozens of takes
 Sing-along | Band only
 Abstract painting | Photorealistic
-Floats | Sinks
+Dense | Airy
 Bare walls | Gallery walls
 Hung level | Hung crooked
 Stable | Wobbly
 Mattress | Bare concrete
-Boomy bass | Tinny speaker
+Inventive | Unoriginal
 Surround sound | One speaker
 Widely shared | Yours alone
 Neighborhood spot | Tourist trap
 Walkable | Drive only
-Menu price | Surprise fees
+Reliable | Unreliable
 Nonstop | Three stops
 Repairable | Disposable
-Under warranty | Sold as is
-On a shelf | Packed away
-Potluck | Catered
+Forgiving | Strict
+Relaxing | Stressful
+Comforting | Unsettling
 Pale toast | Burnt toast
 Fizzy | Flat
 Silky sauce | Chunky sauce
 Parched | Quenched
-Soft crumb | Thick crust
-Smoky | Clean taste
-Silent cloth | Rustling cloth
+Wrinkled | Pressed
+Fragrant | Foul
+Tarnished | Polished
 Greasy | Dry-cooked
 Whole spice | Ground spice
-Molten | Brittle
+Frozen | Melted
 Bare table | Fully set
 Expressive | Poker face
 Takes it hard | Shrugs it off
-Mesh shirt | Rubber raincoat
+Refreshing | Exhausting
 Waterproof | Soaks through
 Hand-cranked | Fully automatic
 Lullaby | Marching band
 Dry humor | Slapstick
 Velcro pet | Independent pet
-Borrowed copy | Your copy
+Hollow | Solid

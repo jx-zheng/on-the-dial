@@ -33,7 +33,7 @@ Overpacked | Packed light
 Cramped row | Room to stretch
 Reclined immediately | Asked first
 Hogged the armrest | Shared the armrest
-Spoiled the ending | Kept the secret
+Blabbed it | Sealed lips
 Talked over it | Stayed quiet
 Marathon viewing | Stopped early
 Last word | Let it drop
@@ -42,14 +42,14 @@ Midnight email | Signed off
 Stacked meetings | Real break
 Overthought | Sent it
 Emoji sorry | Spoken apology
-Fine by text | Actually upset
+Passive-aggressive | Confrontational
 Scrolled all day | Stepped away
-Sloppy post | Proofed post
+People pleaser | Boundary setter
 Buzzing alerts | Silenced
-Missed the call | Answered live
+Breadcrumbing | Love bombing
 Muted chat | Lively chat
 Sticker reply | Written reply
-Forgotten birthday | Remembered
+Flaky | Ride or die
 Office voice | Normal voice
 Personal brand | Actual person
 Fuzzy followup | Clear next step
@@ -58,12 +58,12 @@ Guilty day off | Resting day off
 Pushed through it | Took the day
 Obligatory drinks | Wanted drinks
 Single drink | Far too many
-Texted home | Forgot to text
-Spilled it all | Brief version
+Played it cool | Double texted
+TMI | Surface level
 Swore it off | Same plan again
 Predawn alarm | Reasonable hour
 Zero inbox | Overflowing inbox
-Unused planner | Used planner
+Corner lurker | Table dancer
 Guessable | Vaulted
 Peered over | Angled away
 Zoomed in | Whole scene
@@ -72,13 +72,13 @@ Photo pile | One good photo
 Long caption | No caption
 Hashtag pile | Bare post
 Heated thread | Kind thread
-Reviewed it | Sank into it
+Cheapskate | Big spender
 Monologue toast | Quick toast
 Borrowed forever | Returned it
 Sought the spotlight | Avoided the lens
-Stole the idea | Named them
+Gatekept it | Spread the word
 Overpromised | Delivered
-Unanswered text | Second text
+Days to reply | Instant reply
 Rambling voice note | Two words
 Drafted for hours | Hit send
 Wishful | Realistic
@@ -98,11 +98,11 @@ Skimmed it | Reread it
 Simple to reach | Hard to reach
 Glowing screen | Tucked away
 Starred mail | Buried mail
-Saved the number | Deleted the number
+Blocked them | Pinned chat
 Restricted them | Inner circle
 Tight circle | Anyone can join
 Dimmed them | Cut them off
-Permanent post | Vanishes tonight
+Lurker | Main character
 Third retake | First shot
 Flattering light | Harsh light
 Ready early | Rushed the prep
@@ -112,7 +112,7 @@ Studied the menu | Ordered at once
 Mild opinion | Sharp opinion
 Unhinged | Composed
 Chaotic night | Orderly night
-Bad news scroll | Read a book
+Doomscrolling | Touching grass
 Small flex | Wildly extra
 Tall tale | Exact account
 Clearly bothered | Unbothered
