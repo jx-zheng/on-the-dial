@@ -148,6 +148,10 @@ final class GameModel: ObservableObject {
         save()
     }
 
+    func playMenuTick() {
+        sound.play("tick")
+    }
+
     func startGame() {
         mutate {
             try $0.rename(.amber, to: nameAmber)
@@ -156,6 +160,8 @@ final class GameModel: ObservableObject {
         }
         if phase == .setup {
             status = "Give both teams a name before you start."
+        } else {
+            sound.play("chime")
         }
         save()
     }

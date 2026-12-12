@@ -38,6 +38,7 @@ struct SetupView: View {
             }
             VStack(spacing: 12) {
                 Button("New Game") {
+                    model.playMenuTick()
                     model.setupStep = .teams
                 }
                 .keyboardShortcut(.defaultAction)
@@ -46,6 +47,7 @@ struct SetupView: View {
                 .accessibilityIdentifier("welcomeNewGame")
 
                 Button("How to Play") {
+                    model.playMenuTick()
                     model.showHowTo = true
                 }
                 .buttonStyle(.plain)
@@ -97,6 +99,7 @@ struct SetupView: View {
             Spacer()
             HStack {
                 Button {
+                    model.playMenuTick()
                     model.setupStep = .welcome
                 } label: {
                     Label("Back", systemImage: "chevron.left")
@@ -108,6 +111,7 @@ struct SetupView: View {
                 Spacer()
 
                 Button("Next") {
+                    model.playMenuTick()
                     model.setupStep = .rules
                 }
                 .keyboardShortcut(.defaultAction)
@@ -137,6 +141,7 @@ struct SetupView: View {
                         .foregroundStyle(.secondary)
                     HStack(spacing: 24) {
                         Button {
+                            model.playMenuTick()
                             model.setWinTarget(max(4, target - 1))
                         } label: {
                             Image(systemName: "minus")
@@ -155,6 +160,7 @@ struct SetupView: View {
                             .accessibilityIdentifier("winTargetValue")
 
                         Button {
+                            model.playMenuTick()
                             model.setWinTarget(min(21, target + 1))
                         } label: {
                             Image(systemName: "plus")
@@ -177,7 +183,10 @@ struct SetupView: View {
                     Spacer()
                     Toggle("Spicy pack", isOn: Binding(
                         get: { model.engine.state.spicyEnabled },
-                        set: { model.setSpicy($0) }
+                        set: {
+                            model.playMenuTick()
+                            model.setSpicy($0)
+                        }
                     ))
                     .labelsHidden()
                     .toggleStyle(.switch)
@@ -198,6 +207,7 @@ struct SetupView: View {
             Spacer()
             HStack {
                 Button {
+                    model.playMenuTick()
                     model.setupStep = .teams
                 } label: {
                     Label("Back", systemImage: "chevron.left")
@@ -259,6 +269,7 @@ struct SetupView: View {
                     let isSelected = swatch == selected
                     let isOther = swatch == taken
                     Button {
+                        model.playMenuTick()
                         model.setTeamColor(team, to: swatch)
                     } label: {
                         ZStack {
@@ -297,6 +308,7 @@ struct SetupView: View {
         let color = model.teamColor(team)
         let title = team == .amber ? model.nameAmber : model.nameViolet
         return Button {
+            model.playMenuTick()
             model.chooseFirst(team)
         } label: {
             HStack(spacing: 6) {
