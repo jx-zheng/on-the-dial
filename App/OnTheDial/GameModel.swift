@@ -4,11 +4,18 @@ import Foundation
 import OnTheDialCore
 import SwiftUI
 
+enum SetupStep: Int, Equatable {
+    case welcome
+    case teams
+    case rules
+}
+
 @MainActor
 final class GameModel: ObservableObject {
     @Published var engine: GameEngine
     @Published var nameAmber: String
     @Published var nameViolet: String
+    @Published var setupStep: SetupStep = .welcome
     @Published var showHowTo = false
     @Published var showHistory = false
     @Published var status: String?
@@ -233,6 +240,7 @@ final class GameModel: ObservableObject {
         mutate { $0.newMatch(firstTeam: first, winTarget: target, names: names) }
         nameAmber = engine.state.name(.amber)
         nameViolet = engine.state.name(.violet)
+        setupStep = .teams
         save()
     }
 

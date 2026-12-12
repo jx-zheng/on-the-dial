@@ -38,8 +38,10 @@ final class GameplayUITests: XCTestCase {
 
     func testScriptedMatch() throws {
         launch()
+        tap("welcomeNewGame")
         replace("teamName.amber", "Comets")
         replace("teamName.violet", "Meteors")
+        tap("setupNext")
         let spicy = spicyControl()
         XCTAssertTrue(spicy.waitForExistence(timeout: 5), app.debugDescription)
         spicy.click()
@@ -144,7 +146,7 @@ final class GameplayUITests: XCTestCase {
         app.activate()
         mark("started")
         let trace = (try? String(contentsOfFile: "/tmp/onthedial-launch.txt", encoding: .utf8)) ?? "no-trace"
-        XCTAssertTrue(app.buttons["startGame"].waitForExistence(timeout: 20), "trace=\(trace) windows=\(app.windows.count)")
+        XCTAssertTrue(app.buttons["welcomeNewGame"].waitForExistence(timeout: 20), "trace=\(trace) windows=\(app.windows.count)")
     }
 
     private func play(kind: Aim, alreadyStarted: Bool = false) {

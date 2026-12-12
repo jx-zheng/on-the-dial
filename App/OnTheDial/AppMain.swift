@@ -333,10 +333,15 @@ struct RootView: View {
                     SetupView(model: model)
                 } else {
                     PlayView(model: model, dial: model.dial)
+                    FooterBar(model: model)
                 }
-                FooterBar(model: model)
             }
             .padding(22)
+            #if DEBUG || DEMO
+            if Runtime.config.uitest {
+                UITestCaptureStrip()
+            }
+            #endif
             if let winner = model.engine.state.winner {
                 WinOverlay(
                     name: model.engine.state.name(winner),

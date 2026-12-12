@@ -7,63 +7,223 @@ struct SetupView: View {
     @FocusState private var focusedTeam: TeamID?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            VStack(alignment: .leading, spacing: 6) {
+        Group {
+            switch model.setupStep {
+            case .welcome:
+                welcomeView
+            case .teams:
+                teamsView
+            case .rules:
+                rulesView
+            }
+        }
+        #if DEBUG || DEMO
+        .onChange(of: model.focusAmberField) { _, focused in
+            focusedTeam = focused ? .amber : nil
+        }
+        #endif
+    }
+
+    private var welcomeView: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            DialMark()
+                .frame(width: 112, height: 64)
+            VStack(spacing: 8) {
                 Text("On the Dial")
-                    .font(.system(size: 44, weight: .semibold, design: .rounded))
-                Text("A pass-and-play spectrum game for one Mac. Two teams, one needle, no network.")
+                    .font(.system(size: 42, weight: .semibold, design: .rounded))
+                Text("Two teams, one needle.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
             }
-            HStack(alignment: .top, spacing: 16) {
-                teamEditor(.amber, name: $model.nameAmber)
-                teamEditor(.violet, name: $model.nameViolet)
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Who goes first")
-                    .font(.system(.headline, design: .rounded))
-                HStack {
-                    firstButton(.amber)
-                    firstButton(.violet)
+            VStack(spacing: 12) {
+                Button("New Game") {
+                    model.setupStep = .teams
                 }
-                Text(bonusLine)
-                    .foregroundStyle(.secondary)
+                .keyboardShortcut(.defaultAction)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .accessibilityIdentifier("welcomeNewGame")
+
+                Button("How to Play") {
+                    model.showHowTo = true
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("howToButton")
             }
+            .padding(.top, 8)
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var teamsView: some View {
+        VStack(spacing: 0) {
+            Spacer()
+            VStack(spacing: 28) {
+                VStack(spacing: 6) {
+                    Text("Step 1 of 2")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("Who is playing")
+                        .font(.system(size: 32, weight: .semibold, design: .rounded))
+                }
+                HStack(alignment: .top, spacing: 36) {
+                    teamEditor(.amber, name: $model.nameAmber)
+                    teamEditor(.violet, name: $model.nameViolet)
+                }
+                .frame(maxWidth: 680)
+                VStack(spacing: 10) {
+                    Text("Goes first")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    HStack(spacing: 4) {
+                        firstButton(.amber)
+                        firstButton(.violet)
+                    }
+                    .padding(4)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    Text(bonusLine)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                if let status = model.status {
+                    Text(status)
+                        .font(.callout)
+                        .foregroundStyle(.red)
+                }
+            }
+            Spacer()
             HStack {
-                Stepper(value: Binding(
-                    get: { model.engine.state.winTarget },
-                    set: { model.setWinTarget($0) }
-                ), in: 4...21) {
-                    Text("First to \(model.engine.state.winTarget)")
-                        .accessibilityIdentifier("winTargetValue")
+                Button {
+                    model.setupStep = .welcome
+                } label: {
+                    Label("Back", systemImage: "chevron.left")
                 }
-                .accessibilityIdentifier("winTargetStepper")
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("setupBack")
+
                 Spacer()
-                Toggle("Spicy pack", isOn: Binding(
-                    get: { model.engine.state.spicyEnabled },
-                    set: { model.setSpicy($0) }
-                ))
-                .toggleStyle(.switch)
-                .accessibilityIdentifier("spicyToggle")
-                .accessibilityLabel("Spicy pack")
+
+                Button("Next") {
+                    model.setupStep = .rules
+                }
+                .keyboardShortcut(.defaultAction)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .accessibilityIdentifier("setupNext")
             }
-            if let status = model.status {
-                Text(status).foregroundStyle(.red)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var rulesView: some View {
+        let target = model.engine.state.winTarget
+        return VStack(spacing: 0) {
+            Spacer()
+            VStack(spacing: 34) {
+                VStack(spacing: 6) {
+                    Text("Step 2 of 2")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("Match rules")
+                        .font(.system(size: 32, weight: .semibold, design: .rounded))
+                }
+                VStack(spacing: 10) {
+                    Text("First to")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    HStack(spacing: 24) {
+                        Button {
+                            model.setWinTarget(max(4, target - 1))
+                        } label: {
+                            Image(systemName: "minus")
+                                .font(.system(size: 16, weight: .semibold))
+                                .frame(width: 34, height: 34)
+                                .background(.regularMaterial, in: Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(target <= 4)
+                        .accessibilityLabel("Decrease winning score")
+                        .accessibilityIdentifier("winTargetDecrease")
+
+                        Text("\(target)")
+                            .font(.system(size: 56, weight: .bold, design: .rounded).monospacedDigit())
+                            .frame(minWidth: 74)
+                            .accessibilityIdentifier("winTargetValue")
+
+                        Button {
+                            model.setWinTarget(min(21, target + 1))
+                        } label: {
+                            Image(systemName: "plus")
+                                .font(.system(size: 16, weight: .semibold))
+                                .frame(width: 34, height: 34)
+                                .background(.regularMaterial, in: Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(target >= 21)
+                        .accessibilityLabel("Increase winning score")
+                        .accessibilityIdentifier("winTargetIncrease")
+                    }
+                    Text("Choose from 4 to 21 points.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                HStack {
+                    Text("Spicy pack")
+                        .font(.system(.headline, design: .rounded))
+                    Spacer()
+                    Toggle("Spicy pack", isOn: Binding(
+                        get: { model.engine.state.spicyEnabled },
+                        set: { model.setSpicy($0) }
+                    ))
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .accessibilityIdentifier("spicyToggle")
+                    .accessibilityLabel("Spicy pack")
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 14)
+                .frame(maxWidth: 460)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                if let status = model.status {
+                    Text(status)
+                        .font(.callout)
+                        .foregroundStyle(.red)
+                }
             }
-            Button("Start the match") { model.startGame() }
+            Spacer()
+            HStack {
+                Button {
+                    model.setupStep = .teams
+                } label: {
+                    Label("Back", systemImage: "chevron.left")
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("setupBack")
+
+                Spacer()
+
+                Text("Pass the Mac to the clue giver when the match begins.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                Spacer()
+
+                Button("Start the match") {
+                    model.startGame()
+                }
                 .keyboardShortcut(.defaultAction)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .accessibilityIdentifier("startGame")
-            Text("Pass the Mac to the clue giver when the match begins. Everyone else will be asked to look away.")
-            #if DEBUG || DEMO
-            .onChange(of: model.focusAmberField) { _, focused in
-                focusedTeam = focused ? .amber : nil
             }
-            #endif
-                .font(.callout)
-                .foregroundStyle(.secondary)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var bonusLine: String {
@@ -76,22 +236,24 @@ struct SetupView: View {
         let color = model.teamColor(team)
         let selected = model.engine.state.color(team)
         let taken = model.engine.state.color(team.other)
-        return VStack(alignment: .leading, spacing: 8) {
-            Text(team == .amber ? "Team one" : "Team two")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                Circle()
+                    .fill(color)
+                    .frame(width: 8, height: 8)
+                Text(team == .amber ? "Team one" : "Team two")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             TextField("Team name", text: name)
                 .textFieldStyle(.plain)
-                .font(.system(size: 22, weight: .semibold, design: .rounded))
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
-                .frame(maxWidth: .infinity, minHeight: 48, alignment: .center)
-                .background(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(Color(nsColor: .separatorColor), lineWidth: 1)
-                )
+                .font(.system(size: 26, weight: .semibold, design: .rounded))
+                .padding(.vertical, 6)
                 .focused($focusedTeam, equals: team)
                 .accessibilityIdentifier("teamName.\(team.rawValue)")
+            Rectangle()
+                .fill(color.opacity(focusedTeam == team ? 1.0 : 0.72))
+                .frame(height: 2)
             HStack(spacing: 8) {
                 ForEach(TeamColor.allCases, id: \.self) { swatch in
                     let isSelected = swatch == selected
@@ -102,21 +264,21 @@ struct SetupView: View {
                         ZStack {
                             Circle()
                                 .fill(Theme.color(swatch))
-                                .frame(width: 20, height: 20)
+                                .frame(width: 18, height: 18)
                             if isSelected {
                                 Circle()
                                     .strokeBorder(Color.white, lineWidth: 2)
-                                    .frame(width: 18, height: 18)
+                                    .frame(width: 16, height: 16)
                                 Circle()
                                     .strokeBorder(Theme.color(swatch), lineWidth: 1.5)
-                                    .frame(width: 24, height: 24)
+                                    .frame(width: 22, height: 22)
                             } else if isOther {
                                 Circle()
                                     .fill(Color.primary.opacity(0.35))
-                                    .frame(width: 5, height: 5)
+                                    .frame(width: 4, height: 4)
                             }
                         }
-                        .frame(width: 24, height: 24)
+                        .frame(width: 22, height: 22)
                         .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
@@ -125,28 +287,84 @@ struct SetupView: View {
                     .accessibilityIdentifier("teamColor.\(team.rawValue).\(swatch.rawValue)")
                 }
             }
-            Text("\(model.engine.score(team))")
-                .font(.system(size: 28, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(color)
-                .accessibilityIdentifier("score.\(team.rawValue)")
+            .padding(.top, 2)
         }
-        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(model.engine.state.firstTeam == team ? color : Color.clear, lineWidth: 3)
-        )
     }
 
     private func firstButton(_ team: TeamID) -> some View {
+        let selected = model.engine.state.firstTeam == team
+        let color = model.teamColor(team)
         let title = team == .amber ? model.nameAmber : model.nameViolet
-        return Button(title.isEmpty ? "Team" : title) {
+        return Button {
             model.chooseFirst(team)
+        } label: {
+            HStack(spacing: 6) {
+                if selected {
+                    Circle()
+                        .fill(color)
+                        .frame(width: 7, height: 7)
+                }
+                Text(title.isEmpty ? "Team" : title)
+                    .font(.system(.subheadline, design: .rounded).weight(selected ? .semibold : .regular))
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(selected ? Color.primary.opacity(0.10) : Color.clear)
+            )
+            .contentShape(Rectangle())
         }
-        .buttonStyle(.bordered)
-        .tint(model.engine.state.firstTeam == team ? model.teamColor(team) : nil)
+        .buttonStyle(.plain)
         .accessibilityIdentifier("firstTeam.\(team.rawValue)")
+    }
+}
+
+private struct DialMark: View {
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        Canvas { context, size in
+            let w = size.width
+            let h = size.height
+            let pivot = CGPoint(x: w / 2, y: h * 0.92)
+            let radius = min(w * 0.45, h * 0.84)
+
+            var face = Path()
+            face.addArc(center: pivot, radius: radius, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+            face.closeSubpath()
+            let faceColor = scheme == .dark ? Color.white.opacity(0.08) : Color.black.opacity(0.06)
+            context.fill(face, with: .color(faceColor))
+            context.stroke(face, with: .color(Color.primary.opacity(0.14)), lineWidth: 1)
+
+            // Tiny target band hint
+            var target = Path()
+            target.addArc(center: pivot, radius: radius * 0.86, startAngle: .degrees(-125), endAngle: .degrees(-102), clockwise: false)
+            context.stroke(target, with: .color(Theme.band(3)), style: StrokeStyle(lineWidth: 5, lineCap: .butt))
+
+            // Subtle ticks
+            var ticks = Path()
+            for deg in stride(from: -165.0, through: -15.0, by: 25.0) {
+                let rad = deg * .pi / 180
+                let p0 = CGPoint(x: pivot.x + cos(rad) * radius * 0.78, y: pivot.y + sin(rad) * radius * 0.78)
+                let p1 = CGPoint(x: pivot.x + cos(rad) * radius * 0.92, y: pivot.y + sin(rad) * radius * 0.92)
+                ticks.move(to: p0)
+                ticks.addLine(to: p1)
+            }
+            context.stroke(ticks, with: .color(Color.primary.opacity(0.28)), lineWidth: 1)
+
+            // Red needle
+            let angle = -114.0 * .pi / 180
+            let tip = CGPoint(x: pivot.x + cos(angle) * radius * 0.82, y: pivot.y + sin(angle) * radius * 0.82)
+            var needle = Path()
+            needle.move(to: pivot)
+            needle.addLine(to: tip)
+            context.stroke(needle, with: .color(Theme.needle), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+            let cap = Path(ellipseIn: CGRect(x: pivot.x - 3.5, y: pivot.y - 3.5, width: 7, height: 7))
+            context.fill(cap, with: .color(Theme.needle))
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -489,30 +707,34 @@ struct WinOverlay: View {
     }
 }
 
-struct FooterBar: View {
-    @ObservedObject var model: GameModel
-
-    #if DEBUG || DEMO
+#if DEBUG || DEMO
+struct UITestCaptureStrip: View {
     private var shotPrefix: String { Runtime.config.appearance == "dark" ? "dark" : "light" }
 
     private let shotNames = [
         "setup", "setup-focused", "look-away", "psychic-reveal", "team-guessing", "opponent-call",
         "reveal-score", "history", "how-to", "catch-up", "win"
     ]
-    #endif
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(shotNames, id: \.self) { name in
+                Button(name) { WindowShot.save("\(self.shotPrefix)-\(name)") }
+                    .accessibilityIdentifier("capture-\(name)")
+                    .opacity(0.02)
+                    .frame(width: 8, height: 8)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+    }
+}
+#endif
+
+struct FooterBar: View {
+    @ObservedObject var model: GameModel
 
     var body: some View {
         HStack(spacing: 12) {
-            #if DEBUG || DEMO
-            if Runtime.config.uitest {
-                ForEach(shotNames, id: \.self) { name in
-                    Button(name) { WindowShot.save("\(self.shotPrefix)-\(name)") }
-                        .accessibilityIdentifier("capture-\(name)")
-                        .opacity(0.02)
-                        .frame(width: 8, height: 8)
-                }
-            }
-            #endif
             Button("How to Play") { model.showHowTo = true }
                 .accessibilityIdentifier("howToButton")
             Button("History") { model.showHistory = true }

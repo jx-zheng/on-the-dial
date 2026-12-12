@@ -37,6 +37,9 @@ final class DemoDriver {
         log("started")
         VideoMark.write("started")
 
+        await dwell(0.6)
+        model.setupStep = .teams
+        await dwell(0.4)
         await type(into: \.nameAmber, "Comets")
         await dwell(0.45)
         await type(into: \.nameViolet, "Meteors")
@@ -44,7 +47,9 @@ final class DemoDriver {
         await dwell(0.5)
         shot("setup-focused")
         model.focusAmberField = false
-        await dwell(3.7)
+        await dwell(1.2)
+        model.setupStep = .rules
+        await dwell(2.5)
         shot("setup")
         await dwell(1.2)
 
