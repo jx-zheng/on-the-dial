@@ -1,0 +1,142 @@
+name: macOS
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/macos.yml"
+      - "Package.swift"
+      - "project.yml"
+      - "Sources/**"
+      - "Tests/**"
+      - "App/**"
+      - "UITests/**"
+      - "scripts/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/macos.yml"
+      - "Package.swift"
+      - "project.yml"
+      - "Sources/**"
+      - "Tests/**"
+      - "App/**"
+      - "UITests/**"
+      - "scripts/**"
+
+concurrency:
+  group: macos-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          brew install xcodegen
+          brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+          chmod +x scripts/*.sh
+
+      - name: Core tests
+        run: |
+          swift test
+
+      - name: Release app
+        run: |
+          scripts/build-release.sh "$RUNNER_TEMP/OnTheDialRelease"
+
+      - name: Release self-test
+        run: |
+          BIN="$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app/Contents/MacOS/OnTheDial"
+          "$BIN" --selftest
+          /usr/bin/strings "$BIN" > "$RUNNER_TEMP/release-strings.txt"
+          if grep -F -e '--demo' -e '--uitest' -e 'nudgeLeft' -e 'ONTDEMO_BUILD' -e 'CGWindowListCreateImage' -e 'optionOnScreenOnly' "$RUNNER_TEMP/release-strings.txt"; then
+            echo "Release binary still contains demo, uitest, or screen-capture controls" >&2
+            exit 1
+          fi
+          if nm -u "$BIN" | grep -F 'CGWindowListCreateImage'; then
+            echo "Release binary still links screen capture" >&2
+            exit 1
+          fi
+          echo "Release string check: no demo, uitest, or screen-capture markers"
+          scripts/check-icns.sh "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app"
+
+      - name: Release window check
+        run: |
+          scripts/ci-launch-check.sh "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app"
+
+      - name: Light screenshots
+        run: |
+          scripts/ci-screenshots.sh
+
+      - name: Gameplay video
+        run: |
+          scripts/ci-demo-video.sh
+
+      - name: Idle performance
+        run: |
+          scripts/ci-perf.sh "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app"
+
+      - name: Zip app
+        if: always()
+        run: |
+          mkdir -p artifacts
+          if [[ -d "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app" ]]; then
+            ditto -c -k --keepParent "$RUNNER_TEMP/OnTheDialRelease/OnTheDial.app" artifacts/OnTheDial.app.zip
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-check
+          path: artifacts/launch/
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: artifacts/screenshots
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readme-screenshots
+          path: artifacts/readme-screenshots
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gameplay-video
+          path: artifacts/video/
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf
+          path: artifacts/perf/perf.txt
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: OnTheDial-app
+          path: artifacts/OnTheDial.app.zip
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            artifacts/light.xcresult
+            artifacts/gameplay.xcresult
+          if-no-files-found: warn

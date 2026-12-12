@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1120" viewBox="0 0 1760 1120">
+      <rect width="100%" height="100%" fill="#E6E2DC"/>
+      <image href="concept-d-glyph-dial-1024.png" x="36" y="48" width="1024" height="1024"/>
+      <rect x="1100" y="48" width="620" height="280" rx="22" fill="url(#light)"/>
+      <rect x="1240" y="90" width="340" height="168" rx="32" fill="rgba(255,255,255,0.8)"/>
+      <image href="concept-d-glyph-dial-128.png" x="1346" y="110" width="128" height="128"/>
+      <text x="1410" y="300" text-anchor="middle" font-family="Helvetica, sans-serif" font-size="18" fill="#1C1A17">128 on a light Dock</text>
+      <rect x="1100" y="348" width="620" height="280" rx="22" fill="url(#dark)"/>
+      <rect x="1240" y="390" width="340" height="168" rx="32" fill="rgba(18,18,20,0.72)"/>
+      <image href="concept-d-glyph-dial-128.png" x="1346" y="410" width="128" height="128"/>
+      <text x="1410" y="600" text-anchor="middle" font-family="Helvetica, sans-serif" font-size="18" fill="#F4F4F6">128 on a dark Dock</text>
+      <rect x="1100" y="648" width="620" height="180" rx="16" fill="#F4F4F6"/>
+      <image href="concept-d-glyph-dial-32.png" x="1180" y="700" width="32" height="32"/>
+      <text x="1228" y="722" font-family="Helvetica, sans-serif" font-size="16" fill="#1C1A17">32 light</text>
+      <image href="concept-d-glyph-dial-16.png" x="1460" y="708" width="16" height="16"/>
+      <text x="1490" y="722" font-family="Helvetica, sans-serif" font-size="16" fill="#1C1A17">16 light</text>
+      <rect x="1100" y="848" width="620" height="180" rx="16" fill="#1C1C1E"/>
+      <image href="concept-d-glyph-dial-32.png" x="1180" y="900" width="32" height="32"/>
+      <text x="1228" y="922" font-family="Helvetica, sans-serif" font-size="16" fill="#F4F4F6">32 dark</text>
+      <image href="concept-d-glyph-dial-16.png" x="1460" y="908" width="16" height="16"/>
+      <text x="1490" y="922" font-family="Helvetica, sans-serif" font-size="16" fill="#F4F4F6">16 dark</text>
+      <defs>
+        <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#D5E3F0"/><stop offset="1" stop-color="#F3E4D0"/>
+        </linearGradient>
+        <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1B2838"/><stop offset="1" stop-color="#3A2A32"/>
+        </linearGradient>
+      </defs>
+    </svg>

@@ -1,0 +1,2225 @@
+# places, weather, sounds, rooms
+Library hush | Stadium roar
+Chapel quiet | Market bustle
+Attic dust | Kitchen bustle
+Porch swing | Highway rush
+Meadow noon | City midnight
+Harbor fog | Desert noon
+Cabin night | Hotel lobby
+Trailhead dawn | Airport dawn
+Creek ripple | Waterfall roar
+Pond still | Ocean swell
+Hill path | Mountain pass
+Valley floor | Ridge line
+Orchard row | Alley neon
+Village green | Downtown crossing
+Suburb dusk | Downtown noon
+Farm gate | Factory gate
+Schoolyard bell | Office elevator
+Playground shout | Reading room
+Museum hall | Concert hall
+Gallery hush | Theater lobby
+Bookstore nook | Arcade noise
+Cafe corner | Food court
+Diner booth | Banquet hall
+Picnic blanket | Parade route
+Camp tent | Hotel suite
+Bunk room | Private room
+Shared desk | Corner office
+Window seat | Aisle seat
+Front porch | Back alley
+Front yard | Rooftop party
+Back garden | Street fair
+Garden path | Parade street
+Park bench | Stadium seat
+Pond bench | Ferry deck
+Riverbank | Boardwalk
+Lakeshore | Skyline
+Beach morning | Beach concert
+Tide pool | Wave break
+Dune walk | Cliff path
+Forest floor | Canopy walk
+Pine shade | Palm noon
+Mossy log | Sunlit rock
+Fern gully | Cactus flat
+Wildflower patch | Gravel lot
+Meadow breeze | City wind
+Hill breeze | Tunnel wind
+Spring rain | Summer storm
+Autumn drizzle | Winter sleet
+Morning frost | Afternoon thaw
+Dawn mist | Noon glare
+Twilight glow | Midnight dark
+Starry night | Cloudy night
+Clear sky | Storm sky
+Blue hour | Golden hour
+Sunrise walk | Sunset crowd
+Moonrise | Streetlight
+Lantern path | Floodlight field
+Candle table | Chandelier hall
+Fireplace chat | Bonfire sing
+Hearth quiet | Campfire story
+Rain on tin | Rain on glass
+Thunder far | Thunder close
+Wind chime | Wind howl
+Birdsong | Car horn
+Cricket night | Siren night
+Owl call | Dog bark
+Cat purr | Crowd cheer
+Baby laugh | Baby cry
+Whisper close | Shout across
+Humming tune | Marching band
+Solo piano | Full orchestra
+Acoustic set | Amplifier stack
+Vinyl crackle | Stadium speaker
+Clock tick | Alarm blare
+Kettle whistle | Factory whistle
+Page turn | Door slam
+Floorboard creak | Dance floor
+Pencil scratch | Drum solo
+Raindrop | Downpour
+Drizzle coat | Raincoat day
+Puddle hop | Flood watch
+Snow flurry | Blizzard day
+Snowflake | Snowball fight
+Icicle drip | Ice storm
+Fog bank | Clear horizon
+Haze morning | Sharp noon
+Humid noon | Dry noon
+Muggy porch | Breezy porch
+Still pond | Choppy bay
+Glass lake | Whitecap sea
+Calm harbor | Rough channel
+Gentle swell | Breaking surf
+Low tide | High tide
+Ebb quiet | Flood tide
+Brook murmur | Rapids roar
+Waterfall mist | Waterfall thunder
+Hot spring | Cold plunge
+Sauna bench | Ice bath
+Shade tree | Sun deck
+Umbrella walk | Sunglasses noon
+Wool coat | Linen shirt
+Knit scarf | Sun hat
+Rain boots | Sandals
+Snow boots | Bare feet
+Mittens | Fingerless gloves
+Parka hood | Straw hat
+Flannel shirt | Silk blouse
+Denim jacket | Tuxedo jacket
+Sneakers | Dress shoes
+Slippers | Hiking boots
+Pajamas | Work uniform
+Sunday sweater | Friday jacket
+Cozy socks | Dress socks
+Apron morning | Necktie morning
+Tool belt | Name badge
+Hard hat | Sun visor
+Life vest | Seatbelt
+Bicycle bell | Train horn
+Scooter path | Freeway lane
+Bus stop | Taxi stand
+Subway car | Country road
+Tram bell | Ferry horn
+Crosswalk | Deer crossing
+Sidewalk cafe | Highway diner
+Corner store | Superstore
+Newsstand | Billboard row
+Book stall | Electronics aisle
+Flower stall | Hardware aisle
+Farmers market | Outlet mall
+Thrift rack | Boutique rack
+Library card | Concert ticket
+Museum ticket | Festival wristband
+Matinee seat | Opening night
+Rehearsal room | Opening curtain
+Dress rehearsal | Encore bow
+Intermission | Final bow
+Quiet lobby | Standing ovation
+Balcony seat | Front row
+Back row | Spotlight
+Understudy | Headliner
+Local band | Touring band
+Open mic | Sold out
+Street musician | Symphony hall
+Choir loft | Mosh pit
+Hymn book | Set list
+Sketchbook | Billboard chart
+Poetry reading | Pep rally
+Book club | Watch party
+Journal page | Group chat
+Diary lock | Bulletin board
+Postcard | Group email
+Handwritten note | Mass text
+Thank you card | Form letter
+Love letter | Memo
+Recipe card | Spreadsheet
+Shopping list | Battle plan
+Grocery run | Catered lunch
+Brown bag lunch | Banquet lunch
+Desk lunch | Long lunch
+Coffee cart | Coffee date
+Water cooler | Conference table
+Cubicle | Boardroom
+Standing desk | Nap couch
+Inbox morning | Inbox zero
+Deadline eve | Deadline met
+Rough draft | Final draft
+Red pen | Gold star
+Pop quiz | Open book
+Homework pile | Finished homework
+Study carrel | Study group
+Lecture hall | Seminar table
+Lab report | Lab party
+Recess bell | Dismissal bell
+First day | Last day
+Report card | Summer break
+Field trip | Snow day
+Permission slip | Free period
+Locker slam | Library pass
+Cafeteria tray | Packed lunch
+School bus | Carpool lane
+Crosswalk guard | Open road
+Neighborhood block | Downtown block
+Cul de sac | Main street
+Porch light | Neon sign
+Welcome mat | Velvet rope
+Doorbell | Buzzer
+Knock soft | Knock loud
+Spare key | Keycard
+Screen door | Revolving door
+White picket | Iron gate
+Garden gnome | Marble lion
+Bird feeder | Security camera
+Mailbox flag | Loading dock
+Driveway | Parking garage
+Garage sale | Auction house
+Tool shed | Server room
+Potting bench | Lab bench
+Sewing nook | Design studio
+Reading chair | Director chair
+Rocking chair | Stadium chair
+Hammock | Treadmill
+Window box | Skyscraper
+Flower bed | Concrete plaza
+Vegetable row | Food court
+Compost bin | Trash chute
+Recycling bin | Dumpster
+Clothesline | Dry cleaner
+Hand wash | Dishwasher
+Cast iron | Microwave
+Whisk bowl | Food processor
+Cutting board | Prep line
+Wooden spoon | Ticket printer
+Recipe book | Order screen
+Family table | Banquet table
+Kids table | Head table
+Birthday hat | Black tie
+Party horn | String quartet
+Balloon bunch | Floral arch
+Confetti | Place card
+Gift bow | Gift none
+Wrapped present | IOU note
+Homemade card | Store card
+Cake candle | Sparkler
+Wish quiet | Wish shouted
+Song shy | Song roaring
+Toast short | Toast long
+Clink glass | Speech mic
+Dance shy | Dance floor
+Slow dance | Line dance
+First dance | Last call
+Coat check | Walk home
+Night bus | Night walk
+Street quiet | Street alive
+Lamp post | Marquee
+Neon open | Lights out
+Closed sign | Grand opening
+Grand opening | Quiet Tuesday
+Weekday errand | Saturday plan
+Sunday reset | Monday rush
+Payday | Bill day
+Piggy bank | Splurge
+Coupon clip | Full price
+Thrift find | Designer tag
+Handmade gift | Gift card
+Fix it | Replace it
+Mend sock | New pair
+Hand me down | Brand new
+Heirloom quilt | Store blanket
+Chipped mug | Matching set
+Mismatched plate | China cabinet
+Everyday glass | Crystal glass
+Plastic cup | Wine glass
+Paper plate | China plate
+Napkin paper | Napkin cloth
+Takeout fork | Silver fork
+Kitchen timer | Grandfather clock
+Egg timer | Hourglass
+Sundial | Smart watch
+Wristwatch | Phone clock
+Alarm clock | Rooster
+Snooze button | Up early
+Night owl | Early bird
+Midnight oil | Morning light
+Insomnia | Deep sleep
+Power nap | All nighter
+Rest day | Double shift
+Sick day | Work marathon
+Vacation day | Overtime
+Long weekend | Short week
+Holiday monday | Working saturday
+Summer friday | Winter monday
+Beach book | Briefcase
+Novel afternoon | Spreadsheet afternoon
+Crossword | Deadline
+Puzzle night | Payroll night
+Board game | Budget meeting
+Card game | Contract review
+Chess clock | Shot clock
+Checkers | Tournament
+Backyard game | League game
+Pickup game | Championship
+Practice lap | Race day
+Warmup jog | Finish line
+Stretching | Personal record
+Easy pace | Sprint
+Recovery walk | Hill repeat
+Yoga mat | Weight room
+Meditation | Pep talk
+Deep breath | Battle cry
+Calm voice | Coach shout
+Patient line | Impatient honk
+Yield sign | Green light
+Red light | Open lane
+Detour | Shortcut
+Scenic route | Fastest route
+Map fold | GPS voice
+Compass | Turn signal
+Trail marker | Exit sign
+Overlook | Rest stop
+Summit photo | Drive through
+Postcard view | Highway blur
+Ferry wait | Flight delay
+On time | Running late
+Early arrival | Missed connection
+Window view | Middle seat
+Jet bridge | Open tarmac
+Carry on | Checked bag
+Empty bin | Overstuffed bin
+Smooth landing | Bumpy landing
+Homecoming | Departure gate
+Welcome home | See you soon
+Door unlocked | Door bolted
+Lights on | Lights dim
+Table set | Table cleared
+Dishes done | Dishes waiting
+Bed made | Bed unmade
+Laundry folded | Laundry mountain
+Toys away | Toys everywhere
+Shoes lined | Shoes piled
+Coat hung | Coat dropped
+Keys bowl | Keys lost
+Mail opened | Mail pile
+Plant watered | Plant thirsty
+Pet fed | Pet waiting
+Dog walk | Dog nap
+Cat sunbeam | Cat zoomies
+Bird bath | Bird feeder
+Fish tank | Fish pond
+Hamster wheel | Open meadow
+Goldfish bowl | Ocean
+Puppy energy | Old dog nap
+Kitten pounce | Cat loaf
+Horse trot | Horse gallop
+Chicken peck | Rooster crow
+Bee busy | Bee still
+Butterfly | Moth
+Ladybug | Beetle
+Firefly | Streetlamp
+Ant line | Picnic crumb
+Squirrel cache | Bird seed
+Deer path | Hiking boot
+Rabbit freeze | Rabbit dash
+Fox dusk | Owl midnight
+Wolf howl | Cricket choir
+Bear distant | Bear close
+Whale spout | Rowboat
+Dolphin leap | Anchor
+Seal rock | Lighthouse
+Tide chart | Train timetable
+Weather vane | Clock tower
+Barometer | Calendar
+Almanac | News alert
+Forecast calm | Forecast watch
+Rainbow | Thunderhead
+Double rainbow | Hail warning
+Sunbreak | Cloudburst
+After rain | Before storm
+Wet pavement | Dry dust
+Mud puddle | Dust devil
+Dew grass | Heat shimmer
+Frost grass | Heat wave
+Ice rink | Sand court
+Ski slope | Beach volleyball
+Sled hill | Water slide
+Snowman | Sandcastle
+Ice skate | Roller skate
+Hockey puck | Beach ball
+Mitt catch | Easy toss
+Strikeout | Home run
+Bunt | Grand slam
+Free throw | Buzzer beater
+Warmup shot | Game winner
+Penalty kick | Victory lap
+Yellow card | Handshake
+Timeout | Overtime
+Halftime | Final whistle
+Season opener | Championship
+Practice squad | Starting lineup
+Bench warmer | Closer
+Rookie | Veteran
+Underdog | Favorite
+Long shot | Sure thing
+Coin flip | Safe bet
+Spare change | Nest egg
+Lemonade stand | Corner office
+Paper route | Pension
+First paycheck | Retirement party
+Allowance | Bonus
+Tip jar | Trust fund
+Piggy saved | Splurge night
+Sale rack | Full price
+Generic brand | Name brand
+Store brand | Farmers market
+Coupon day | Treat day
+Repair shop | New model
+Duct tape | Replacement
+Hand tool | Power tool
+Manual | Automatic
+Pencil | Keyboard
+Notebook | Laptop
+Chalkboard | Slideshow
+Fountain pen | Ballpoint
+Typewriter | Printer
+Stamp | Email
+Landline | Cell phone
+Rotary dial | Touch screen
+Answering machine | Voicemail
+Pager | Smartwatch
+Floppy disk | Cloud backup
+Cassette | Streaming
+Radio dial | Playlist
+Photo album | Camera roll
+Film camera | Phone camera
+Darkroom | Filter
+Negative | Screenshot
+Postcard stamp | Text message
+Atlas | Maps app
+Encyclopedia | Search bar
+Dictionary | Autocorrect
+Library book | Ebook
+Bookmark | Highlight
+Margin note | Comment thread
+Index card | Database
+Filing cabinet | Search box
+Rolodex | Contacts
+Paper calendar | Shared calendar
+Wall clock | World clock
+Abacus | Calculator
+Slide rule | Spreadsheet
+Compass rose | Navigation
+Sextant | Satellite
+Telescope | Binoculars
+Microscope | Magnifying glass
+Globe | Street map
+Planetarium | Drive in
+Observatory | Rooftop
+Constellation | City lights
+Milky way | Neon strip
+Meteor | Firework
+Comet | Spotlight
+Eclipse | Intermission
+Sunrise service | Late brunch
+Vespers | Night shift
+Curfew | All hours
+Bedtime story | Night owl
+Lullaby | Encore
+Night light | Porch light
+Dream journal | To do list
+Nightmare | Daydream
+Wish quiet | Wish loud
+Hope small | Hope bold
+Worry whisper | Worry spiral
+Relief sigh | Celebration shout
+Gratitude note | Complaint slip
+Patience | Impulse
+Second thought | First impulse
+Measured step | Leap
+Careful hand | Bold hand
+Soft no | Firm no
+Gentle yes | Eager yes
+Later on | Right now
+Almost ready | Already gone
+Nearly there | Miles away
+Close call | Wide margin
+Narrow win | Landslide
+Photo finish | Foregone
+Upset | Expected
+Surprise party | Scheduled meeting
+Spontaneous | Planned
+Detour fun | Itinerary
+Wander | Commute
+Stroll | Sprint
+Meander | Beeline
+Scenic pause | Red light
+Lookout | Blind curve
+Viewpoint | Tunnel
+Bridge walk | Tunnel walk
+Footbridge | Overpass
+Country mile | City block
+Dirt road | Express lane
+Gravel drive | Valet stand
+Mud room | Marble foyer
+Boot tray | Red carpet
+Coat rack | Cloak room
+Umbrella stand | Sun umbrella
+Rain gauge | Pool thermometer
+Thermostat low | Thermostat high
+Window cracked | Window sealed
+Fan breeze | AC blast
+Radiator | Space heater
+Fireplace | Furnace
+Quilt | Weighted blanket
+Sheet | Duvet
+Pillow flat | Pillow pile
+Twin bed | King bed
+Bunk | Suite
+Guest room | Master quiet
+Kids room | Study
+Playroom | Office
+Craft table | Conference table
+Easel | Whiteboard
+Paint set | Projector
+Crayon box | Marker set
+Watercolor | Oil paint
+Sketch | Mural
+Doodle | Portrait
+Comic strip | Novel
+Short poem | Epic
+Haiku | Anthem
+Lullaby hum | Fight song
+Whistle | Siren
+Bell soft | Bell alarm
+Chime | Klaxon
+Metronome | Drumline
+Tuning fork | Feedback
+Acoustic | Electric
+Unplugged | Amped
+Solo | Ensemble
+Duet | Chorus
+Trio | Orchestra
+Quartet | Festival
+Recital | Stadium
+Audition | Premiere
+Rehearsal | Performance
+Warmup | Showtime
+Bow small | Bow deep
+Applause polite | Applause roar
+Standing few | Standing all
+Encore none | Encore two
+Curtain | Ovation
+Lights down | Lights up
+House lights | Spot
+Blackout | Finale
+Intermission chat | Final note
+Program fold | Playbill kept
+Lobby quiet | Lobby buzz
+Coat on | Coat off
+Gloves on | Gloves pocket
+Scarf on | Scarf loose
+Hat brim | Hat off
+Sunglasses on | Sunglasses off
+Umbrella up | Umbrella down
+Hood up | Hood down
+Collar up | Collar open
+Sleeves down | Sleeves rolled
+Tie tight | Tie loose
+Buttoned | Unbuttoned
+Zipped | Unzipped
+Laced | Slipped on
+Buckled | Unbuckled
+Polished | Scuffed
+Pressed | Rumpled
+Starched | Soft worn
+New crease | Lived in
+Formal | Casual
+Black tie | Jeans
+Gala | Potluck
+Premiere | Matinee
+Opening | Closing
+Debut | Farewell
+Hello | Goodbye
+Welcome | See you
+Arrive | Depart
+Check in | Check out
+Boarding | Landing
+Takeoff | Touchdown
+Ascent | Descent
+Climb | Coast
+Summit | Trailhead
+Peak | Base
+Ridge | Valley
+Crest | Hollow
+Bluff | Beach
+Cape | Bay
+Island | Mainland
+Peninsula | Harbor
+Inlet | Outlet
+Upstream | Downstream
+Source | Delta
+Spring | Estuary
+Glacier | Meltwater
+Snowfield | Green field
+Tundra | Tropics
+Alpine | Coastal
+Inland | Seaside
+Prairie | Woodland
+Savanna | Rainforest
+Desert | Wetland
+Oasis | Dry wash
+Canyon | Plateau
+Mesa | Marsh
+Dune | Delta mud
+Cliff | Shoal
+Reef | Open water
+Lagoon | Rapids
+Waterfall pool | Waterfall lip
+Eddy | Current
+Still cove | Shipping lane
+Rowboat | Freighter
+Sailboat | Speedboat
+Canoe | Motorboat
+Kayak | Ferry
+Raft | Cruise ship
+Dinghy | Yacht
+Life ring | Anchor chain
+Buoy | Lighthouse beam
+Foghorn | Seagull
+Dock line | Open sea
+Tide in | Tide out
+Moon tide | Neap
+Storm surge | Calm sea
+Whitecap | Glass water
+Following sea | Headwind
+Tailwind | Headwind day
+Downwind | Upwind
+Lee shore | Windward
+Sheltered cove | Exposed point
+Leeward nap | Windward watch
+Safe harbor | Open water
+Home port | Next port
+Familiar dock | New marina
+Known trail | Unmarked path
+Blaze mark | Game trail
+Cairn | Fork
+Switchback | Straight shot
+Overlook bench | Summit rock
+Trail mix | Summit lunch
+Water bottle | Canteen
+Map case | Memory
+Compass bearing | Gut feeling
+Sunrise start | Lazy start
+Headlamp | Daylight
+Gaiters | Sandals day
+Trekking pole | Bare hands
+Blister | Easy mile
+Summit photo | Trailhead photo
+Descent | Ascent again
+Shuttle | Hitch
+Ride share | Long walk
+Last bus | First train
+Night train | Day coach
+Sleeper car | Day seat
+Upper berth | Window berth
+Dining car | Packed lunch
+Station clock | Phone alarm
+Platform | Gate
+Conductor | Pilot
+Ticket punch | Boarding pass
+Whistle stop | Hub
+Junction | Terminus
+Round trip | One way
+Return ticket | Open ticket
+Stay longer | Head home
+One more night | Early flight
+Extended stay | Quick visit
+Familiar guest | First visit
+Regular table | New table
+Usual order | Something new
+House special | Off menu
+Chef choice | Safe order
+Adventurous bite | Comfort bite
+Second helping | Modest plate
+Dessert yes | Dessert skip
+Coffee after | Check please
+Linger | Dash
+Tip generous | Tip exact
+Thank the cook | Eat and go
+Doggy bag | Clean plate
+Walk it off | Nap after
+Evening stroll | Couch
+Porch sit | Screen sit
+Stars out | Credits roll
+Fireflies | Notifications
+Crickets | Playlist
+Night air | Indoor air
+Windows open | Windows shut
+Fan on | Silence
+Cricket | Air conditioner
+Thunder rumble | White noise
+Rain sleep | Storm wake
+Dream | To do
+Morning | Midnight
+Tomorrow | Tonight
+Someday | Today
+Eventually | Now
+Soon | Already
+Almost | Done
+Beginning | Ending
+First page | Last page
+Prologue | Epilogue
+Chapter one | Final chapter
+Opening line | Last line
+Title | Credits
+Overture | Coda
+Dawn | Dusk
+East light | West light
+Morning star | Evening star
+Day shift | Night shift
+Lunch bell | Last call
+Noon whistle | Curfew bell
+Siesta | Second wind
+Afternoon slump | Evening spark
+Golden minute | Blue minute
+Long shadow | Short shadow
+High sun | Low sun
+Solstice | Equinox
+Longest day | Shortest day
+Midsummer | Midwinter
+Harvest | Planting
+First frost | Last frost
+Bud | Bloom
+Blossom | Fruit
+Seed | Harvest basket
+Sapling | Shade tree
+Acorn | Oak
+Sprout | Canopy
+Seedling | Grove
+Cutting | Hedge
+Annual | Perennial
+Wild patch | Trimmed hedge
+Meadow seed | Lawn
+Clover | Turf
+Dandelion | Rose bed
+Wild rose | Formal rose
+Daisy chain | Bouquet
+Single stem | Armful
+Bud vase | Centerpiece
+Window vase | Hall arrangement
+Kitchen herb | Cutting garden
+Potted basil | Herb bed
+Succulent | Fern wall
+Cactus pot | Hanging fern
+Air plant | Soaked fern
+Dry garden | Rain garden
+Rock garden | Water garden
+Koi pond | Birdbath
+Fountain trickle | Fountain jet
+Still pool | Splash pad
+Wading pool | Lap pool
+Sprinkler | Hose fight
+Watering can | Irrigation
+Rain barrel | Storm drain
+Gutter drip | Downspout rush
+Roof patter | Skylight pour
+Attic rain | Basement drip
+Leak slow | Leak found
+Drip fixed | Bucket watch
+Patch job | Full repair
+Touch up | Renovation
+Fresh paint | Lived in
+New coat | Original plaster
+White wall | Gallery wall
+Blank wall | Photo wall
+Empty shelf | Full shelf
+Spare room | Storage room
+Guest towel | Everyday towel
+Company dishes | Everyday dishes
+Good china | Chipped favorite
+Silver polish | Stainless
+Linen napkin | Paper towel
+Cloth napkin | Napkin ring
+Candlestick | LED candle
+Taper | Tea light
+Oil lamp | Flashlight
+Lantern | Headlamp night
+Match strike | Lighter
+Kindling | Log
+Ember | Blaze
+Coal glow | Flame
+Ash | Live coal
+Hearth cold | Hearth warm
+Chimney quiet | Chimney draw
+Smoke curl | Smoke column
+Stovetop | Camp stove
+Skillet small | Stockpot
+Saucepan | Cauldron
+Teakettle | Urn
+Teacup | Tankard
+Espresso cup | Soup mug
+Demitasse | Bowl
+Saucer | Platter
+Side plate | Charger
+Bread plate | Serving platter
+Butter knife | Carving knife
+Teaspoon | Ladle
+Fork salad | Fork dinner
+Chopstick | Spoon
+Napkin lap | Bib
+Sip | Slurp
+Quiet table | Lively table
+Two top | Banquet
+Reservation | Walk in
+Wait list | Open table
+Host stand | Counter seat
+Booth | Bar stool
+Window booth | Kitchen pass
+Corner table | Center table
+Private room | Shared table
+Date night | Family night
+Anniversary | Tuesday
+Celebration | Ordinary
+Special | Everyday
+Rare treat | Daily bread
+Once a year | Every week
+Holiday only | Any day
+Feast day | Fast day
+Abundance | Enough
+Plenty | Exact amount
+Overflow | Measured
+Heap | Portion
+Mountain | Morsel
+Lake | Drop
+Ocean | Sip
+River | Trickle
+Flood | Mist
+Deluge | Dew
+Monsoon | Drizzle day
+Cloudburst | Sun shower
+Hail | Sprinkle
+Sleet | Flurry
+Blizzard | Flake
+Whiteout | Dusting
+Drift | Skiff
+Ice sheet | Frost film
+Black ice | Dry pavement
+Slush | Powder
+Corn snow | Fresh powder
+Groomed run | Backcountry
+Bunny slope | Double black
+Green circle | Expert only
+Lesson hill | Race course
+First turn | Final gate
+Training wheel | Racing bike
+Tricycle | Road bike
+Balance bike | Touring bike
+Cruiser | Racer
+Basket bike | Time trial
+Bell ring | Aero tuck
+Coast | Climb hard
+Downhill glide | Uphill grind
+Tailwind ride | Headwind ride
+Flat path | Switchback climb
+Rail trail | Singletrack
+Paved | Rooty
+Smooth asphalt | Cobblestone
+Boardwalk roll | Gravel crunch
+Sidewalk | Dirt path
+Crosswalk wait | Open trail
+Stop sign | Yield wave
+Roundabout | Straight
+Merge | Exit
+Carpool | Solo lane
+HOV | Shoulder
+Rest area | Scenic pull
+Overlook lot | Truck stop
+Diner pie | Gas station coffee
+Road snack | Picnic table
+Mile marker | Trail blaze
+State line | County line
+Welcome sign | City limit
+Outskirts | Downtown core
+Sprawl | Walkable
+Strip mall | Town square
+Big box | Corner shop
+Drive through | Counter chat
+Self checkout | Clerk hello
+Kiosk | Conversation
+App order | Spoken order
+QR menu | Paper menu
+Tablet check | Paper check
+Tap pay | Cash
+Exact change | Card
+Tip screen | Tip jar smile
+Receipt long | Receipt none
+Bag plastic | Bag cloth
+Double bag | One sturdy
+Cart full | Basket light
+Express lane | Full shop
+Ten items | Weekly haul
+Impulse gum | Planned list
+Checkout candy | Skipped aisle
+Coupon stack | No coupon
+Member price | Guest price
+Bulk bin | Single serve
+Family size | Snack size
+Warehouse | Corner bodega
+Pallet | Shelf
+Forklift | Hand truck
+Loading bay | Front door
+Employee door | Customer door
+Back office | Sales floor
+Stockroom | Showroom
+Clearance | Full price rack
+Last pair | Fresh shipment
+Size run | One left
+Sold out | Arrived today
+Waitlist | Walk up
+Preorder | In stock
+Backorder | Ready now
+Ships later | Take home
+Delivery window | Same day
+Porch drop | Handed over
+Doorbell camera | Knock hello
+Package pile | Empty step
+Mailbox full | Mailbox empty
+Junk mail | Letter
+Bill | Postcard hello
+Catalog | Note
+Magazine | Clipping
+Newspaper | Headline
+Front page | Comics
+Obituaries | Sports page
+Weather box | Horoscope
+Crossword ink | Sudoku
+Classifieds | Bulletin
+Yard sign | Window sign
+For sale | Welcome
+Open house | Private showing
+Newly listed | Under contract
+Pending | Keys in hand
+First look | Final walk
+Offer | Accepted
+Inspection | All clear
+Moving box | Unpacked shelf
+Blank wall day | Pictures hung
+First night | Settled in
+New neighbor | Old friend
+Wave hello | Long chat
+Borrowed cup | Returned dish
+Spare egg | Dinner invite
+Block party | Quiet night
+Porch visit | Text instead
+Stoop sit | Inbox sit
+Street hockey | Screen time
+Jump rope | Joystick
+Chalk drawing | Screenshot
+Hopscotch | High score
+Tree swing | Desk chair
+Tire swing | Office chair
+Creek skip | Treadmill
+Firefly jar | Notification
+Flashlight tag | Video call
+Ghost story | Status update
+Marshmallow | Protein bar
+Camp song | Hold music
+Ghost story hush | Notification ping
+Star count | Unread count
+Tent zip | Laptop close
+Sleeping bag | Weighted blanket
+Camp pillow | Hotel pillow
+Cold morning | Blackout curtain
+Camp coffee | Hotel coffee
+Trail oatmeal | Room service
+Creek wash | Hot shower
+Bandana | Bathrobe
+Mess kit | Room service tray
+Bear hang | Minibar
+Trailhead coffee | Lobby coffee
+Muddy boot | House shoe
+Gaiter | Slipper
+Blister tape | Plush robe
+Summit wind | Lobby music
+Ridge lunch | Buffet line
+Cairn photo | Selfie stick
+Paper map | Offline map
+Compass dial | Location dot
+Altimeter | Floor number
+Headlamp dim | Chandelier
+Stars dense | Marquee bright
+Milky way night | Times square
+Cricket loud | Traffic loud
+Wolf far | Siren near
+Owl close | Horn close
+Creek close | Subway close
+Wind in pines | Wind in wires
+Leaf rustle | Plastic bag
+Branch creak | Sign creak
+Acorn drop | Coin drop
+Pine needle | Confetti
+Moss | Asphalt
+Lichen | Graffiti
+Bark | Brick
+Fern | Fire escape
+Mushroom | Manhole
+Wild strawberry | Vending machine
+Blackberry | Candy machine
+Huckleberry | Snack aisle
+Thimbleberry | Food court pretzel
+Serviceberry | Mall cinnamon
+Juneberry | Cinema popcorn
+Salmonberry | Stadium nacho
+Cloudberry | Fair funnel
+Gooseberry | Boardwalk fry
+Currant | Cotton candy
+Elderberry | Snow cone
+Mulberry | Icee
+Fig ripe | Candied fig
+Date sticky | Date shake
+Prune | Plum fresh
+Raisin | Grape
+Dried apricot | Apricot fresh
+Fruit leather | Fresh slice
+Jam jar | Orchard bite
+Preserves | Orchard fresh
+Canned peach | Peach drip
+Pie cherry | Cherry tree
+Tart cherry | Sweet cherry
+Sour apple | Honeycrisp
+Green apple | Caramel dip
+Crabapple | Apple butter
+Pear slice | Pear tartlet
+Quince | Quince paste
+Persimmon | Persimmon pudding
+Pomegranate | Pomegranate juice
+Kiwi | Kiwi sorbet
+Papaya | Papaya boat
+Guava | Guava paste
+Passionfruit | Passionfruit curd
+Lychee | Lychee ice
+Dragonfruit | Dragonfruit bowl
+Starfruit | Starfruit garnish
+Plantain | Plantain chip
+Yam | Sweet potato pie
+Squash | Squash soup
+Pumpkin | Pumpkin pie
+Zucchini | Zucchini bread
+Eggplant | Eggplant parm
+Okra | Gumbo
+Collard | Potlikker
+Kale raw | Kale chip bake
+Chard | Chard gratin
+Spinach raw | Spinach pie
+Arugula | Arugula pizza
+Watercress | Watercress soup
+Endive | Endive salad
+Radicchio | Radicchio grill
+Fennel | Fennel salad
+Celery root | Celery soup
+Beet raw | Beet roast
+Carrot coin | Carrot cake
+Parsnip | Parsnip mash
+Turnip | Turnip gratin
+Rutabaga | Rutabaga mash
+Radish | Radish butter
+Daikon | Daikon pickle
+Jicama | Jicama stick
+Kohlrabi | Kohlrabi slaw
+Cabbage | Cabbage roll
+Brussels | Brussels roast
+Artichoke | Artichoke dip
+Asparagus | Asparagus grill
+Leek | Leek soup
+Scallion | Scallion pancake
+Shallot | Shallot jam
+Garlic clove | Garlic confit
+Onion ring raw | Onion ring fried
+Pepperoncini | Pepper jelly
+Jalapeno | Jalapeno popper
+Poblano | Chile relleno
+Serrano | Hot salsa
+Habanero | Dare bite
+Bell pepper | Stuffed pepper
+Tomato green | Tomato ripe
+Cherry tomato | Tomato tart
+Heirloom | Sauce tomato
+Roma | Bruschetta
+Cucumber cool | Cucumber salad
+Zucchini blossom | Zucchini fry
+Corn silk | Corn pudding
+Pea shoot | Pea risotto
+Snap pea | Pea pesto
+Snow pea | Pea stir
+Bean sprout | Bean cake
+Edamame salt | Edamame spicy
+Lima | Succotash
+Black bean | Black bean cake
+Pinto | Refried
+Kidney | Chili bean
+Navy | Bean soup
+Chickpea | Hummus swirl
+Lentil red | Lentil loaf
+Split pea | Split pea soup
+Barley | Barley stew
+Farro | Farro salad
+Millet | Millet bowl
+Buckwheat | Soba
+Quinoa red | Quinoa salad
+Wild rice | Rice pilaf
+Brown rice | Rice pudding
+White rice | Fried rice day
+Sticky rice | Mango rice
+Jasmine | Coconut rice
+Basmati | Biryani
+Arborio | Risotto night
+Sushi rice | Onigiri
+Forbidden rice | Rice bowl
+Polenta | Polenta cake
+Grits | Shrimp grits
+Oat groat | Oat cookie
+Rye | Rye bread
+Spelt | Spelt loaf
+Einkorn | Ancient loaf
+Semolina | Pasta dough
+Durum | Fresh pasta
+Bread flour | Pastry flour
+Cake flour | Biscuit dough
+Whole wheat | White loaf
+Sourdough | Sandwich loaf
+Rye dense | Rye light
+Pumpernickel | Marble rye
+Baguette | Baguette butter
+Ciabatta | Panini
+Focaccia | Focaccia rosemary
+Naan | Naan garlic
+Pita | Pita pocket
+Tortilla corn | Tortilla flour
+Arepa | Arepa stuffed
+Injera | Injera feast
+Crumpet | Crumpet butter
+English muffin | Eggs muffin
+Bagel plain day | Bagel loaded
+Bialy | Bialy onion
+Pretzel soft | Pretzel mustard
+Soft roll | Slider bun
+Brioche | Brioche french
+Challah | Challah toast
+Panettone | Panettone toast
+Stollen | Stollen slice
+Hot cross | Easter morning
+King cake | Mardi gras
+Fruitcake | Fruitcake brave
+Pound cake | Pound cake berry
+Angel food | Devil food
+Sponge | Trifle
+Genoise | Layer cake
+Cheesecake ny | Cheesecake fruit
+Tiramisu | Tiramisu cup
+Pavlova | Pavlova berry
+Meringue | Lemon meringue
+Macaron box day | Macaron one
+Profiterole | Cream puff
+Eclair | Eclair chocolate
+Cannoli | Cannoli shell
+Baklava | Baklava piece
+Knafeh | Knafeh warm
+Churro sugar day | Churro chocolate
+Beignet | Beignet pile
+Funnel cake | Funnel bite
+Elephant ear | Fair ear
+Cotton candy | Cotton candy stick
+Caramel apple day | Candy apple
+Taffy | Saltwater taffy
+Fudge shop | Fudge piece
+Praline | Praline box
+Brittle peanut | Brittle shard day
+Divinity | Divinity piece
+Marshmallow roast | Marshmallow bag
+Smore | Smore night
+Graham | Graham s'more
+Chocolate square | Chocolate fountain
+Truffle shop | Truffle one
+Bonbon | Bonbon box
+Peppermint | Peppermint bark
+Candy cane | Candy cane cocoa
+Gingerbread | Gingerbread house
+Sugar cookie | Iced cookie
+Shortbread | Shortbread tin
+Biscotti | Biscotti coffee
+Madeleine | Madeleine tea
+Financier | Financier almond
+Palmier | Palmier sugar
+Rugelah | Rugelah tin
+Hamantaschen | Hamantaschen poppy
+Kolache | Kolache fruit
+Empanada | Empanada party
+Samosa | Samosa chutney
+Spring roll fresh | Spring roll fried
+Dumpling steam | Dumpling pan
+Bao plain day | Bao pork
+Gyoza | Gyoza crisp
+Wonton | Wonton soup
+Potsticker | Potsticker pile
+Xiaolongbao | Soup dumpling
+Har gow | Har gow steamer
+Shumai | Shumai plate
+Onigiri plain | Onigiri feast
+Maki | Maki roll
+Nigiri | Nigiri set
+Sashimi | Sashimi plate
+Poke | Poke bowl
+Ceviche | Ceviche cup
+Tartare | Tartare toast
+Carpaccio | Carpaccio plate
+Crudo | Crudo bite
+Oyster raw | Oyster grilled
+Clam raw | Clam linguine
+Mussel pot | Mussel fry
+Scallop seared | Scallop raw
+Shrimp cocktail day | Shrimp boil
+Crab cake day | Crab leg feast
+Lobster roll day | Lobster tail
+Octopus | Octopus grill
+Squid | Calamari
+Anchovy toast | Anchovy shy
+Sardine | Sardine toast
+Mackerel | Mackerel grill
+Salmon | Salmon plate
+Trout | Trout almond
+Cod | Fish and chips
+Halibut | Halibut cheek
+Tuna | Tuna steak
+Swordfish | Swordfish grill
+Sea bass | Sea bass crisp
+Branzino | Branzino whole
+Snapper | Snapper fry
+Catfish | Catfish fry
+Tilapia | Tilapia taco
+Sardine tin | Sardine fresh
+Tuna melt | Tuna poke
+Chicken soup | Chicken roast
+Turkey sandwich | Turkey dinner
+Duck | Duck confit
+Goose | Goose dinner
+Quail | Quail plate
+Cornish hen | Hen roast
+Meatball | Meatball sub
+Meatloaf | Meatloaf sandwich
+Pot roast | Pot roast sandwich
+Brisket | Brisket sandwich
+Ribs | Rib platter
+Pulled pork | Pork plate
+Carnitas | Carnitas taco
+Barbacoa | Barbacoa taco
+Al pastor | Pastor taco
+Carne asada | Asada plate
+Fajita | Fajita sizzle
+Steak frites | Steak dinner
+Filet | Ribeye
+Sirloin | Porterhouse
+Burger single | Burger double
+Smash burger | Pub burger
+Veggie patty | Beyond burger
+Black bean burger | Bean burger
+Portobello | Portobello burger
+Falafel wrap | Falafel plate
+Shawarma | Shawarma plate
+Gyro plate | Gyro fry
+Kebab plate | Kebab wrap
+Satay plate | Satay pile
+Tandoori | Tandoori feast
+Butter chicken | Chicken tikka day
+Palak | Palak paneer
+Chana | Chana masala
+Dal | Dal fry
+Biryani day | Biryani feast
+Korma mild | Vindaloo
+Thai basil | Thai curry
+Green curry | Red curry
+Massaman | Panang
+Pad thai | Pad see
+Drunken noodle | Noodle soup
+Ramen tonkotsu | Ramen shoyu
+Udon | Udon tempura
+Soba cold | Soba hot
+Pho bowl day | Pho feast
+Bun | Bun bowl
+Banh mi | Banh mi feast
+Spring roll day | Summer roll
+Satay day | Laksa
+Rendang | Nasi
+Gado gado | Satay pile day
+Adobo | Adobo rice
+Sinigang | Sinigang bowl
+Lumpia | Lumpia pile
+Lechon bite | Lechon feast
+Jerk | Jerk plate
+Curry goat | Goat roti
+Oxtail | Oxtail gravy
+Jollof | Jollof party
+Egusi | Egusi bowl
+Injera day | Injera feast day
+Tagine | Tagine pot
+Couscous | Couscous feast
+Shakshuka | Shakshuka pan
+Hummus plate | Hummus feast
+Falafel day | Mezze
+Tabbouleh | Tabbouleh bowl
+Fattoush | Fattoush plate
+Baba ganoush | Baba pile
+Dolma | Dolma plate
+Spanakopita | Spanakopita piece
+Moussaka | Moussaka slice
+Souvlaki | Souvlaki plate
+Paella day | Paella feast
+Tapas | Tapas table
+Gazpacho | Gazpacho cup
+Tortilla espanola | Tortilla slice
+Churro day | Churro chocolate day
+Croquette | Croquette pile
+Empanada day | Empanada feast
+Arepa day | Arepa feast
+Pupusa | Pupusa pile
+Tamale | Tamale stack
+Elote | Elote cup
+Esquites | Esquites cup
+Pozole | Pozole bowl
+Menudo | Menudo bowl
+Mole | Mole plate
+Enchilada day | Enchilada feast
+Chile relleno day | Relleno plate
+Tostada | Tostada pile
+Sope | Sope plate
+Gordita | Gordita plate
+Quesadilla day | Quesadilla feast
+Fajita day | Fajita feast
+Nacho day | Nacho feast
+Guac | Guac bowl
+Salsa roja | Salsa verde day
+Pico | Pico pile
+Crema | Crema drizzle
+Queso | Queso flood
+Chip few | Chip mountain
+Salsa mild | Salsa daring
+Margarita | Agua fresca
+Horchata | Horchata glass
+Jamaica | Jamaica glass
+Tamarind | Tamarind drink
+Limeade | Limeade pitcher
+Aguas | Aguas pitcher
+Paleta | Paleta drip
+Nieve | Nieve cup
+Churro ice | Ice cream taco
+Concha | Concha coffee
+Pan dulce | Pan dulce box
+Bolillo | Torta
+Telera | Torta pile
+Cemita | Cemita feast
+Pambazo | Pambazo plate
+Mollete | Mollete plate
+Huevos | Huevos plate
+Chilaquiles | Chilaquiles plate
+Migas | Migas plate
+Breakfast taco | Taco feast
+Biscuit taco | Biscuit gravy day
+Hash brown | Hash skillet
+Home fry | Home fry pile
+Grits day | Shrimp and grits
+Oatmeal day | Oatmeal toppings
+Porridge day | Porridge feast
+Congee | Congee feast
+Jook | Jook bowl
+Rice porridge day | Rice porridge feast
+Miso breakfast | Miso feast
+Tamago | Tamago set
+Onsen egg | Egg benedict day
+Soft egg | Hard egg
+Scramble | Scramble feast
+Omelet plain | Omelet loaded
+Frittata | Frittata slice
+Quiche | Quiche slice
+Souffle | Souffle rise
+Dutch baby | Dutch baby pile
+Pancake one | Pancake tower
+Waffle one | Waffle pile
+French toast one | French toast pile
+Crepe one | Crepe pile
+Blintz | Blintz pile
+Latke | Latke pile
+Potato pancake | Applesauce
+Hash | Hash feast
+Corned hash | Hash browns day
+Sausage patty | Sausage pile
+Bacon strip | Bacon pile day
+Ham slice day | Ham feast
+Canadian bacon | Back bacon
+Spam | Spam musubi
+Tofu scramble | Tofu feast
+Tempeh | Tempeh bacon
+Seitan | Seitan sandwich
+Jackfruit | Jackfruit taco
+Mushroom steak | Mushroom feast
+Cauliflower steak | Cauliflower wing
+Zucchini noodle day | Pasta night
+Spaghetti | Spaghetti feast
+Penne | Penne vodka
+Rigatoni | Rigatoni pile
+Fusilli | Fusilli salad
+Farfalle | Farfalle pesto
+Orecchiette | Orecchiette sausage
+Cavatelli | Cavatelli pile
+Tortellini | Tortellini soup
+Ravioli day | Ravioli feast
+Agnolotti | Agnolotti plate
+Lasagna day | Lasagna feast
+Manicotti | Manicotti pan
+Cannelloni | Cannelloni pan
+Gnocchi day | Gnocchi feast
+Spaetzle | Spaetzle pile
+Pierogi | Pierogi pile
+Pelmeni | Pelmeni bowl
+Vareniki | Vareniki plate
+Khinkali | Khinkali plate
+Manti | Manti plate
+Baozi | Baozi basket
+Xiaolong | Xiaolong basket
+Jiaozi | Jiaozi plate
+Mandu | Mandu plate
+Momo | Momo plate
+Gyozas | Gyoza plate
+Potstickers | Potsticker feast
+Spring rolls | Spring roll plate
+Summer rolls | Summer roll plate
+Fresh roll | Fried roll
+Banh cuon | Banh cuon plate
+Rice paper | Rice paper feast
+Noodle soup day | Noodle feast
+Ramen day | Ramen feast
+Udon day | Udon feast
+Soba day | Soba feast
+Pho day | Pho feast day
+Laksa day | Laksa bowl
+Tom yum | Tom yum bowl
+Tom kha | Tom kha bowl
+Hot and sour | Hot sour bowl
+Wonton soup day | Wonton feast
+Egg drop | Egg drop bowl
+Miso day | Miso feast day
+Clam chowder day | Chowder feast
+Bisque | Bisque cup
+Lobster bisque day | Bisque feast
+Gumbo day | Gumbo pot
+Jambalaya | Jambalaya pot
+Etouffee | Etouffee plate
+Red beans | Red beans rice
+Hoppin john | Hoppin feast
+Gumbo zherbs | Greens pot
+Collards day | Collard feast
+Potlikker day | Potlikker feast
+Cornbread day | Cornbread feast
+Hushpuppy | Hushpuppy pile
+Fried okra | Okra stew
+Black eyed | Black eyed feast
+Succotash day | Succotash feast
+Brunswick | Brunswick stew
+Burgoo | Burgoo pot
+Chili day | Chili feast
+Cincinnati | Texas bowl
+White chili | Red chili
+Verde chili | Rojo chili
+Posole day | Posole feast
+Menudo day | Menudo feast
+Caldo | Caldo bowl
+Sancocho | Sancocho pot
+Ajiaco | Ajiaco bowl
+Cazuela | Cazuela pot
+Feijoada | Feijoada pot
+Moqueca | Moqueca pot
+Vatapa | Vatapa bowl
+Acaraje | Acaraje plate
+Pao de queijo | Cheese bread
+Brigadeiro | Brigadeiro box
+Churro brazilian | Churro pile
+Coxinha | Coxinha pile
+Pastel | Pastel pile
+Esfiha | Esfiha plate
+Kibe | Kibe plate
+Tabule | Tabule bowl
+Fatayer | Fatayer plate
+Manakish | Manakish zaatar
+Zaatar | Zaatar pile
+Labneh | Labneh plate
+Foul | Foul bowl
+Koshari | Koshari bowl
+Ful | Ful plate
+Taameya | Taameya pile
+Molokhia | Molokhia bowl
+Koshary | Koshary feast
+Mahshi | Mahshi plate
+Macarona | Macarona bechamel
+Fattah | Fattah plate
+Musakhan | Musakhan plate
+Maqluba | Maqluba pot
+Mansaf | Mansaf feast
+Kabsa | Kabsa pot
+Mandi | Mandi pot
+Haneeth | Haneeth plate
+Saleeg | Saleeg bowl
+Jareesh | Jareesh bowl
+Harees | Harees bowl
+Tharid | Tharid bowl
+Samboosa | Samboosa pile
+Luqaimat | Luqaimat pile
+Basbousa | Basbousa piece
+Kunafe | Kunafe plate
+Baklava day | Baklava feast
+Kunafa | Kunafa warm
+Qatayef | Qatayef pile
+Maamoul | Maamoul tin
+Ghriba | Ghriba pile
+Mhencha | Mhencha slice
+Kaab el ghzal | Gazelle horn
+Chebakia | Chebakia pile
+Sellou | Sellou bowl
+Baghrir | Baghrir honey
+Msemen | Msemen pile
+Harira | Harira bowl
+Bissara | Bissara bowl
+Lablabi | Lablabi bowl
+Chakchouka | Chakchouka pan
+Shakshouka | Shakshuka feast
+Menemen | Menemen pan
+Sucuk | Sucuk eggs
+Borek | Borek slice
+Gozleme | Gozleme plate
+Pide | Pide boat
+Lahmacun | Lahmacun plate
+Doner | Doner plate
+Iskender | Iskender plate
+Adana | Adana plate
+Urfa | Urfa kebab
+Shish | Shish plate
+Kofta | Kofta plate
+Kofte | Kofte plate
+Kibbeh | Kibbeh plate
+Sfiha | Sfiha plate
+Fatayer spinach | Fatayer feast
+Sambousek | Sambousek pile
+Falafel lebanese | Falafel feast
+Shawarma day | Shawarma feast
+Manoushe | Manoushe zaatar
+Kaak | Kaak sesame
+Simit | Simit sesame
+Poğaça | Pogaca pile
+Acma | Acma pile
+Lokma | Lokma honey
+Tulumba | Tulumba pile
+Baklava pistachio | Baklava walnut
+Kadaif | Kadaif piece
+Revani | Revani piece
+Sutlac | Sutlac cup
+Kazandibi | Kazandibi piece
+Asure | Asure bowl
+Lokum | Lokum box
+Turkish delight | Delight box
+Halva | Halva slice
+Tahini halva | Halva pistachio
+Sesame halva | Halva marble
+Date halva | Halva square
+Nut halva | Halva tin
+Honey halva | Halva piece
+Chocolate halva | Halva bite
+Marble halva | Halva slab
+Pistachio | Pistachio pile
+Almond | Almond pile
+Walnut | Walnut pile
+Pecan | Pecan pie
+Hazelnut | Hazelnut spread
+Cashew | Cashew pile
+Macadamia | Macadamia cookie
+Brazil nut | Mixed nut
+Pine nut | Pesto
+Chestnut | Chestnut roast
+Peanut | Peanut brittle day
+Soy nut | Soy snack
+Sunflower seed | Sunflower butter
+Pumpkin seed | Pepita
+Chia | Chia pudding
+Flax | Flax muffin
+Hemp seed | Hemp heart
+Sesame | Sesame candy
+Poppy | Poppy muffin
+Caraway | Rye caraway
+Fennel seed | Fennel candy
+Anise | Anise cookie
+Coriander seed | Coriander crush
+Mustard seed | Mustard pickle
+Cumin seed | Cumin toast
+Cardamom | Cardamom bun
+Clove | Clove ham
+Allspice | Allspice dram
+Mace | Mace pinch
+Nutmeg | Nutmeg eggnog
+Cinnamon stick | Cinnamon sugar
+Star anise | Pho star
+Bay leaf | Bay stew
+Kaffir | Kaffir curry
+Lemongrass | Lemongrass soup
+Galangal | Tom kha day
+Turmeric root | Turmeric rice
+Ginger root | Ginger tea day
+Garlic head | Garlic sauce
+Shallot head | Shallot crisp
+Onion yellow | Onion red
+Leek white | Leek green
+Scallion white | Scallion green
+Chive | Chive blossom
+Dill weed | Dill pickle day
+Parsley flat | Parsley curly
+Cilantro bunch | Cilantro stem
+Mint bunch | Mint sauce
+Basil bunch | Basil oil
+Thai basil | Holy basil
+Oregano | Oregano oil
+Marjoram | Marjoram butter
+Thyme bunch | Thyme butter
+Rosemary bunch | Rosemary oil
+Sage leaf | Sage butter
+Tarragon | Tarragon chicken
+Savory | Savory bean
+Lavender | Lavender shortbread
+Rose water | Rose syrup
+Orange blossom | Blossom syrup
+Vanilla bean day | Vanilla extract
+Tonka | Tonka shy
+Cocoa nib | Cocoa drink
+Coffee bean | Coffee cup
+Tea leaf | Tea pot
+Matcha tin | Matcha bowl
+Hojicha | Hojicha latte
+Genmaicha | Genmaicha cup
+Sencha | Sencha cup
+Gyokuro | Gyokuro cup
+Jasmine tea | Jasmine cup
+Earl grey | Earl latte
+English breakfast | Breakfast tea
+Assam | Assam milk
+Darjeeling | Darjeeling cup
+Oolong | Oolong cup
+Pu erh | Pu erh cup
+White tea | White cup
+Green tea | Green cup
+Black tea | Black cup
+Herbal blend | Herbal cup
+Chamomile | Chamomile cup
+Peppermint tea | Peppermint cup
+Rooibos | Rooibos latte
+Hibiscus | Hibiscus cooler
+Lemon verbena | Verbena cup
+Lemongrass tea | Lemongrass cup
+Ginger tea cup | Ginger cooler
+Turmeric tea | Golden milk
+Chai cup | Chai pot
+Masala | Masala cup
+Thai tea | Thai tea sweet
+Bubble tea | Bubble few
+Boba | Boba pile
+Taro | Taro milk
+Brown sugar | Brown sugar boba
+Fruit tea | Fruit tea ice
+Sparkling tea | Still tea
+Kombucha ginger | Kombucha plain
+Kefir plain | Kefir berry
+Lassi sweet | Lassi salt
+Ayran | Ayran salty
+Doogh | Doogh mint
+Buttermilk | Buttermilk biscuit
+Kefir water | Kefir milk
+Yogurt drink | Yogurt bowl
+Skyr | Skyr bowl
+Quark | Quark bowl
+Fromage blanc | Fromage pile
+Labneh day | Labneh feast
+Greek yogurt | Greek pile
+Regular yogurt | Yogurt drink day
+Cottage | Cottage pile
+Ricotta day | Ricotta feast
+Mascarpone | Mascarpone tiramisu
+Cream cheese day | Cream cheese feast
+Neufchatel | Neufchatel bagel
+Boursin | Boursin bite
+Goat log | Goat crumble
+Feta block | Feta crumble day
+Halloumi | Halloumi grill
+Paneer | Paneer tikka
+Queso fresco | Queso fundido
+Oaxaca | Oaxaca melt
+Cotija | Cotija sprinkle
+Parmesan wedge | Parmesan grate
+Pecorino | Pecorino grate
+Grana | Grana grate
+Asiago | Asiago melt
+Fontina | Fontina melt
+Gruyere | Gruyere melt
+Comte | Comte wedge
+Emmental | Emmental slice
+Jarlsberg | Jarlsberg slice
+Gouda young | Gouda aged
+Edam | Edam slice
+Leyden | Leyden cumin
+Manchego | Manchego wedge
+Idiazabal | Idiazabal wedge
+Mahón | Mahon wedge
+Tetilla | Tetilla wedge
+Cabrales | Cabrales brave
+Roquefort | Roquefort shy
+Gorgonzola | Gorgonzola dolce
+Stilton | Stilton brave
+Blue mild | Blue brave
+Brie young | Brie ripe
+Camembert day | Camembert feast
+Epoisses | Epoisses brave
+Taleggio | Taleggio melt
+Raclette | Raclette night
+Fondue | Fondue pot
+Cheese pull | Cheese shy
+Nacho cheese | Real cheese
+American slice | Cheddar block
+Velveeta | Queso real
+Spray can | Grated fresh
+Shaker parm | Wedge parm
+String cheese | Cheese board day
+Babybel | Cheese cave
+Laughing cow | Brie wheel
+Cream cheese tub | Cream cheese block
+Whipped cream | Cream pour
+Cool whip | Fresh whip
+Aerosol | Hand whip
+Canned cream | Pouring cream
+Half and half | Heavy cream
+Whole milk | Skim
+Two percent | Cream top day
+Raw milk | Pasteurized
+Oat carton | Dairy glass
+Almond carton | Dairy latte
+Soy carton | Dairy cappuccino
+Coconut carton | Dairy cocoa
+Rice milk | Dairy pudding
+Hemp milk | Dairy yogurt
+Cashew milk | Dairy cheese
+Pea milk | Dairy shake
+Barista oat | Whole latte
+Splash oat | Extra dairy
+Foam dairy | Foam oat
+Steamed milk | Steamed oat
+Microfoam | Big foam
+Latte art | Latte plain day
+Heart foam | Foam none
+Cortado | Cortado oat
+Gibraltar | Gibraltar oat
+Macchiato | Macchiato oat
+Cappuccino day | Cappuccino oat
+Flat white | Flat white oat
+Long black | Long black oat
+Americano day | Americano oat
+Red eye | Red eye oat
+Dirty chai | Chai plain day
+Dirty matcha | Matcha plain day
+Mocha | Mocha oat
+White mocha | Mocha dark
+Peppermint mocha | Mocha plain
+Caramel macchiato | Espresso straight
+Vanilla latte | Espresso ristretto
+Hazelnut latte | Espresso lungo
+Pumpkin latte | Espresso doppio
+Gingerbread latte | Espresso solo
+Eggnog latte | Espresso day
+Honey latte | Espresso pull
+Maple latte | Espresso crema
+Brown sugar latte | Espresso tiger
+Lavender latte | Espresso clean
+Rose latte | Espresso floral
+Cardamom latte | Espresso spice
+Turmeric latte day | Espresso gold
+Beet latte | Espresso earth
+Charcoal latte | Espresso black
+Activated | Espresso simple
+Mushroom coffee | Coffee simple
+Chicory | Coffee and chicory
+Cafe au lait | Diner mug
+Percolator | Pour over
+French press | Aero press
+Moka pot | Espresso machine
+Siphon | Batch brew
+Cold brew day | Flash brew
+Nitro | Still cold
+Japanese iced | Hot coffee
+Pour over day | Drip pot
+Chemex | Auto drip
+V60 | Batch
+Kalita | Carafe
+Cleverdrip | Percolator day
+Cowboy coffee | Cafe pour
+Camp coffee day | Third wave
+Instant | Fresh grind
+Freeze dried | Burr grind
+Blade grind | Burr fine
+Pre ground | Whole bean
+Stale tin | Fresh bag
+Grocery can | Roaster bag
+Dark roast | Light roast
+French roast | Nordic roast
+Espresso roast | Filter roast
+City roast | Full city
+Blond | Dark
+Single origin | Blend
+Estate | House blend
+Yirgacheffe | Breakfast blend
+Sidamo | Diner blend
+Kenya | Office blend
+Rwanda | Gas station
+Burundi | Vending
+Colombia | Pod
+Brazil santos | Instant cup
+Sumatra | Hotel lobby
+Java | Conference urn
+Guatemala | Break room
+Costa rica | Airplane
+Panama gesha | Drip bag
+Ethiopia natural | Washed cup
+Honey process | Natural funk
+Anaerobic | Clean cup
+Experimental | Classic cup
+Floral cup | Chocolate cup
+Berry cup | Nut cup
+Citrus cup | Cocoa cup
+Tea like | Syrupy
+Bright | Round
+Juicy | Baking spice
+Delicate | Bold cup
+Tea finish | Long finish
+Short cup | Lingering
+Clean | Muddy
+Sweet cup | Bitter cup
+Balanced | Wild
+Comforting | Surprising cup
+Familiar cup | New origin
+Morning cup | Afternoon cup
+One cup | Bottomless
+Small cup | Mug
+Demitasse day | Bowl latte
+Espresso glass | Paper cup
+Ceramic | To go
+Sit in | Walk with
+Stay | Dash out
+Linger cup | Commute cup
+Second cup | Enough
+Refill free | One and done
+Bottomless diner | Single origin pour
+Office urn | Home ritual
+Break room | Cafe bar
+Gas station pot | Roaster bar
+Hotel lobby urn | Third wave bar
+Conference coffee | Campfire coffee
+Airplane coffee | Kitchen coffee
+Vending coffee | French press day
+Pod coffee | Pour over ritual
+Instant packet | Fresh bag day
+Drive through coffee | Home kettle
+App order coffee | Barista chat
+Mobile pickup | Counter hello
+Rewards star | Cash tip
+Seasonal menu | House menu
+Limited drop | Always there
+Pumpkin season | Year round
+Peppermint season | Any month
+Birthday drink | Usual drink
+Try something | The usual
+New syrup | No syrup
+Extra shot | Decaf
+Half caf | Full caf
+Decaf pour | Leaded
+Night coffee | Morning only
+After dinner | With dessert
+With pie | Black
+With donut | Straight
+With newspaper | With laptop
+With crossword | With email
+With a friend | Alone
+Shared pot | Solo ritual
+Two mugs | One mug
+Kitchen table | Desk
+Porch mug | Commute mug
+Window light | Fluorescent
+Morning sun | Office light
+Birdsong cup | Inbox cup
+Quiet kitchen | Busy cafe
+Empty cafe | Packed cafe
+Rain window | Sunny patio
+Snow window | Summer porch
+Autumn mug | Iced summer
+Wool sweater cup | Linen iced
+Book open | Laptop open
+Newspaper fold | Phone scroll
+Conversation | Silence
+Catching up | People watching
+First date | Tenth year
+New friend | Old friend
+Neighbor | Stranger
+Regular | First timer
+Known order | Guess
+Remembered name | Name tag
+Smile | Blank stare
+Hello | Nod
+Wave | Look down
+Hold the door | Rush past
+Thank you | Nothing said
+Please | Demand
+After you | Me first
+Share the bench | Spread out
+Offer a bite | Guard the plate
+Split dessert | Whole dessert
+One check | Separate checks
+Treat | Go dutch
+My turn | Your turn
+I got this | Split it
+Generous | Exact
+Round up | Exact change day
+Tip well | Tip minimum
+Thank the server | Vanish
+Bus own table | Leave a mess
+Push in chair | Chair out
+Napkin folded | Napkin tossed
+Plate stacked | Plate left
+Crumb swept | Crumb trail
+Goodbye said | Ghost exit
+See you soon | Never again
+Come back | One time
+Regular tuesday | Never returned
+Favorite stool | Any seat
+Usual booth | First available
+Known joke | Polite smile
+Inside joke | Small talk
+Long story | Short answer
+Listen | Wait to talk
+Ask back | Monologue
+Remember detail | Forget name
+Follow up | Fade out
+Text later | Meant to
+Called | Thought about it
+Showed up | Sent regrets
+Early | Fashionably late
+On the dot | Running behind
+Five early | Half hour late
+Waited | Left
+Saved a seat | Gave it away
+Brought flowers | Empty handed
+Brought dessert | Came empty handed
+Host gift | Nothing
+Wine bottle | Store flowers
+Homemade pie | Grocery cake
+Hand pie | Sheet cake
+Layer cake day | Cupcake box
+Birthday song shy | Birthday song loud
+Candles few | Candles many
+Wish silent | Wish told
+Blow gentle | Blow dramatic
+Slice first | Corner piece
+Frosting rose | Plain slice
+Ice cream side | Cake only
+Coffee with cake | Milk with cake
+Sparkler | Candle only
+Party hat | No hat
+Balloon one | Balloon arch
+Streamer | Bare room
+Banner | No banner
+Playlist | Silence party
+Dance started | Dance never
+Photo | No photo
+Candid | Posed
+Group shot | Pair only
+Kids table day | Grown table
+High chair | Booster
+Sippy | Glass
+Kids menu | Off menu day
+Chicken tender | Tasting menu
+Mac and cheese | Tasting course
+Apple juice | Wine pairing
+Crayon | Wine list
+Kids cup | Stemware
+Booster seat | Banquette
+Family style | Plated
+Pass the bowl | Individual plate
+Serving spoon | Personal fork
+Second pass | One plate each
+Leftovers boxed | Finished
+Doggy bag day | Clean plate day
+Walk home full | Taxi full
+Porch light on | Dark house
+Key in lock | Spare under mat
+Shoes off | Shoes on
+Coat hook | Coat chair
+Bag down | Bag ready
+Kettle on | Straight to bed
+Night tea | Crash
+Book mark | Phone charger
+Lamp low | Overhead
+Read a page | Scroll
+One chapter | One more video
+Lights out | Extra episode
+Sleep | Almost sleep
+Alarm set | Alarm forgot
+Morning comes | Snooze wins
+Up | Five more
+Feet on floor | Pillow pull
+Curtain open | Curtain shut
+Sun in | Blackout
+Bird at window | White noise on
+Coffee first | Shower first
+Shower quick | Shower long
+Towel warm | Towel cold
+Toothbrush | Skip it
+Face wash | Splash
+Moisturizer | Out the door
+Outfit planned | Outfit panic
+First try | Fifth try
+Out the door | Back for keys
+Keys found | Keys hunt
+Phone wallet keys | Missing one
+Bus caught | Bus missed
+Train on time | Train late
+Seat found | Strap hang
+Podcast | Silence commute
+Window gaze | Email commute
+Book commute | Game commute
+Arrive calm | Arrive rushed
+Desk ready | Desk buried
+Plant hello | Inbox hello
+Water glass | Coffee again
+List written | Dive in
+One thing | Everything
+Deep work | Ping pong
+Focus | Interruption
+Flow | Meeting
+Headphones | Open office
+Do not disturb | Always on
+Status away | Status green
+Lunch taken | Lunch skipped
+Walk at noon | Desk lunch day
+Outside air | Recirculated
+Stair | Elevator
+Sun break | Screen break
+Stretch | Hunch
+Stand | Sit all day
+Ergonomic | Whatever chair
+Second monitor | Laptop only
+Paper note | Digital only
+Pen | Stylus
+Notebook day | Notes app day
+Sketch margin | Slide deck
+Whiteboard photo | Clean board
+Sticky note | Task app
+Done list | Infinite list
+Shutdown | Leave it open
+Lid close | Sleep mode
+Bag packed | Bag tomorrow
+Lights off | Lights left
+Badge out | Forgot badge
+Commute home | Stay late
+Golden hour walk | Fluorescent stay
+Dinner plan | Takeout again
+Cook | Order
+Recipe new | Same pasta
+Grocery stop | Empty fridge
+Chop | Assemble
+From scratch day | Assembly
+Simmer | Microwave again
+Table set day | Couch dinner
+Candle dinner | Screen dinner
+Talk | Show on
+Phones away | Phones out
+One conversation | Three screens
+Dishes together | Dishes later
+Kitchen clean | Kitchen tomorrow
+Couch | Bed early
+Chapter | Episode
+Record spin | Autoplay
+Lamp | Overhead night
+Tea night | Wine night
+Puzzle | Scroll night
+Knit | Notification night
+Letter written | Text sent
+Call a parent | Like a photo
+Porch minute | Inbox minute
+Stars | Feed
+Cricket night | Notification night
+Window open night | AC night
+Fan hum | Silence night
+Book down | Phone down
+Lights out night | One more scroll
+Sleep comes | Sleep fights
+Dream soft | Dream none
+Morning again | Still night
+Another day | Same day
+Fresh start | Carry over
+Blank page | Unfinished
+New list | Old list
+Hope | Habit
+Try | Routine
+Begin | Continue
+First try day | Hundredth
+Learning | Mastered
+Awkward | Fluent
+Beginner | Old hand
+Novice | Expert
+Student | Teacher
+Question | Answer
+Curious | Certain
+Wonder | Know
+Ask | Tell
+Listen day | Lecture
+Notice | Overlook
+Detail | Blur
+Sharp eye | Soft focus
+Close look | Glance
+Study | Skim
+Reread | Once through
+Margin | Clean page
+Dog ear | Bookmark day
+Library copy | Own copy
+Due back | Kept
+Renewed | Returned
+Wait list day | On the shelf
+Hold | Available
+New arrival | Classic
+Bestseller | Obscure
+Everyone read | Only you
+Book club pick | Secret favorite
+Underlined | Unmarked
+Loved | Abandoned
+Finished | Halfway
+Series done | Book one
+Sequel | Standalone
+Trilogy | Single
+Box set | Slim volume
+Doorstop | Novella
+Epic day | Short story
+Poem | Manual
+Field guide | Novel day
+Cookbook | Memoir
+Atlas day | Diary
+Letters | Essays
+Speech | Whisper page
+Manifesto | Note to self
+Broadside | Marginalia
+Headline day | Footnote
+Caption | Body text
+Pull quote | Paragraph
+Abstract | Story
+Summary | Scene
+Logline | Chapter
+Trailer | Film
+Teaser | Feature
+Short | Feature length
+Pilot | Series finale
+Cliffhanger | Resolved
+To be continued | The end
+Opening credits | End crawl
+Cold open | Title card
+Theme song | Credits music
+Recap | Premiere night
+Binge | Weekly
+Spoiler | Untouched
+Rewatch | First watch
+Comfort show | New show
+Background | Full attention
+Subtitles | Dub
+Original | Remake
+Black and white | Color
+Silent | Talkie
+Wide shot | Close up
+Long take | Quick cut
+Practical | CGI
+Miniature | Green screen
+Matte | LED wall
+Film grain | Digital clean
+IMAX | Phone screen
+Theater | Couch view
+Opening night day | Streaming night
+Popcorn bucket | Homemade bowl
+Recliner | Folding chair
+Assigned seat | Festival lawn
+Encore film | Credits already
+Stay seated | Rush out
+Discuss | Silent walk
+Hot take day | Sit with it
+Loved it | Mixed
+Five stars | Two stars
+Rewatch soon | Once was enough
+Recommend | Keep it
+Lend the book | Keep the copy
+Pass along | Shelf it
+Gift it | Save it
+Share | Hoard
+Lend | Guard
+Borrow | Buy
+Library day | Bookstore
+Used copy | New copy
+Marginalia found | Clean pages
+Previous reader | First owner
+Inscription | Blank flyleaf
+Dedication | None
+Signed | Unsigned
+First edition | Paperback
+Clothbound | Mass market
+Dust jacket | Naked boards
+Slipcase | Pocket
+Reading copy | Display copy
+Bedside stack | Floor stack
+One book | Tower
+Current | Abandoned pile
+Next up | Someday shelf
+TBR short | TBR long
+Finished pile | Unread pile
+Read aloud | Silent read
+Shared chapter | Solo chapter
+Bedtime read | Commute read
+Lunch read | Desk read
+Bathtub | Armchair
+Hammock read | Desk lamp
+Porch read | Office read
+Rain read | Sun read
+Winter read | Summer read
+Long afternoon | Stolen minute
+Another chapter | Single page
+The end | Continued later
+Satisfied | Wanting more
+Closed book | Open again
+Shelf returned | Under pillow
+Remembered | Forgotten
+Quoted later | Lost the line
+Changed you | Passed through
+Kept | Let go
+Carried | Set down
+Beginning again | Finished for good

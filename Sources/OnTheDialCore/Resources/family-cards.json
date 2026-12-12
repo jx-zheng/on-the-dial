@@ -1,0 +1,1325 @@
+{
+  "pack": "family",
+  "cards": [
+    {
+      "id": "f0001",
+      "left": "Hot",
+      "right": "Cold"
+    },
+    {
+      "id": "f0002",
+      "left": "Big",
+      "right": "Small"
+    },
+    {
+      "id": "f0003",
+      "left": "Fast",
+      "right": "Slow"
+    },
+    {
+      "id": "f0004",
+      "left": "Old",
+      "right": "Young"
+    },
+    {
+      "id": "f0005",
+      "left": "Heavy",
+      "right": "Light"
+    },
+    {
+      "id": "f0006",
+      "left": "Tall",
+      "right": "Short"
+    },
+    {
+      "id": "f0007",
+      "left": "Wide",
+      "right": "Narrow"
+    },
+    {
+      "id": "f0008",
+      "left": "Near",
+      "right": "Far"
+    },
+    {
+      "id": "f0009",
+      "left": "Cheap",
+      "right": "Expensive"
+    },
+    {
+      "id": "f0010",
+      "left": "Good",
+      "right": "Bad"
+    },
+    {
+      "id": "f0011",
+      "left": "Easy",
+      "right": "Hard"
+    },
+    {
+      "id": "f0012",
+      "left": "Loud",
+      "right": "Quiet"
+    },
+    {
+      "id": "f0013",
+      "left": "Bright",
+      "right": "Dark"
+    },
+    {
+      "id": "f0014",
+      "left": "Sweet",
+      "right": "Sour"
+    },
+    {
+      "id": "f0015",
+      "left": "Trashy",
+      "right": "Classy"
+    },
+    {
+      "id": "f0016",
+      "left": "Fresh",
+      "right": "Stale"
+    },
+    {
+      "id": "f0017",
+      "left": "Wet",
+      "right": "Dry"
+    },
+    {
+      "id": "f0018",
+      "left": "Clean",
+      "right": "Dirty"
+    },
+    {
+      "id": "f0019",
+      "left": "Safe",
+      "right": "Dangerous"
+    },
+    {
+      "id": "f0020",
+      "left": "Plush",
+      "right": "Scratchy"
+    },
+    {
+      "id": "f0021",
+      "left": "Guilty pleasure",
+      "right": "High art"
+    },
+    {
+      "id": "f0022",
+      "left": "Full",
+      "right": "Empty"
+    },
+    {
+      "id": "f0023",
+      "left": "Tedious",
+      "right": "Thrilling"
+    },
+    {
+      "id": "f0024",
+      "left": "Public",
+      "right": "Private"
+    },
+    {
+      "id": "f0025",
+      "left": "Early",
+      "right": "Late"
+    },
+    {
+      "id": "f0026",
+      "left": "Fancy",
+      "right": "Plain"
+    },
+    {
+      "id": "f0027",
+      "left": "Formal",
+      "right": "Casual"
+    },
+    {
+      "id": "f0028",
+      "left": "Polite",
+      "right": "Rude"
+    },
+    {
+      "id": "f0029",
+      "left": "Kind",
+      "right": "Mean"
+    },
+    {
+      "id": "f0030",
+      "left": "Generous",
+      "right": "Selfish"
+    },
+    {
+      "id": "f0031",
+      "left": "Honest",
+      "right": "Dishonest"
+    },
+    {
+      "id": "f0032",
+      "left": "Fair",
+      "right": "Unfair"
+    },
+    {
+      "id": "f0033",
+      "left": "Minor offense",
+      "right": "Major crime"
+    },
+    {
+      "id": "f0034",
+      "left": "Believable",
+      "right": "Unbelievable"
+    },
+    {
+      "id": "f0035",
+      "left": "Kid-friendly",
+      "right": "Nightmare fuel"
+    },
+    {
+      "id": "f0036",
+      "left": "Natural",
+      "right": "Artificial"
+    },
+    {
+      "id": "f0037",
+      "left": "Wild",
+      "right": "Tame"
+    },
+    {
+      "id": "f0038",
+      "left": "Crowded",
+      "right": "Deserted"
+    },
+    {
+      "id": "f0039",
+      "left": "Scam",
+      "right": "Bargain"
+    },
+    {
+      "id": "f0040",
+      "left": "Cringe",
+      "right": "Legendary"
+    },
+    {
+      "id": "f0041",
+      "left": "Summer",
+      "right": "Winter"
+    },
+    {
+      "id": "f0042",
+      "left": "Bad habit",
+      "right": "Virtue"
+    },
+    {
+      "id": "f0043",
+      "left": "Famous",
+      "right": "Unknown"
+    },
+    {
+      "id": "f0044",
+      "left": "Trendy",
+      "right": "Timeless"
+    },
+    {
+      "id": "f0045",
+      "left": "Common",
+      "right": "Rare"
+    },
+    {
+      "id": "f0046",
+      "left": "Useful",
+      "right": "Useless"
+    },
+    {
+      "id": "f0047",
+      "left": "Important",
+      "right": "Trivial"
+    },
+    {
+      "id": "f0048",
+      "left": "Optional",
+      "right": "Required"
+    },
+    {
+      "id": "f0049",
+      "left": "Permanent",
+      "right": "Temporary"
+    },
+    {
+      "id": "f0050",
+      "left": "Serious",
+      "right": "Silly"
+    },
+    {
+      "id": "f0051",
+      "left": "Cozy",
+      "right": "Bleak"
+    },
+    {
+      "id": "f0052",
+      "left": "Beautiful",
+      "right": "Ugly"
+    },
+    {
+      "id": "f0053",
+      "left": "Mundane",
+      "right": "Magical"
+    },
+    {
+      "id": "f0054",
+      "left": "Calm",
+      "right": "Angry"
+    },
+    {
+      "id": "f0055",
+      "left": "Busy",
+      "right": "Idle"
+    },
+    {
+      "id": "f0056",
+      "left": "Catnap",
+      "right": "Hibernation"
+    },
+    {
+      "id": "f0057",
+      "left": "Healthy",
+      "right": "Sick"
+    },
+    {
+      "id": "f0058",
+      "left": "Awake",
+      "right": "Asleep"
+    },
+    {
+      "id": "f0059",
+      "left": "Brave",
+      "right": "Scared"
+    },
+    {
+      "id": "f0060",
+      "left": "Happy",
+      "right": "Sad"
+    },
+    {
+      "id": "f0061",
+      "left": "Smooth",
+      "right": "Rough"
+    },
+    {
+      "id": "f0062",
+      "left": "Sharp",
+      "right": "Dull"
+    },
+    {
+      "id": "f0063",
+      "left": "Cooked",
+      "right": "Raw"
+    },
+    {
+      "id": "f0064",
+      "left": "Healthy meal",
+      "right": "Junk food"
+    },
+    {
+      "id": "f0065",
+      "left": "Tacky",
+      "right": "Tasteful"
+    },
+    {
+      "id": "f0066",
+      "left": "Snack",
+      "right": "Meal"
+    },
+    {
+      "id": "f0067",
+      "left": "Starving",
+      "right": "Stuffed"
+    },
+    {
+      "id": "f0068",
+      "left": "Messy",
+      "right": "Neat"
+    },
+    {
+      "id": "f0069",
+      "left": "Chaos",
+      "right": "Order"
+    },
+    {
+      "id": "f0070",
+      "left": "Obvious",
+      "right": "Subtle"
+    },
+    {
+      "id": "f0071",
+      "left": "Fragile",
+      "right": "Indestructible"
+    },
+    {
+      "id": "f0072",
+      "left": "Likely",
+      "right": "Unlikely"
+    },
+    {
+      "id": "f0073",
+      "left": "Glamorous",
+      "right": "Gritty"
+    },
+    {
+      "id": "f0074",
+      "left": "Often",
+      "right": "Rarely"
+    },
+    {
+      "id": "f0075",
+      "left": "City",
+      "right": "Country"
+    },
+    {
+      "id": "f0076",
+      "left": "Coastal",
+      "right": "Inland"
+    },
+    {
+      "id": "f0077",
+      "left": "Calming",
+      "right": "Chaotic"
+    },
+    {
+      "id": "f0078",
+      "left": "Nostalgic",
+      "right": "Futuristic"
+    },
+    {
+      "id": "f0079",
+      "left": "Instant",
+      "right": "Eternal"
+    },
+    {
+      "id": "f0080",
+      "left": "Botched",
+      "right": "Flawless"
+    },
+    {
+      "id": "f0081",
+      "left": "Desert",
+      "right": "Rainforest"
+    },
+    {
+      "id": "f0082",
+      "left": "Comedy",
+      "right": "Tragedy"
+    },
+    {
+      "id": "f0083",
+      "left": "Brand new",
+      "right": "Vintage"
+    },
+    {
+      "id": "f0084",
+      "left": "Love",
+      "right": "Hate"
+    },
+    {
+      "id": "f0085",
+      "left": "Trusted",
+      "right": "Distrusted"
+    },
+    {
+      "id": "f0086",
+      "left": "Together",
+      "right": "Alone"
+    },
+    {
+      "id": "f0087",
+      "left": "Many",
+      "right": "Few"
+    },
+    {
+      "id": "f0088",
+      "left": "High pitch",
+      "right": "Low pitch"
+    },
+    {
+      "id": "f0089",
+      "left": "Effortless",
+      "right": "Grueling"
+    },
+    {
+      "id": "f0090",
+      "left": "Deep",
+      "right": "Shallow"
+    },
+    {
+      "id": "f0091",
+      "left": "Thick",
+      "right": "Thin"
+    },
+    {
+      "id": "f0092",
+      "left": "Beginner",
+      "right": "Expert"
+    },
+    {
+      "id": "f0093",
+      "left": "Dabbled",
+      "right": "Obsessed"
+    },
+    {
+      "id": "f0094",
+      "left": "Forgettable",
+      "right": "Unforgettable"
+    },
+    {
+      "id": "f0095",
+      "left": "Wholesome",
+      "right": "Mischievous"
+    },
+    {
+      "id": "f0096",
+      "left": "Shy",
+      "right": "Outgoing"
+    },
+    {
+      "id": "f0097",
+      "left": "Bossy",
+      "right": "Passive"
+    },
+    {
+      "id": "f0098",
+      "left": "Work",
+      "right": "Play"
+    },
+    {
+      "id": "f0099",
+      "left": "Homebody",
+      "right": "Globetrotter"
+    },
+    {
+      "id": "f0100",
+      "left": "Planned",
+      "right": "Spontaneous"
+    },
+    {
+      "id": "f0101",
+      "left": "Patient",
+      "right": "Impatient"
+    },
+    {
+      "id": "f0102",
+      "left": "Humble",
+      "right": "Arrogant"
+    },
+    {
+      "id": "f0103",
+      "left": "Optimistic",
+      "right": "Pessimistic"
+    },
+    {
+      "id": "f0104",
+      "left": "Baggy clothes",
+      "right": "Skinny fit"
+    },
+    {
+      "id": "f0105",
+      "left": "Overrated",
+      "right": "Underrated"
+    },
+    {
+      "id": "f0106",
+      "left": "Underpaid",
+      "right": "Overpaid"
+    },
+    {
+      "id": "f0107",
+      "left": "Artsy film",
+      "right": "Crowd pleaser"
+    },
+    {
+      "id": "f0108",
+      "left": "Easy to spell",
+      "right": "Hard to spell"
+    },
+    {
+      "id": "f0109",
+      "left": "Hard to find",
+      "right": "Easy to find"
+    },
+    {
+      "id": "f0110",
+      "left": "Simple",
+      "right": "Complex"
+    },
+    {
+      "id": "f0111",
+      "left": "Underdog",
+      "right": "Favorite"
+    },
+    {
+      "id": "f0112",
+      "left": "Hero",
+      "right": "Villain"
+    },
+    {
+      "id": "f0113",
+      "left": "Rough draft",
+      "right": "Final draft"
+    },
+    {
+      "id": "f0114",
+      "left": "Day",
+      "right": "Night"
+    },
+    {
+      "id": "f0115",
+      "left": "Harmless",
+      "right": "Harmful"
+    },
+    {
+      "id": "f0116",
+      "left": "Gimmick",
+      "right": "Classic"
+    },
+    {
+      "id": "f0117",
+      "left": "Pristine",
+      "right": "Battered"
+    },
+    {
+      "id": "f0118",
+      "left": "Crunchy",
+      "right": "Soggy"
+    },
+    {
+      "id": "f0119",
+      "left": "Bland",
+      "right": "Flavorful"
+    },
+    {
+      "id": "f0120",
+      "left": "Handmade",
+      "right": "Factory made"
+    },
+    {
+      "id": "f0121",
+      "left": "Stingy",
+      "right": "Extravagant"
+    },
+    {
+      "id": "f0122",
+      "left": "Claustrophobic",
+      "right": "Vast"
+    },
+    {
+      "id": "f0123",
+      "left": "Traditional",
+      "right": "Modern"
+    },
+    {
+      "id": "f0124",
+      "left": "Tangled",
+      "right": "Untangled"
+    },
+    {
+      "id": "f0125",
+      "left": "Understated",
+      "right": "Flashy"
+    },
+    {
+      "id": "f0126",
+      "left": "Mystery",
+      "right": "Open book"
+    },
+    {
+      "id": "f0127",
+      "left": "Baffling",
+      "right": "Crystal clear"
+    },
+    {
+      "id": "f0128",
+      "left": "Meek",
+      "right": "Fierce"
+    },
+    {
+      "id": "f0129",
+      "left": "Past",
+      "right": "Future"
+    },
+    {
+      "id": "f0130",
+      "left": "Local",
+      "right": "Global"
+    },
+    {
+      "id": "f0131",
+      "left": "Muted colors",
+      "right": "Vivid colors"
+    },
+    {
+      "id": "f0132",
+      "left": "Harmonious",
+      "right": "Clashing"
+    },
+    {
+      "id": "f0133",
+      "left": "Genius",
+      "right": "Foolish"
+    },
+    {
+      "id": "f0134",
+      "left": "Blunt",
+      "right": "Diplomatic"
+    },
+    {
+      "id": "f0135",
+      "left": "Cautious",
+      "right": "Reckless"
+    },
+    {
+      "id": "f0136",
+      "left": "Overprotective",
+      "right": "Neglectful"
+    },
+    {
+      "id": "f0137",
+      "left": "Sleepy",
+      "right": "Hyper"
+    },
+    {
+      "id": "f0138",
+      "left": "Encouraged",
+      "right": "Forbidden"
+    },
+    {
+      "id": "f0139",
+      "left": "Meticulous",
+      "right": "Careless"
+    },
+    {
+      "id": "f0140",
+      "left": "Literal",
+      "right": "Metaphorical"
+    },
+    {
+      "id": "f0141",
+      "left": "Proven",
+      "right": "Rumored"
+    },
+    {
+      "id": "f0142",
+      "left": "Hoped for",
+      "right": "Dreaded"
+    },
+    {
+      "id": "f0143",
+      "left": "Delicate",
+      "right": "Rugged"
+    },
+    {
+      "id": "f0144",
+      "left": "Essential",
+      "right": "Expendable"
+    },
+    {
+      "id": "f0145",
+      "left": "Expected",
+      "right": "Surprise"
+    },
+    {
+      "id": "f0146",
+      "left": "Mellow",
+      "right": "Intense"
+    },
+    {
+      "id": "f0147",
+      "left": "Squishy",
+      "right": "Rock-solid"
+    },
+    {
+      "id": "f0148",
+      "left": "Morning person",
+      "right": "Night owl"
+    },
+    {
+      "id": "f0149",
+      "left": "Solitary",
+      "right": "Social"
+    },
+    {
+      "id": "f0150",
+      "left": "Sleek",
+      "right": "Clunky"
+    },
+    {
+      "id": "f0151",
+      "left": "Ashamed",
+      "right": "Proud"
+    },
+    {
+      "id": "f0152",
+      "left": "Welcomed",
+      "right": "Shut out"
+    },
+    {
+      "id": "f0153",
+      "left": "Annoyance",
+      "right": "Catastrophe"
+    },
+    {
+      "id": "f0154",
+      "left": "Settled",
+      "right": "Restless"
+    },
+    {
+      "id": "f0155",
+      "left": "Plains",
+      "right": "Peaks"
+    },
+    {
+      "id": "f0156",
+      "left": "Wasteful",
+      "right": "Resourceful"
+    },
+    {
+      "id": "f0157",
+      "left": "Obstacle",
+      "right": "Shortcut"
+    },
+    {
+      "id": "f0158",
+      "left": "Stealthy",
+      "right": "Conspicuous"
+    },
+    {
+      "id": "f0159",
+      "left": "Ordinary",
+      "right": "Special"
+    },
+    {
+      "id": "f0160",
+      "left": "Normal",
+      "right": "Weird"
+    },
+    {
+      "id": "f0161",
+      "left": "Sincere",
+      "right": "Sarcastic"
+    },
+    {
+      "id": "f0162",
+      "left": "Backwoods",
+      "right": "Metropolis"
+    },
+    {
+      "id": "f0163",
+      "left": "Manicured",
+      "right": "Overgrown"
+    },
+    {
+      "id": "f0164",
+      "left": "Worthless",
+      "right": "Priceless"
+    },
+    {
+      "id": "f0165",
+      "left": "Forgotten",
+      "right": "Iconic"
+    },
+    {
+      "id": "f0166",
+      "left": "Unanimous",
+      "right": "Polarizing"
+    },
+    {
+      "id": "f0167",
+      "left": "Devoted",
+      "right": "Apathetic"
+    },
+    {
+      "id": "f0168",
+      "left": "Peace",
+      "right": "War"
+    },
+    {
+      "id": "f0169",
+      "left": "Soothing",
+      "right": "Irritating"
+    },
+    {
+      "id": "f0170",
+      "left": "Obscure",
+      "right": "Household name"
+    },
+    {
+      "id": "f0171",
+      "left": "Microscopic",
+      "right": "Galactic"
+    },
+    {
+      "id": "f0172",
+      "left": "Nail-biter",
+      "right": "Blowout"
+    },
+    {
+      "id": "f0173",
+      "left": "Relaxed",
+      "right": "Rushed"
+    },
+    {
+      "id": "f0174",
+      "left": "Repetitive",
+      "right": "Novel"
+    },
+    {
+      "id": "f0175",
+      "left": "Rhythmic",
+      "right": "Off-beat"
+    },
+    {
+      "id": "f0176",
+      "left": "Eager",
+      "right": "Reluctant"
+    },
+    {
+      "id": "f0177",
+      "left": "Painless",
+      "right": "Agonizing"
+    },
+    {
+      "id": "f0178",
+      "left": "Lively",
+      "right": "Worn out"
+    },
+    {
+      "id": "f0179",
+      "left": "Savory",
+      "right": "Sugary"
+    },
+    {
+      "id": "f0180",
+      "left": "Straight",
+      "right": "Curved"
+    },
+    {
+      "id": "f0181",
+      "left": "Flexible",
+      "right": "Stiff"
+    },
+    {
+      "id": "f0182",
+      "left": "Pure",
+      "right": "Mixed"
+    },
+    {
+      "id": "f0183",
+      "left": "Round",
+      "right": "Pointy"
+    },
+    {
+      "id": "f0184",
+      "left": "Capable",
+      "right": "Clueless"
+    },
+    {
+      "id": "f0185",
+      "left": "Meh",
+      "right": "Masterpiece"
+    },
+    {
+      "id": "f0186",
+      "left": "Urgent",
+      "right": "Routine"
+    },
+    {
+      "id": "f0187",
+      "left": "Sticky",
+      "right": "Slippery"
+    },
+    {
+      "id": "f0188",
+      "left": "Opaque",
+      "right": "See-through"
+    },
+    {
+      "id": "f0189",
+      "left": "Heavy sleeper",
+      "right": "Light sleeper"
+    },
+    {
+      "id": "f0190",
+      "left": "Chatty",
+      "right": "Tight-lipped"
+    },
+    {
+      "id": "f0191",
+      "left": "Gullible",
+      "right": "Skeptical"
+    },
+    {
+      "id": "f0192",
+      "left": "Tender",
+      "right": "Tough"
+    },
+    {
+      "id": "f0193",
+      "left": "Unripe",
+      "right": "Ripe"
+    },
+    {
+      "id": "f0194",
+      "left": "Weak",
+      "right": "Strong"
+    },
+    {
+      "id": "f0195",
+      "left": "Peaceful",
+      "right": "Stormy"
+    },
+    {
+      "id": "f0196",
+      "left": "Loyal",
+      "right": "Fickle"
+    },
+    {
+      "id": "f0197",
+      "left": "Open-minded",
+      "right": "Stubborn"
+    },
+    {
+      "id": "f0198",
+      "left": "Practical",
+      "right": "Dreamy"
+    },
+    {
+      "id": "f0199",
+      "left": "Decisive",
+      "right": "Indecisive"
+    },
+    {
+      "id": "f0200",
+      "left": "Specific",
+      "right": "Vague"
+    },
+    {
+      "id": "f0201",
+      "left": "Direct",
+      "right": "Roundabout"
+    },
+    {
+      "id": "f0202",
+      "left": "Spacious",
+      "right": "Cramped"
+    },
+    {
+      "id": "f0203",
+      "left": "Warm",
+      "right": "Cool"
+    },
+    {
+      "id": "f0204",
+      "left": "In focus",
+      "right": "Blurry"
+    },
+    {
+      "id": "f0205",
+      "left": "Close-up",
+      "right": "Panorama"
+    },
+    {
+      "id": "f0206",
+      "left": "Graceful",
+      "right": "Awkward"
+    },
+    {
+      "id": "f0207",
+      "left": "Modest",
+      "right": "Epic"
+    },
+    {
+      "id": "f0208",
+      "left": "Sprout",
+      "right": "Redwood"
+    },
+    {
+      "id": "f0209",
+      "left": "Velvety",
+      "right": "Grainy"
+    },
+    {
+      "id": "f0210",
+      "left": "Drought",
+      "right": "Flood"
+    },
+    {
+      "id": "f0211",
+      "left": "Humid",
+      "right": "Bone-dry"
+    },
+    {
+      "id": "f0212",
+      "left": "Breeze",
+      "right": "Hurricane"
+    },
+    {
+      "id": "f0213",
+      "left": "Cloudy",
+      "right": "Blue sky"
+    },
+    {
+      "id": "f0214",
+      "left": "Foggy",
+      "right": "Clear view"
+    },
+    {
+      "id": "f0215",
+      "left": "Whisper",
+      "right": "Roar"
+    },
+    {
+      "id": "f0216",
+      "left": "Monotone",
+      "right": "Melodic"
+    },
+    {
+      "id": "f0217",
+      "left": "Coded",
+      "right": "Plainspoken"
+    },
+    {
+      "id": "f0218",
+      "left": "Gibberish",
+      "right": "Poetry"
+    },
+    {
+      "id": "f0219",
+      "left": "Textbook English",
+      "right": "Street slang"
+    },
+    {
+      "id": "f0220",
+      "left": "Epic tale",
+      "right": "One-liner"
+    },
+    {
+      "id": "f0221",
+      "left": "Cozy story",
+      "right": "Scary story"
+    },
+    {
+      "id": "f0222",
+      "left": "Chatterbox",
+      "right": "Mime"
+    },
+    {
+      "id": "f0223",
+      "left": "Quick",
+      "right": "Endless"
+    },
+    {
+      "id": "f0224",
+      "left": "Competitive",
+      "right": "Cooperative"
+    },
+    {
+      "id": "f0225",
+      "left": "Bashful",
+      "right": "Showstopper"
+    },
+    {
+      "id": "f0226",
+      "left": "Winged it",
+      "right": "Overprepared"
+    },
+    {
+      "id": "f0227",
+      "left": "Acoustic",
+      "right": "Electronic"
+    },
+    {
+      "id": "f0228",
+      "left": "Abstract painting",
+      "right": "Photorealistic"
+    },
+    {
+      "id": "f0229",
+      "left": "Dense",
+      "right": "Airy"
+    },
+    {
+      "id": "f0230",
+      "left": "Sparse",
+      "right": "Packed"
+    },
+    {
+      "id": "f0231",
+      "left": "Balanced",
+      "right": "Lopsided"
+    },
+    {
+      "id": "f0232",
+      "left": "Stable",
+      "right": "Wobbly"
+    },
+    {
+      "id": "f0233",
+      "left": "Gentle",
+      "right": "Brutal"
+    },
+    {
+      "id": "f0234",
+      "left": "Inventive",
+      "right": "Unoriginal"
+    },
+    {
+      "id": "f0235",
+      "left": "Earworm",
+      "right": "White noise"
+    },
+    {
+      "id": "f0236",
+      "left": "Mainstream",
+      "right": "Niche"
+    },
+    {
+      "id": "f0237",
+      "left": "Neighborhood spot",
+      "right": "Tourist trap"
+    },
+    {
+      "id": "f0238",
+      "left": "Walkable",
+      "right": "Drive only"
+    },
+    {
+      "id": "f0239",
+      "left": "Reliable",
+      "right": "Unreliable"
+    },
+    {
+      "id": "f0240",
+      "left": "Scenic",
+      "right": "Utilitarian"
+    },
+    {
+      "id": "f0241",
+      "left": "Repairable",
+      "right": "Disposable"
+    },
+    {
+      "id": "f0242",
+      "left": "Forgiving",
+      "right": "Strict"
+    },
+    {
+      "id": "f0243",
+      "left": "Relaxing",
+      "right": "Stressful"
+    },
+    {
+      "id": "f0244",
+      "left": "Comforting",
+      "right": "Unsettling"
+    },
+    {
+      "id": "f0245",
+      "left": "Undercooked",
+      "right": "Charred"
+    },
+    {
+      "id": "f0246",
+      "left": "Fizzy",
+      "right": "Flat"
+    },
+    {
+      "id": "f0247",
+      "left": "Creamy",
+      "right": "Chunky"
+    },
+    {
+      "id": "f0248",
+      "left": "Thirsty",
+      "right": "Hydrated"
+    },
+    {
+      "id": "f0249",
+      "left": "Scruffy",
+      "right": "Immaculate"
+    },
+    {
+      "id": "f0250",
+      "left": "Fragrant",
+      "right": "Foul"
+    },
+    {
+      "id": "f0251",
+      "left": "Rusty",
+      "right": "Gleaming"
+    },
+    {
+      "id": "f0252",
+      "left": "Decadent",
+      "right": "Spartan"
+    },
+    {
+      "id": "f0253",
+      "left": "Pungent",
+      "right": "Odorless"
+    },
+    {
+      "id": "f0254",
+      "left": "Icy",
+      "right": "Fiery"
+    },
+    {
+      "id": "f0255",
+      "left": "Minimalist",
+      "right": "Maximalist"
+    },
+    {
+      "id": "f0256",
+      "left": "Expressive",
+      "right": "Poker face"
+    },
+    {
+      "id": "f0257",
+      "left": "Sensitive",
+      "right": "Thick-skinned"
+    },
+    {
+      "id": "f0258",
+      "left": "Refreshing",
+      "right": "Exhausting"
+    },
+    {
+      "id": "f0259",
+      "left": "Armored",
+      "right": "Exposed"
+    },
+    {
+      "id": "f0260",
+      "left": "Analog",
+      "right": "Digital"
+    },
+    {
+      "id": "f0261",
+      "left": "Lullaby",
+      "right": "Marching band"
+    },
+    {
+      "id": "f0262",
+      "left": "Dry humor",
+      "right": "Slapstick"
+    },
+    {
+      "id": "f0263",
+      "left": "Affectionate",
+      "right": "Independent"
+    },
+    {
+      "id": "f0264",
+      "left": "Hollow",
+      "right": "Solid"
+    }
+  ]
+}

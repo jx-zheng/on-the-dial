@@ -1,0 +1,264 @@
+Hot | Cold
+Big | Small
+Fast | Slow
+Old | Young
+Heavy | Light
+Tall | Short
+Wide | Narrow
+Near | Far
+Cheap | Expensive
+Good | Bad
+Easy | Hard
+Loud | Quiet
+Bright | Dark
+Sweet | Sour
+Trashy | Classy
+Fresh | Stale
+Wet | Dry
+Clean | Dirty
+Safe | Dangerous
+Plush | Scratchy
+Guilty pleasure | High art
+Full | Empty
+Tedious | Thrilling
+Public | Private
+Early | Late
+Fancy | Plain
+Formal | Casual
+Polite | Rude
+Kind | Mean
+Generous | Selfish
+Honest | Dishonest
+Fair | Unfair
+Minor offense | Major crime
+Believable | Unbelievable
+Kid-friendly | Nightmare fuel
+Natural | Artificial
+Wild | Tame
+Crowded | Deserted
+Scam | Bargain
+Cringe | Legendary
+Summer | Winter
+Bad habit | Virtue
+Famous | Unknown
+Trendy | Timeless
+Common | Rare
+Useful | Useless
+Important | Trivial
+Optional | Required
+Permanent | Temporary
+Serious | Silly
+Cozy | Bleak
+Beautiful | Ugly
+Mundane | Magical
+Calm | Angry
+Busy | Idle
+Catnap | Hibernation
+Healthy | Sick
+Awake | Asleep
+Brave | Scared
+Happy | Sad
+Smooth | Rough
+Sharp | Dull
+Cooked | Raw
+Healthy meal | Junk food
+Tacky | Tasteful
+Snack | Meal
+Starving | Stuffed
+Messy | Neat
+Chaos | Order
+Obvious | Subtle
+Fragile | Indestructible
+Likely | Unlikely
+Glamorous | Gritty
+Often | Rarely
+City | Country
+Coastal | Inland
+Calming | Chaotic
+Nostalgic | Futuristic
+Instant | Eternal
+Botched | Flawless
+Desert | Rainforest
+Comedy | Tragedy
+Brand new | Vintage
+Love | Hate
+Trusted | Distrusted
+Together | Alone
+Many | Few
+High pitch | Low pitch
+Effortless | Grueling
+Deep | Shallow
+Thick | Thin
+Beginner | Expert
+Dabbled | Obsessed
+Forgettable | Unforgettable
+Wholesome | Mischievous
+Shy | Outgoing
+Bossy | Passive
+Work | Play
+Homebody | Globetrotter
+Planned | Spontaneous
+Patient | Impatient
+Humble | Arrogant
+Optimistic | Pessimistic
+Baggy clothes | Skinny fit
+Overrated | Underrated
+Underpaid | Overpaid
+Artsy film | Crowd pleaser
+Easy to spell | Hard to spell
+Hard to find | Easy to find
+Simple | Complex
+Underdog | Favorite
+Hero | Villain
+Rough draft | Final draft
+Day | Night
+Harmless | Harmful
+Gimmick | Classic
+Pristine | Battered
+Crunchy | Soggy
+Bland | Flavorful
+Handmade | Factory made
+Stingy | Extravagant
+Claustrophobic | Vast
+Traditional | Modern
+Tangled | Untangled
+Understated | Flashy
+Mystery | Open book
+Baffling | Crystal clear
+Meek | Fierce
+Past | Future
+Local | Global
+Muted colors | Vivid colors
+Harmonious | Clashing
+Genius | Foolish
+Blunt | Diplomatic
+Cautious | Reckless
+Overprotective | Neglectful
+Sleepy | Hyper
+Encouraged | Forbidden
+Meticulous | Careless
+Literal | Metaphorical
+Proven | Rumored
+Hoped for | Dreaded
+Delicate | Rugged
+Essential | Expendable
+Expected | Surprise
+Mellow | Intense
+Squishy | Rock-solid
+Morning person | Night owl
+Solitary | Social
+Sleek | Clunky
+Ashamed | Proud
+Welcomed | Shut out
+Annoyance | Catastrophe
+Settled | Restless
+Plains | Peaks
+Wasteful | Resourceful
+Obstacle | Shortcut
+Stealthy | Conspicuous
+Ordinary | Special
+Normal | Weird
+Sincere | Sarcastic
+Backwoods | Metropolis
+Manicured | Overgrown
+Worthless | Priceless
+Forgotten | Iconic
+Unanimous | Polarizing
+Devoted | Apathetic
+Peace | War
+Soothing | Irritating
+Obscure | Household name
+Microscopic | Galactic
+Nail-biter | Blowout
+Relaxed | Rushed
+Repetitive | Novel
+Rhythmic | Off-beat
+Eager | Reluctant
+Painless | Agonizing
+Lively | Worn out
+Savory | Sugary
+Straight | Curved
+Flexible | Stiff
+Pure | Mixed
+Round | Pointy
+Capable | Clueless
+Meh | Masterpiece
+Urgent | Routine
+Sticky | Slippery
+Opaque | See-through
+Heavy sleeper | Light sleeper
+Chatty | Tight-lipped
+Gullible | Skeptical
+Tender | Tough
+Unripe | Ripe
+Weak | Strong
+Peaceful | Stormy
+Loyal | Fickle
+Open-minded | Stubborn
+Practical | Dreamy
+Decisive | Indecisive
+Specific | Vague
+Direct | Roundabout
+Spacious | Cramped
+Warm | Cool
+In focus | Blurry
+Close-up | Panorama
+Graceful | Awkward
+Modest | Epic
+Sprout | Redwood
+Velvety | Grainy
+Drought | Flood
+Humid | Bone-dry
+Breeze | Hurricane
+Cloudy | Blue sky
+Foggy | Clear view
+Whisper | Roar
+Monotone | Melodic
+Coded | Plainspoken
+Gibberish | Poetry
+Textbook English | Street slang
+Epic tale | One-liner
+Cozy story | Scary story
+Chatterbox | Mime
+Quick | Endless
+Competitive | Cooperative
+Bashful | Showstopper
+Winged it | Overprepared
+Acoustic | Electronic
+Abstract painting | Photorealistic
+Dense | Airy
+Sparse | Packed
+Balanced | Lopsided
+Stable | Wobbly
+Gentle | Brutal
+Inventive | Unoriginal
+Earworm | White noise
+Mainstream | Niche
+Neighborhood spot | Tourist trap
+Walkable | Drive only
+Reliable | Unreliable
+Scenic | Utilitarian
+Repairable | Disposable
+Forgiving | Strict
+Relaxing | Stressful
+Comforting | Unsettling
+Undercooked | Charred
+Fizzy | Flat
+Creamy | Chunky
+Thirsty | Hydrated
+Scruffy | Immaculate
+Fragrant | Foul
+Rusty | Gleaming
+Decadent | Spartan
+Pungent | Odorless
+Icy | Fiery
+Minimalist | Maximalist
+Expressive | Poker face
+Sensitive | Thick-skinned
+Refreshing | Exhausting
+Armored | Exposed
+Analog | Digital
+Lullaby | Marching band
+Dry humor | Slapstick
+Affectionate | Independent
+Hollow | Solid

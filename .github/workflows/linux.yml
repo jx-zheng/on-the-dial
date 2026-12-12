@@ -1,0 +1,29 @@
+name: Linux core
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/linux.yml"
+      - "Package.swift"
+      - "Sources/**"
+      - "Tests/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/linux.yml"
+      - "Package.swift"
+      - "Sources/**"
+      - "Tests/**"
+
+concurrency:
+  group: linux-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:6.0.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests
+        run: swift test
