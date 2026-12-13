@@ -7,45 +7,20 @@
 <p align="center">Two teams share one Mac and place a clue on a hidden target.</p>
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" width="720" alt="The guess, with the needle mid-dial">
+  <img src="docs/screenshots/win.png" width="720" alt="The match ends on a bullseye, in dark mode">
 </p>
 
 ## How to play
 
 1. Everyone but the clue giver looks away. The clue giver peeks, says one everyday clue, and hides the target. Skip topic is on this screen only.
 
-<p align="center">
-  <img src="docs/screenshots/clue-light.png" width="360" alt="Clue, light">
-  <img src="docs/screenshots/clue-dark.png" width="360" alt="Clue, dark">
-</p>
-
 2. The active team drags the needle. Let go and it coasts, then settles. Arrow keys nudge it.
-
-<p align="center">
-  <img src="docs/screenshots/guess-light.png" width="360" alt="Guess, light">
-  <img src="docs/screenshots/guess-dark.png" width="360" alt="Guess, dark">
-</p>
 
 3. The other team says whether the target is left or right of the needle. Left means toward the left word.
 
-<p align="center">
-  <img src="docs/screenshots/call-light.png" width="360" alt="Side call, light">
-  <img src="docs/screenshots/call-dark.png" width="360" alt="Side call, dark">
-</p>
-
 4. The target opens. The active team scores the band under the needle. The other team scores 1 for a correct side call, unless the guess hit the 4.
 
-<p align="center">
-  <img src="docs/screenshots/reveal-light.png" width="360" alt="Reveal, light">
-  <img src="docs/screenshots/reveal-dark.png" width="360" alt="Reveal, dark">
-</p>
-
 The 4 band can sit on the rim. The outer bands are clipped at the edge of the dial.
-
-<p align="center">
-  <img src="docs/screenshots/edge-light.png" width="360" alt="A bullseye on the left rim, light">
-  <img src="docs/screenshots/edge-dark.png" width="360" alt="A bullseye on the left rim, dark">
-</p>
 
 ## Features
 
